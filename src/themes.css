@@ -70,7 +70,7 @@ html[data-theme=light]{background:#f3f1ec}
 [data-theme=light] .advanced-architecture text{fill:#446c82}[data-theme=light] .advanced-architecture .fusion-wordmark{fill:#204a63}
 /* Keep the Fusion closing banner as an intentional full-bleed dark accent in both themes. */
 .original-layout[data-theme=light] .fusion-banner{color:#edf7fb;border-top:2px solid #52c8f2;border-bottom:1px solid #52c8f244}.original-layout[data-theme=light] .fusion-banner h3{color:#f0f7fb}.original-layout[data-theme=light] .fusion-banner h3 span{color:#77d3ee}.original-layout[data-theme=light] .fusion-banner .eyebrow{color:#7bd4eb}.original-layout[data-theme=light] .fusion-banner .button.primary{background:#b8e6f1;color:#0e2e3e;border-color:#cef3fa}.original-layout[data-theme=light] .fusion-banner .fusion-banner-next{color:#9dc7da}
-@media(max-width:700px){.theme-toggle{margin-left:auto;margin-right:8px;width:32px;height:32px}.original-layout[data-theme=light] nav.open{background:#f3f1ec}.original-layout .nav-cta{margin-right:8px}}
+@media(max-width:700px){.original-layout[data-theme=light] nav.open{background:#f3f1ec}.original-layout .nav-actions .theme-toggle{width:34px;height:34px}}
 [data-theme=light] .hero-bottom,[data-theme=light] .hero-bottom a{color:#52768c}
 [data-theme=light] .mapping-source>div,[data-theme=light] .mapping-sequence>small,[data-theme=light] .viz-detail small{color:#426f85}
 [data-theme=light] .uc-axis,[data-theme=light] .uc-bars button>small,[data-theme=light] .uc-compare-head small,[data-theme=light] .uc-compare-head>span{color:#52758a}
@@ -82,7 +82,7 @@ html[data-theme=light]{background:#f3f1ec}
 /* Subtle architectural drafting grid anchored behind the Hero & Section 02 so the canvas feels structured, never empty */
 .original-layout[data-theme=light] #home.hero{position:relative;isolation:isolate}
 .original-layout[data-theme=light] #home.hero::before{content:'';position:absolute;inset:0 calc(50% - 50vw) 0 calc(50% - 50vw);z-index:-1;pointer-events:none;background-image:linear-gradient(to right,#1d2c360c 1px,transparent 1px),linear-gradient(to bottom,#1d2c360c 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse 82% 80% at 54% 46%,#000 35%,transparent 100%);-webkit-mask-image:radial-gradient(ellipse 82% 80% at 54% 46%,#000 35%,transparent 100%)}
-.original-layout[data-theme=light] #home .hero-bottom{border-top:1px solid #1d2c361f;border-bottom:1px solid #1d2c3618}
+.original-layout[data-theme=light] #home .hero-bottom{border-top:1px solid #1d2c361f}
 .original-layout[data-theme=light] #fusion.section{position:relative;isolation:isolate}
 .original-layout[data-theme=light] #fusion.section::before{content:'';position:absolute;inset:0 calc(50% - 50vw);z-index:-1;pointer-events:none;background-image:radial-gradient(#1d2c3618 1px,transparent 1px);background-size:28px 28px;mask-image:radial-gradient(ellipse 68% 66% at 50% 56%,#000 18%,transparent 85%);-webkit-mask-image:radial-gradient(ellipse 68% 66% at 50% 56%,#000 18%,transparent 85%)}
 .original-layout[data-theme=light] .workflow-section{background:#eae7df;border-color:#1d2c361f}
@@ -162,7 +162,10 @@ html[data-theme=light]{background:#f3f1ec}
 .original-layout[data-theme=light] .plant-callout.is-selected .plant-callout-line{stroke:#0ea5e9;opacity:1}
 .original-layout[data-theme=light] .plant-callout.is-selected .plant-callout-anchor{fill:#0ea5e9}
 .original-layout[data-theme=light] .plant-callout.is-selected .plant-callout-bg{fill:#176580;stroke:#176580;filter:drop-shadow(0 6px 14px #0e4c692e)}
-.original-layout[data-theme=light] .plant-callout.is-selected .plant-callout-dot{fill:#8bf2e0;filter:none}
+.original-layout[data-theme=light] .plant-caption button{background:#efede6;border-color:#1d2c3629;color:#1b3f54}
+.original-layout[data-theme=light] .plant-caption button:hover{border-color:#166c8a;color:#0e4f68}
+.original-layout[data-theme=light] .plant-step-count{color:#5a6e7a}
+.original-layout[data-theme=light] .plant-callout.is-selected .plant-callout-dot{fill:#b4f2ff;filter:none}
 .original-layout[data-theme=light] .plant-callout.is-selected .plant-callout-text{fill:#ffffff}
 
 /* 02 / Fusion Architecture */
