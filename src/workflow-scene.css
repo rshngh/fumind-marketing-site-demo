@@ -1,0 +1,66 @@
+.workflow-scene .workflow-object{filter:drop-shadow(0 0 9px #48b9e51b)}
+.workflow-wire{fill:none;stroke:#56acd0;stroke-width:.8;stroke-opacity:.5;stroke-linejoin:round}
+.workflow-pulse{fill:none;stroke:#a5edff;stroke-width:1.3;stroke-dasharray:4 90;animation:workflow-flow 4s linear infinite}
+.workflow-light{fill:#98e9f5;animation:workflow-light 4s ease-in-out infinite}
+.workflow-bar{animation:workflow-bar 5s ease-in-out infinite;transform-origin:0 0}
+.workflow-finding{animation:workflow-light 4s ease-in-out infinite}
+.workflow-scene .hub-cap{animation:plant-hub 4s ease-in-out infinite}
+.workflow-scene .hub-ring{animation:plant-ring 4s ease-out infinite;transform-origin:0 0}
+@keyframes workflow-flow{to{stroke-dashoffset:-94}}
+@keyframes workflow-light{0%,100%{opacity:.45}50%{opacity:1}}
+@keyframes workflow-bar{0%,100%{transform:scaleY(.88)}50%{transform:scaleY(1)}}
+@media(prefers-reduced-motion:reduce){.workflow-scene *{animation:none!important}}
+/* Brighter surfaces for the current dark page. The original palette remains
+   available by applying data-theme="light" to a containing element. */
+.workflow-scene{
+  --wf-top:#87cde2;--wf-left:#4e8fab;--wf-right:#2b607d;--wf-edge:#9eddf0;
+  --wf-screen:#244c65;--wf-screen-edge:#5689a3;--wf-record:#549cb9;
+  --wf-finding:#428da9;--wf-bar-side:#43809d;--wf-bar-face:#7ac8e1;--wf-bar-top:#b7ebf5;
+}
+.workflow-scene .iso-box.hub .box-top{fill:var(--wf-top);stroke:var(--wf-edge)}
+.workflow-scene .iso-box.hub .box-left{fill:var(--wf-left);stroke:#71b4cf}
+.workflow-scene .iso-box.hub .box-right{fill:var(--wf-right);stroke:#599cb9}
+.workflow-scene .iso-box.plinth .box-top{fill:var(--wf-right);stroke:#659fb9}
+.workflow-scene .workflow-wire{stroke:#8bcce3;stroke-opacity:.75}
+[data-theme="light"] .workflow-scene{
+  --wf-top:#174f75;--wf-left:#143750;--wf-right:#0b263c;--wf-edge:#5fceff;
+  --wf-screen:#102c40;--wf-screen-edge:#173c54;--wf-record:#246084;
+  --wf-finding:#1e526d;--wf-bar-side:#20516e;--wf-bar-face:#3a92b6;--wf-bar-top:#79cde5;
+}
+/* Match the factory's material palette, with cyan reserved for data accents. */
+.workflow-scene{
+  --wf-top:#b5d0dc;--wf-left:#7e9eaf;--wf-right:#476b85;--wf-edge:#b8ddeb;
+  --wf-screen:#102c40;--wf-screen-edge:#7297ad;--wf-record:#477f9d;
+  --wf-finding:#267b83;--wf-bar-side:#326c8c;--wf-bar-face:#66bed7;--wf-bar-top:#a5e4ee;
+}
+.workflow-scene .iso-box.hub .box-left{stroke:#8eb3c7}
+.workflow-scene .iso-box.hub .box-right{stroke:#638ca6}
+.workflow-scene .iso-box.plinth .box-top{fill:#243f53;stroke:#557f99}
+.workflow-scene .fusion-stack{--wf-top:#4c9dc1;--wf-left:#245875;--wf-right:#153b56;--wf-edge:#86d9ee}
+.workflow-scene .fusion-stack .hub-cap{--wf-top:#8acddd;--wf-left:#4388a7;--wf-right:#245b7b}
+.workflow-scene .workflow-light{fill:#6be2cf}
+.workflow-scene .workflow-bar:nth-child(2n){--wf-bar-face:#9cb9c9;--wf-bar-top:#d1e4ec}
+[data-theme="light"] .workflow-scene{--wf-top:#174f75;--wf-left:#143750;--wf-right:#0b263c;--wf-edge:#5fceff;--wf-screen:#102c40;--wf-screen-edge:#173c54;--wf-record:#246084;--wf-finding:#1e526d;--wf-bar-side:#20516e;--wf-bar-face:#3a92b6;--wf-bar-top:#79cde5}
+/* A single, restrained ten-second journey through the five stages. */
+.workflow-scene-3 .workflow-object,.workflow-scene-4 .workflow-object{transform:translateY(6px) scale(.88)}
+.original-layout .workflow-section .step-number{font-size:10px;letter-spacing:.16em}
+.workflow-section .step .workflow-scene{animation:workflow-stage-focus 10s ease-in-out infinite;animation-delay:var(--step-delay)}
+.original-layout .workflow-section .step:not(:last-child):after{background:linear-gradient(90deg,#41677e55,#41677e55);border:0;height:1px}
+.original-layout .workflow-section .step:not(:last-child):before{content:'';position:absolute;top:105px;left:85%;width:calc(30% + 25px);height:2px;background:linear-gradient(90deg,transparent,#a1e3f1,transparent);transform:scaleX(0);transform-origin:left;opacity:0;animation:workflow-stage-link 10s linear infinite;animation-delay:var(--step-delay);z-index:1}
+@keyframes workflow-stage-focus{0%,18%,100%{filter:brightness(1)}5%,13%{filter:brightness(1.14) drop-shadow(0 0 7px #65c7e41a)}}
+@keyframes workflow-stage-link{0%,12%{transform:scaleX(0);opacity:0}13%{opacity:.8}20%{transform:scaleX(1);opacity:.8}23%,100%{transform:scaleX(1);opacity:0}}
+@media(max-width:700px){.original-layout .workflow-section .step:not(:last-child):before{top:135px;left:60px;width:2px;height:32px;transform-origin:top;animation-name:workflow-stage-link-mobile;background:linear-gradient(transparent,#a1e3f1,transparent)}@keyframes workflow-stage-link-mobile{0%,12%{transform:scaleY(0);opacity:0}13%{opacity:.8}20%{transform:scaleY(1);opacity:.8}23%,100%{transform:scaleY(1);opacity:0}}}
+@media(prefers-reduced-motion:reduce){.workflow-section .step .workflow-scene,.original-layout .workflow-section .step:before{animation:none!important}.original-layout .workflow-section .step:before{display:none}}
+/* Anchor the flow to a continuous rail beneath the five illustrations. */
+.original-layout .workflow-section .steps{position:relative}
+.original-layout .workflow-section .step:not(:last-child):before,.original-layout .workflow-section .step:not(:last-child):after{display:none}
+.workflow-rail{position:absolute;left:0;top:174px;width:100%;height:24px;overflow:visible;pointer-events:none}
+.workflow-rail-track{fill:none;stroke:#52849e;stroke-opacity:.55;stroke-width:1;vector-effect:non-scaling-stroke}
+.workflow-rail-pulse{fill:none;stroke:#a4e7f3;stroke-width:2;stroke-linecap:round;stroke-dasharray:3 100;animation:workflow-rail-travel 10s linear infinite;vector-effect:non-scaling-stroke}
+.workflow-rail-node{fill:#183c50;stroke:#78c5df;stroke-width:1;animation:workflow-anchor 10s linear infinite}
+.original-layout .workflow-section .step h3{margin-top:28px}
+@keyframes workflow-rail-travel{0%{stroke-dashoffset:3}80%,100%{stroke-dashoffset:-100}}
+@keyframes workflow-anchor{0%,18%,100%{fill:#183c50}2%,12%{fill:#b8f0f7;filter:drop-shadow(0 0 4px #66cfe9)}}
+@media(max-width:1000px) and (min-width:701px){.workflow-rail{top:calc((100vw - 192px) / 6 + 16px)}}
+@media(max-width:700px){.workflow-rail{display:none}.original-layout .workflow-section .step h3{margin-top:12px}.original-layout .workflow-section .step:not(:last-child):after{display:block;top:145px;left:60px;height:38px;width:1px;background:#52849e88}.original-layout .workflow-section .step:not(:last-child):before{display:block;top:145px;left:60px;height:38px}}
+@media(prefers-reduced-motion:reduce){.workflow-rail *{animation:none!important}.workflow-rail-pulse{display:none}}

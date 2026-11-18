@@ -1,0 +1,22 @@
+
+.original-layout .fusion-banner{position:relative;isolation:isolate;overflow:hidden;display:block;min-height:350px;padding:42px;background:#0c202b;border-color:#5ba8b538}
+.converging-flow{position:absolute;inset:0;z-index:-2;pointer-events:none;overflow:hidden}
+.converging-flow svg{display:block;width:100%;height:100%}
+.original-layout .fusion-banner:before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,#0c202bf5 0%,#0c202bd9 30%,#0c202b44 68%,#0c202b22),linear-gradient(180deg,#0c202b66,transparent 60%,#0c202b55)}
+.original-layout .fusion-banner>div:not(.converging-flow){max-width:560px}
+.original-layout .fusion-banner p{max-width:480px;color:#adc6d4}
+.original-layout .fusion-banner h3{text-shadow:0 2px 24px #061018}
+.strand-field{transform-origin:70% 65%;animation:strand-drift 16s ease-in-out infinite alternate}
+.flow-radiance{animation:flow-breathe 8s ease-in-out infinite}
+.flow-tracers path{stroke-dasharray:18 982;animation:thread-travel 12s linear infinite;opacity:.6}
+@keyframes strand-drift{from{transform:translateY(-6px) scaleY(.97)}to{transform:translateY(7px) scaleY(1.03)}}
+@keyframes thread-travel{from{stroke-dashoffset:1000}to{stroke-dashoffset:0}}
+@keyframes flow-breathe{0%,100%{opacity:.6}50%{opacity:1}}
+@media(max-width:700px){.original-layout .fusion-banner{padding:28px 25px 120px;min-height:420px}.converging-flow svg{width:180%;max-width:none;transform:translateX(-34%)}.original-layout .fusion-banner:before{background:linear-gradient(180deg,#0c202bf5 0%,#0c202bce 45%,#0c202b33 80%,#0c202b77)} }
+@media(prefers-reduced-motion:reduce){.converging-flow *{animation:none!important}}
+.original-layout .fusion-banner:before{background:linear-gradient(90deg,#0c202b 0%,#0c202bf5 35%,#0c202ba6 51%,#0c202b22 76%,#0c202b11),linear-gradient(180deg,#0c202b66,transparent 60%,#0c202b55)}
+.original-layout .fusion-banner p{max-width:370px;font-size:12px;line-height:1.9;margin:20px 0 25px}
+.original-layout .fusion-banner .button.primary{background:linear-gradient(135deg,#20485a,#153444);border-color:#77cce16e;box-shadow:inset 0 1px 0 #c4f4ff12;color:#e2f4fa}
+.original-layout .fusion-banner .button.primary:hover{border-color:#a3e9f2;background:#245267}
+.flow-tracers path{stroke-dasharray:14 986;opacity:.75}
+@media(max-width:700px){.original-layout .fusion-banner:before{background:linear-gradient(180deg,#0c202b 0%,#0c202bf0 48%,#0c202b44 77%,#0c202b77)}}

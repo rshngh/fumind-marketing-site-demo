@@ -1,0 +1,24 @@
+.original-layout #about .section-heading h2{max-width:650px}
+.original-layout #about .thinking-panel{grid-template-columns:1.35fr 1fr;border:0;border-block:1px solid #63879c33;border-radius:0;background:transparent;gap:45px;padding:36px 0}
+.engineering-graphic{min-width:0;display:flex;flex-direction:column;justify-content:center}
+.engineering-caption{display:flex;justify-content:space-between;color:#76a6bd;font-size:8px;letter-spacing:.12em;padding:0 12px}
+.engineering-caption>span{color:#526f80}
+.engineering-stages{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;position:relative;margin:23px 0}
+.engineering-stages:before{content:'';position:absolute;left:16%;right:16%;top:52%;height:1px;background:linear-gradient(90deg,#5c93ad33,#79c8df88,#5c93ad33)}
+.engineering-stage{position:relative;text-align:center;min-width:0}.engineering-stage .workflow-scene{height:148px;width:100%}
+.engineering-stage-number{display:block;font-size:8px;color:#5c91aa;margin-top:9px}
+.engineering-stage h4{font-size:12px;color:#c4deeb;font-weight:500;margin:9px 0 6px;letter-spacing:-.02em}
+.original-layout .engineering-stage p{font-size:9px;color:#7e9aab;line-height:1.6}
+.engineering-note{font-size:9px;color:#7c9cad;text-align:center;display:flex;justify-content:center;align-items:center;gap:8px;margin-top:7px}.engineering-note>span{height:4px;width:4px;border-radius:50%;background:#75cebe}
+.original-layout #about .thinking-statement{padding:20px 0 20px 34px;border-left:1px solid #63879c33;background:none;align-self:center}
+.original-layout #about .thinking-statement .eyebrow{font-size:8px;margin-bottom:20px}
+.original-layout #about .thinking-statement h3{font-size:30px;line-height:1.25;font-weight:500}
+.original-layout #about .thinking-statement h3 span{color:#77cbe5}
+.original-layout #about .thinking-statement p{font-size:12px;line-height:1.9;color:#8fa8b8;margin-bottom:0}
+.original-layout #about .principle-grid{border:0;gap:30px;margin-top:8px}
+.original-layout #about .principle-grid>div{padding:27px 0;border:0}
+.original-layout #about .principle-grid h3{font-size:19px;margin:13px 0 10px}
+.original-layout #about .principle-grid p{font-size:12px;line-height:1.8}
+.original-layout #about .team-intro{border-top:1px solid #63879c33;padding-top:28px;margin-top:12px}
+@media(max-width:1000px){.original-layout #about .thinking-panel{gap:25px;grid-template-columns:1.2fr 1fr}.original-layout #about .thinking-statement{padding-left:24px}.original-layout #about .thinking-statement h3{font-size:26px}.engineering-stage h4{font-size:10px}}
+@media(max-width:700px){.original-layout #about .thinking-panel{grid-template-columns:1fr;gap:30px;padding:28px 0}.original-layout #about .thinking-statement{border-left:0;border-top:1px solid #63879c33;padding:25px 0 0}.engineering-stage .workflow-scene{height:auto}.engineering-stages{gap:5px}.engineering-stage h4{font-size:10px}.original-layout .engineering-stage p{font-size:8px}.engineering-caption{font-size:7px;padding:0}.original-layout #about .principle-grid{gap:0}.original-layout #about .principle-grid>div{border-bottom:1px solid #63879c22;padding:23px 0}}

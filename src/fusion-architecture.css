@@ -1,0 +1,31 @@
+.advanced-architecture{background:radial-gradient(ellipse at 50% 45%,#102c3e,#0b151f 70%);border-color:#5b91ab44;box-shadow:0 20px 80px #0003,inset 0 1px 0 #b4e6ff08}.advanced-architecture>svg{background-size:18px 18px}.advanced-architecture .graphic-bar{background:#0a151f88}.arch-stage{fill:#82a9bd;font-size:8px;letter-spacing:1.1px}.arch-kicker{fill:#81cce7;font-size:7px;letter-spacing:.7px}.arch-title{fill:#d2e6ef;font-size:12px;font-weight:550;letter-spacing:-.15px}.arch-detail{fill:#8eafc0;font-size:9px}.arch-micro{fill:#6f94a9;font-size:6px;letter-spacing:.7px}.output-kicker{fill:#79d3c7}.system-shadow{fill:#000;opacity:.2}.fusion-stream{fill:none;stroke:url(#arch-stream);stroke-width:2;stroke-linecap:round;stroke-dasharray:8 92;animation:arch-flow 5s linear infinite;filter:drop-shadow(0 0 3px #5ed4f0)}.fusion-port{filter:drop-shadow(0 0 3px #5ed4f0)}.advanced-wordmark{fill:#dcf2fd;font-size:27px;font-weight:550;letter-spacing:-.8px}.arch-indicator{animation:node-breathe 3s ease-in-out infinite}.core-orbit-turn{transform-origin:550px 261px;animation:orbit-spin 70s linear infinite}.advanced-core{animation:arch-levitate 6s ease-in-out infinite}.core-symbol{filter:drop-shadow(0 0 5px #6ad8ff77)}.arch-output-trend{stroke-dasharray:330;animation:arch-chart 6s ease-in-out infinite}.arch-system{transition:filter .3s}.arch-system:hover{filter:drop-shadow(0 0 6px #4eb9d72b)}@keyframes arch-flow{to{stroke-dashoffset:-100}}@keyframes arch-levitate{0%,100%{transform:translateY(2px)}50%{transform:translateY(-5px)}}@keyframes arch-chart{0%{stroke-dashoffset:330;opacity:.4}70%,100%{stroke-dashoffset:0;opacity:1}}@media(max-width:700px){.advanced-architecture>svg{width:800px;max-width:none}.advanced-architecture .graphic-note{max-width:350px}}@media(prefers-reduced-motion:reduce){.advanced-architecture *{animation:none!important}}
+/* Match the hero's restrained materials and clear silhouettes. */
+.advanced-architecture{background:radial-gradient(ellipse at 50% 55%,#132b3a55,transparent 55%),#0d1720;box-shadow:none;border-color:#3d5b6d44}.advanced-architecture>svg{background-image:none}.advanced-architecture .arch-floor{opacity:.055}.advanced-architecture .arch-stage{font-size:8px;fill:#7291a4;letter-spacing:1px}.advanced-architecture .arch-title{font-size:12px;font-weight:500}.advanced-architecture .arch-detail{font-size:9px;fill:#829eaf}.advanced-architecture .arch-kicker{font-size:6.5px;fill:#78a5bb;letter-spacing:.8px}.advanced-architecture .fusion-stream{stroke-width:1.4;stroke-dasharray:2 98;filter:none;opacity:.8}.advanced-architecture .fusion-port{r:2;filter:none}.advanced-architecture .core-symbol{filter:none}.advanced-architecture .advanced-wordmark{font-size:25px;font-weight:500}.advanced-architecture .arch-system:hover{filter:none}.advanced-architecture .core-deck path:first-child{stroke:#66a8c5;stroke-width:.8;fill:#234d66}.advanced-architecture .core-deck path:nth-child(2){fill:#122f43;stroke:#39657e}.advanced-architecture .core-deck path:nth-child(3){opacity:.3;stroke-width:1}.advanced-architecture .deck-0 path:first-child{fill:#396e88}.advanced-architecture .graphic-note{padding-top:0;color:#5e7c8f}
+/* Open architecture composition, continuous with the page. */
+.original-layout .advanced-architecture{background:transparent;border:0;border-radius:0;box-shadow:none;overflow:visible}
+.original-layout .advanced-architecture>svg{background:none}
+.original-layout .advanced-architecture .graphic-note{padding-bottom:0}
+@media(max-width:700px){.original-layout .advanced-architecture{overflow-x:auto;overflow-y:hidden}}
+/* Final alignment and reading comfort. */
+.original-layout .advanced-architecture .arch-stage{font-size:9px;fill:#94b3c5;letter-spacing:.8px}
+.original-layout .advanced-architecture .arch-detail{font-size:10px;fill:#a1bdcc}
+.original-layout .advanced-architecture .arch-kicker{font-size:7.5px;fill:#91bfd3;letter-spacing:.65px}
+.original-layout .advanced-architecture .arch-title{font-size:12.5px}
+.original-layout .advanced-architecture .graphic-note{font-size:9px;color:#829dac;margin-top:6px}
+/* Freestanding side labels: typography and alignment provide the structure. */
+.original-layout .advanced-architecture .arch-system .arch-title{font-size:12px;font-weight:500;fill:#c5dbe6}
+.original-layout .advanced-architecture .arch-system .arch-detail{font-size:9px;fill:#8ba7b8}
+.original-layout .advanced-architecture .fusion-stream{opacity:.5;stroke-width:1.1}
+.original-layout .advanced-architecture .fusion-port{opacity:.55;r:1.5}
+.original-layout .advanced-architecture .arch-system .arch-title{font-size:13px}
+.original-layout .advanced-architecture .arch-system .arch-detail{font-size:10px;fill:#96b1c1}
+/* Shared focal treatment with the Harmonizer's canonical entity. */
+.original-layout .advanced-architecture .advanced-core{filter:drop-shadow(0 0 9px #59c5ed38) drop-shadow(0 0 22px #38a6d51c);animation:arch-levitate 6s ease-in-out infinite,harmonizer-glow 5s ease-in-out infinite}
+.original-layout .advanced-architecture .core-deck path:first-child{stroke:#69c9e4;stroke-width:1.3}
+.original-layout .advanced-architecture .core-deck path:nth-child(2){stroke:#5aabc8;stroke-width:1}
+.original-layout .advanced-architecture .core-deck path:nth-child(3){stroke:#8bdcf0;stroke-width:1;opacity:.55}
+@media(prefers-reduced-motion:reduce){.original-layout .advanced-architecture .advanced-core{animation:none!important}}
+.original-layout .advanced-architecture .shared-fusion-core{filter:drop-shadow(0 0 9px #59c5ed38) drop-shadow(0 0 22px #38a6d51c);animation:harmonizer-glow 5s ease-in-out infinite}
+.advanced-architecture .fusion-stack .hub-cap{animation:plant-hub 4s ease-in-out infinite}
+.advanced-architecture .fusion-stack .hub-ring{animation:plant-ring 4s ease-out infinite;transform-origin:0 0}
+@media(prefers-reduced-motion:reduce){.advanced-architecture .shared-fusion-core,.advanced-architecture .fusion-stack *{animation:none!important}}

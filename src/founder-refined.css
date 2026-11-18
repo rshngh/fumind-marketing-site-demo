@@ -1,0 +1,20 @@
+.original-layout #founder .founder-grid{grid-template-columns:1.3fr 1fr;gap:48px;border-block:1px solid #648aa033;padding:36px 0}
+.original-layout #founder .founder-profile{display:flex;flex-direction:column;border:0;border-radius:0;background:none;overflow:visible}
+.original-layout #founder .founder-portrait{min-height:0;width:112px;height:112px;flex-shrink:0;justify-content:flex-start;padding:18px;background:linear-gradient(140deg,#1c3849,#10212e);border:1px solid #719fb83d;border-radius:9px;overflow:hidden}
+.original-layout #founder .founder-portrait>strong{font-size:43px;letter-spacing:-.065em;color:#c1dce9;font-weight:500;line-height:1}
+.original-layout #founder .founder-portrait>strong span{color:#70cde5}
+.original-layout #founder .founder-portrait small{font-size:5px;left:18px;bottom:13px;letter-spacing:.08em;color:#7698ac}
+.original-layout #founder .founder-bio{padding:26px 0 0;max-width:470px;flex:1}
+.original-layout #founder .founder-bio .eyebrow{font-size:8px;margin-bottom:12px}
+.original-layout #founder .founder-bio h3{font-size:33px;font-weight:550;letter-spacing:-.04em}
+.original-layout #founder .founder-bio>strong{font-size:11px;margin:12px 0 20px;color:#83b7cc}
+.original-layout #founder .founder-bio p{font-size:13px;line-height:1.85;color:#92a9b7;max-width:450px}
+.original-layout #founder .founder-bio a{font-size:11px;padding-top:25px;margin-top:0;color:#8ed2e7}
+.original-layout #founder .experience-card{background:none;border:0;border-left:1px solid #648aa033;border-radius:0;padding:6px 0 6px 36px}
+.original-layout #founder .experience-card>.eyebrow{font-size:8px;margin-bottom:18px}
+.original-layout #founder .experience-card>h3{font-size:24px;font-weight:500;line-height:1.3;margin-bottom:26px;max-width:300px}
+.original-layout #founder .experience-row{padding:22px 0;border-top:1px solid #648aa029;gap:16px}
+.original-layout #founder .experience-row>span{font-size:9px;color:#6d9db5;padding-top:2px}
+.original-layout #founder .experience-row strong{font-size:13px;color:#c2dce8;font-weight:500}
+.original-layout #founder .experience-row p{font-size:11px;color:#819cac;line-height:1.85;margin-top:8px}
+@media(max-width:700px){.original-layout #founder .founder-grid{grid-template-columns:1fr;gap:30px;padding:28px 0}.original-layout #founder .experience-card{border-left:0;border-top:1px solid #648aa033;padding:28px 0 0}.original-layout #founder .founder-bio h3{font-size:30px}.original-layout #founder .founder-bio p{font-size:12px}.original-layout #founder .experience-card>h3{max-width:none}.original-layout #founder .founder-portrait{width:96px;height:96px}}
