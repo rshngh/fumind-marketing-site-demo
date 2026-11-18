@@ -1,19 +1,222 @@
-import React from 'react';
-import {Factory,Database,ScanLine,Network,Sparkles,Diamond} from 'lucide-react';
+import React, { useState } from 'react';
+import { Factory, Database, ScanLine, Network, Sparkles } from 'lucide-react';
 import './fusion-architecture.css';
 import FusionStack from './FusionStack';
 
-function Stream({d,index}){return <g><path d={d} fill="none" stroke="#3ea8cd" strokeWidth="7" opacity=".05" className="fusion-stream-halo"/><path d={d} fill="none" stroke="#387b99" strokeWidth="1" opacity=".65" className="fusion-stream-track"/><path d={d} className="fusion-stream" pathLength="100" style={{animationDelay:`${-index*1.1}s`}}/><circle r="3" fill="#9eeeff" className="fusion-port" cx={index<3?278:766} cy={index<3?128+index*126:181+(index-3)*156}/></g>}
-function Source({y,Icon,title,detail}){return <g transform={`translate(34 ${y})`} className="arch-system"><rect className="arch-icon-plate" x="10" y="23" width="43" height="43" rx="10" fill="none"/><Icon x="18" y="31" width="27" height="27" color="#8fb6c9" strokeWidth="1.2"/><text x="66" y="42" className="arch-title">{title}</text><text x="66" y="64" className="arch-detail">{detail}</text></g>}
-function Destination({y,Icon,title,detail}){return <g transform={`translate(766 ${y})`} className="arch-system"><rect className="arch-icon-plate" x="10" y="25" width="43" height="43" rx="10" fill="none"/><Icon x="18" y="33" width="27" height="27" color="#8fb6c9" strokeWidth="1.2"/><text x="66" y="44" className="arch-title">{title}</text><text x="66" y="66" className="arch-detail">{detail}</text></g>}
-export default function FusionArchitecture(){return <div className="architecture graphic-panel advanced-architecture" tabIndex="0" aria-label="Animated Fusion architecture; scroll horizontally on small screens"><svg viewBox="0 60 1100 390" role="img" aria-label="Three manufacturing sources flow into a layered FuMind Fusion intelligence core, connecting to trusted operational context and evidence-linked investigation"><defs><linearGradient id="arch-card" x2=".9" y2="1"><stop stopColor="#172b3b"/><stop offset="1" stopColor="#0d1b28"/></linearGradient><linearGradient id="arch-chip" x2=".9" y2="1"><stop stopColor="#327da5"/><stop offset=".5" stopColor="#184664"/><stop offset="1" stopColor="#0c2238"/></linearGradient><radialGradient id="arch-halo"><stop stopColor="#28b9e8" stopOpacity=".21"/><stop offset=".6" stopColor="#1b8db3" stopOpacity=".06"/><stop offset="1" stopColor="#1b8db3" stopOpacity="0"/></radialGradient><linearGradient id="arch-stream"><stop stopColor="#51bfe6"/><stop offset="1" stopColor="#97efda"/></linearGradient><filter id="arch-glow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="3"/></filter></defs>
-<ellipse className="arch-halo-glow" cx="550" cy="265" rx="275" ry="240" fill="url(#arch-halo)"/>
-<g className="arch-floor" stroke="#4487a3" strokeWidth=".5" fill="none" opacity=".13">{Array.from({length:9},(_,i)=><g key={i}><path d={`M ${355+i*24} 350 L ${550+i*24} 445`}/><path d={`M ${550-i*24} 445 L ${745-i*24} 350`}/></g>)}</g>
+const sources = [
+  {
+    id: 'machines',
+    y: 79,
+    portY: 128,
+    Icon: Factory,
+    title: 'Machines & controllers',
+    detail: 'Equipment signals · PLC events',
+    caption: 'Ingests live machine telemetry, controller states, and alarm events.',
+  },
+  {
+    id: 'mes',
+    y: 205,
+    portY: 254,
+    Icon: Database,
+    title: 'MES & ERP',
+    detail: 'Orders · operations · context',
+    caption: 'Maps work orders, batches, and shifts onto canonical machines and lines.',
+  },
+  {
+    id: 'quality',
+    y: 331,
+    portY: 380,
+    Icon: ScanLine,
+    title: 'Inspection & files',
+    detail: 'Measurements · CSV · PDF',
+    caption: 'Links quality measurements, spreadsheets, and maintenance PDFs with lineage.',
+  },
+];
 
-{[128,254,380].map((y,i)=><Stream key={y} index={i} d={`M 278 ${y} C 370 ${y} 375 237 448 237`}/>)}{[181,337].map((y,i)=><Stream key={y} index={i+3} d={`M 652 237 C 716 237 698 ${y} 766 ${y}`}/>)}
-<Source y={79} Icon={Factory} kicker="SHOP FLOOR" title="Machines & controllers" detail="Equipment signals · PLC events" type="OPC UA / SIGNALS"/><Source y={205} Icon={Database} kicker="OPERATIONS" title="MES & ERP" detail="Orders · operations · context" type="API / SQL"/><Source y={331} Icon={ScanLine} kicker="QUALITY & RECORDS" title="Inspection & files" detail="Measurements · CSV · PDF" type="SQL / FILES"/>
-<g transform="translate(550 275) scale(1.45)"><g className="shared-fusion-core"><FusionStack/></g></g>
-<text x="550" y="388" textAnchor="middle" className="advanced-wordmark">FuMind Fusion</text><text x="550" y="414" textAnchor="middle" className="arch-detail">Connect · Contextualize · Govern</text>
-<Destination y={126} Icon={Network} kicker="TRUSTED FOUNDATION" title="Connected operational context" detail="Canonical entities · lineage · quality"><g transform="translate(18 92)">{['TRACEABLE','GOVERNED','CONNECTED'].map((s,i)=><g key={s} transform={`translate(${i*88} 0)`}><rect width="81" height="20" rx="4" fill="#14313b" stroke="#579b9b33"/><text x="40" y="13" textAnchor="middle" className="arch-micro output-kicker">{s}</text></g>)}</g></Destination>
-<Destination y={282} Icon={Sparkles} kicker="READY FOR EXPLORATION" title="Analysis & investigation" detail="Visualizations · evidence · hypotheses"><path d="M 18 110 L 48 105 L 72 111 L 102 92 L 133 101 L 162 87 L 195 96 L 225 84 L 280 89" className="arch-output-trend" fill="none" stroke="#6ddcca" strokeWidth="1.5"/><path d="M 18 117 H 282" stroke="#426d7a33"/></Destination>
-</svg><div className="graphic-note">Illustrative system relationships · Integration depends on available interfaces and configuration.</div></div>}
+const destinations = [
+  {
+    id: 'context',
+    y: 126,
+    portY: 181,
+    Icon: Network,
+    title: 'Connected operational context',
+    detail: 'Canonical entities · lineage · quality',
+    caption: 'Publishes approved canonical records with provenance and quality metadata.',
+  },
+  {
+    id: 'analysis',
+    y: 282,
+    portY: 337,
+    Icon: Sparkles,
+    title: 'Analysis & investigation',
+    detail: 'Visualizations · evidence · hypotheses',
+    caption: 'Powers traceable KPI drill-downs and evidence-linked investigation.',
+  },
+];
+
+function Stream({ d, index, portX, portY, state }) {
+  return (
+    <g className={'arch-stream-group is-' + state}>
+      <path d={d} fill="none" stroke="#3ea8cd" strokeWidth="7" opacity=".06" className="fusion-stream-halo" />
+      <path d={d} fill="none" stroke="#387b99" strokeWidth="1.1" opacity=".6" className="fusion-stream-track" />
+      <path
+        d={d}
+        className="fusion-stream"
+        pathLength="100"
+        style={{ animationDelay: `${-index * 1.05}s` }}
+      />
+      <circle r="2.6" fill="#9eeeff" className="fusion-port" cx={portX} cy={portY} />
+    </g>
+  );
+}
+
+export default function FusionArchitecture() {
+  const [active, setActive] = useState(null);
+
+  const isSourceLit = (id) =>
+    !active || active === id || active === 'context' || active === 'analysis';
+  const isDestLit = (id) =>
+    !active || active === id || sources.some((s) => s.id === active);
+
+  const getStreamState = (side, id) => {
+    if (!active) return 'idle';
+    if (side === 'in') {
+      return active === id || active === 'context' || active === 'analysis' ? 'lit' : 'dim';
+    }
+    return active === id || sources.some((s) => s.id === active) ? 'lit' : 'dim';
+  };
+
+  const activeCaption =
+    sources.find((s) => s.id === active)?.caption ||
+    destinations.find((d) => d.id === active)?.caption ||
+    'Connect · Contextualize · Govern';
+
+  return (
+    <div
+      className="architecture graphic-panel advanced-architecture"
+      tabIndex="0"
+      aria-label="Animated Fusion architecture; scroll horizontally on small screens"
+      onMouseLeave={() => setActive(null)}
+    >
+      <svg
+        viewBox="0 60 1100 390"
+        role="img"
+        aria-label="Three manufacturing sources flow into a layered FuMind Fusion intelligence core, connecting to trusted operational context and evidence-linked investigation"
+      >
+        <defs>
+          <radialGradient id="arch-halo">
+            <stop stopColor="#28b9e8" stopOpacity=".21" />
+            <stop offset=".6" stopColor="#1b8db3" stopOpacity=".06" />
+            <stop offset="1" stopColor="#1b8db3" stopOpacity="0" />
+          </radialGradient>
+          <linearGradient id="arch-stream">
+            <stop stopColor="#42c6ee" />
+            <stop offset="1" stopColor="#97f2dc" />
+          </linearGradient>
+        </defs>
+
+        <ellipse className="arch-halo-glow" cx="550" cy="265" rx="275" ry="240" fill="url(#arch-halo)" />
+        <g className="arch-floor" stroke="#4487a3" strokeWidth=".5" fill="none" opacity=".13">
+          {Array.from({ length: 9 }, (_, i) => (
+            <g key={i}>
+              <path d={`M ${355 + i * 24} 350 L ${550 + i * 24} 445`} />
+              <path d={`M ${550 - i * 24} 445 L ${745 - i * 24} 350`} />
+            </g>
+          ))}
+        </g>
+
+        {sources.map((s, i) => (
+          <Stream
+            key={s.id}
+            index={i}
+            portX={278}
+            portY={s.portY}
+            state={getStreamState('in', s.id)}
+            d={`M 278 ${s.portY} C 370 ${s.portY} 375 237 448 237`}
+          />
+        ))}
+        {destinations.map((d, i) => (
+          <Stream
+            key={d.id}
+            index={i + 3}
+            portX={766}
+            portY={d.portY}
+            state={getStreamState('out', d.id)}
+            d={`M 652 237 C 716 237 698 ${d.portY} 766 ${d.portY}`}
+          />
+        ))}
+
+        {sources.map((s) => {
+          const Icon = s.Icon;
+          return (
+            <g
+              key={s.id}
+              transform={`translate(34 ${s.y})`}
+              className={'arch-system arch-node-card' + (isSourceLit(s.id) ? ' is-lit' : ' is-dim') + (active === s.id ? ' is-selected' : '')}
+              tabIndex="0"
+              role="button"
+              aria-label={`${s.title}: ${s.caption}`}
+              onMouseEnter={() => setActive(s.id)}
+              onFocus={() => setActive(s.id)}
+              onBlur={() => setActive(null)}
+              onClick={() => setActive((curr) => (curr === s.id ? null : s.id))}
+            >
+              <rect className="arch-hit" x="4" y="14" width="242" height="68" rx="8" fill="transparent" />
+              <rect className="arch-icon-plate" x="10" y="23" width="43" height="43" rx="10" />
+              <Icon x="19" y="32" width="25" height="25" color="#8fb6c9" strokeWidth="1.3" />
+              <text x="66" y="42" className="arch-title">
+                {s.title}
+              </text>
+              <text x="66" y="64" className="arch-detail">
+                {s.detail}
+              </text>
+            </g>
+          );
+        })}
+
+        <g transform="translate(550 275) scale(1.45)">
+          <g className="shared-fusion-core">
+            <FusionStack />
+          </g>
+        </g>
+        <text x="550" y="388" textAnchor="middle" className="advanced-wordmark">
+          FuMind Fusion
+        </text>
+        <text x="550" y="414" textAnchor="middle" className="arch-detail arch-live-caption">
+          {activeCaption}
+        </text>
+
+        {destinations.map((d) => {
+          const Icon = d.Icon;
+          return (
+            <g
+              key={d.id}
+              transform={`translate(766 ${d.y})`}
+              className={'arch-system arch-node-card' + (isDestLit(d.id) ? ' is-lit' : ' is-dim') + (active === d.id ? ' is-selected' : '')}
+              tabIndex="0"
+              role="button"
+              aria-label={`${d.title}: ${d.caption}`}
+              onMouseEnter={() => setActive(d.id)}
+              onFocus={() => setActive(d.id)}
+              onBlur={() => setActive(null)}
+              onClick={() => setActive((curr) => (curr === d.id ? null : d.id))}
+            >
+              <rect className="arch-hit" x="4" y="16" width="290" height="68" rx="8" fill="transparent" />
+              <rect className="arch-icon-plate" x="10" y="25" width="43" height="43" rx="10" />
+              <Icon x="19" y="34" width="25" height="25" color="#8fb6c9" strokeWidth="1.3" />
+              <text x="66" y="44" className="arch-title">
+                {d.title}
+              </text>
+              <text x="66" y="66" className="arch-detail">
+                {d.detail}
+              </text>
+            </g>
+          );
+        })}
+      </svg>
+      <div className="graphic-note">
+        Illustrative system relationships · Integration depends on available interfaces and configuration.
+      </div>
+    </div>
+  );
+}

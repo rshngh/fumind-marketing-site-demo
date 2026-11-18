@@ -139,7 +139,7 @@
    -------------------------------------------------------------------------- */
 .solutions-section {
   padding-top: 90px;
-  padding-bottom: 90px;
+  padding-bottom: 0;
 }
 
 .solutions-section .solutions-tail {
@@ -165,6 +165,13 @@
   top: 0;
   height: 100vh;
   padding: 24px 0 20px;
+}
+
+.sc-header-wrap,
+.sc-footer-bar {
+  width: 100%;
+  margin-top: 0;
+  margin-bottom: 0;
 }
 
 .sc-header-wrap .eyebrow {
@@ -228,7 +235,7 @@
 }
 
 .sc-viewport {
-  --slide-w: min(1040px, 80vw);
+  --slide-w: min(1084px, calc(100vw - 96px));
   --slide-gap: 28px;
   width: 100%;
   overflow: hidden;
@@ -692,7 +699,7 @@
   }
   .solutions-section {
     padding-top: 65px;
-    padding-bottom: 65px;
+    padding-bottom: 0;
   }
   .sc-heading {
     display: block !important;
@@ -2016,8 +2023,28 @@
 }
 
 /* ==========================================================================
-   01 / Hero Engineering Values Strip (replaces generic tagline in hero-bottom)
+   01 / Full-Viewport Hero Framing & Engineering Values Strip
    ========================================================================== */
+@media (min-width: 701px) {
+  .original-layout .hero {
+    min-height: calc(100svh - 82px);
+    grid-template-rows: 1fr auto;
+    align-items: center;
+    padding-top: clamp(56px, 6vh, 92px);
+  }
+  .original-layout .hero-copy {
+    align-self: center;
+  }
+  .original-layout .hero .factory-scene {
+    margin-top: 0;
+    align-self: center;
+  }
+  .original-layout .hero-bottom {
+    margin-top: 24px;
+    padding: 24px 0 28px;
+  }
+}
+
 .original-layout .hero-bottom {
   gap: 24px;
   flex-wrap: wrap;

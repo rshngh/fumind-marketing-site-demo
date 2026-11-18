@@ -5,11 +5,11 @@ import './converging-flow.css';
 const strands = Array.from({ length: 48 }, (_, i) => {
   const n = i / 47;
   const start = -240 + n * 1000;
-  const wave = Math.sin(i * 2.399) * 170;
-  const middle = 300 + Math.sin(i * 1.73) * 115;
-  const end = 330 + (n - .5) * 54;
+  const wave = Math.sin(i * 2.399) * 165;
+  const middle = 260 + Math.sin(i * 1.73) * 105;
+  const end = 260 + (n - .5) * 54;
   return {
-    d: `M -80 ${start} C 150 ${start + wave}, 190 ${middle + wave}, 380 ${middle} S 655 ${440 - middle * .35}, 820 ${end + Math.sin(i * .81) * 34} S 1110 ${end}, 1500 ${end}`,
+    d: `M -80 ${start} C 150 ${start + wave}, 190 ${middle + wave}, 380 ${middle} S 655 ${260 + (260 - middle) * .45}, 820 ${end + Math.sin(i * .81) * 32} S 1110 ${end}, 1500 ${end}`,
     width: i % 8 === 0 ? 1.4 : .65,
     opacity: .12 + (i % 7) * .075,
   };
@@ -22,7 +22,7 @@ export default function ConvergingFlow() {
         <radialGradient id="cta-radiance"><stop stopColor="#45f4df" stopOpacity=".3"/><stop offset=".35" stopColor="#25b5b9" stopOpacity=".12"/><stop offset="1" stopColor="#10222c" stopOpacity="0"/></radialGradient>
         <filter id="cta-soft-glow" x="-50%" y="-100%" width="200%" height="300%"><feGaussianBlur stdDeviation="6"/></filter>
       </defs>
-      <ellipse className="flow-radiance" cx="1000" cy="330" rx="370" ry="155" fill="url(#cta-radiance)"/>
+      <ellipse className="flow-radiance" cx="1020" cy="260" rx="390" ry="155" fill="url(#cta-radiance)"/>
       <g className="strand-field" fill="none" stroke="url(#cta-thread)">
         {strands.map((s,i)=><path key={i} d={s.d} strokeWidth={s.width} opacity={s.opacity}/>)}
       </g>

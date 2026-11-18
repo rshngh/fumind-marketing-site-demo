@@ -29,3 +29,17 @@
 .advanced-architecture .fusion-stack .hub-cap{animation:plant-hub 4s ease-in-out infinite}
 .advanced-architecture .fusion-stack .hub-ring{animation:plant-ring 4s ease-out infinite;transform-origin:0 0}
 @media(prefers-reduced-motion:reduce){.advanced-architecture .shared-fusion-core,.advanced-architecture .fusion-stack *{animation:none!important}}
+
+/* Restrained open architecture: crisp icon tiles, glowing comet streams & subtle hover trace */
+.original-layout .advanced-architecture .arch-node-card{cursor:pointer;transition:opacity .25s ease}
+.original-layout .advanced-architecture .arch-node-card.is-dim{opacity:.42}
+.original-layout .advanced-architecture .arch-icon-plate{fill:#0e1d2a;stroke:#4b7f9944;stroke-width:1;transition:stroke .25s ease,fill .25s ease,filter .25s ease}
+.original-layout .advanced-architecture .arch-node-card:hover .arch-icon-plate,.original-layout .advanced-architecture .arch-node-card.is-selected .arch-icon-plate{fill:#143044;stroke:#5eceef99;filter:drop-shadow(0 0 10px #38bdf82e)}
+.original-layout .advanced-architecture .arch-live-caption{fill:#9bb9ca;font-size:10px}
+.original-layout .advanced-architecture .arch-stream-group{transition:opacity .25s ease}
+.original-layout .advanced-architecture .arch-stream-group.is-dim{opacity:.25}
+.original-layout .advanced-architecture .fusion-stream{stroke:url(#arch-stream);stroke-width:1.8;stroke-dasharray:10 90;opacity:.88;animation:arch-flow 4.4s linear infinite;filter:drop-shadow(0 0 4px #52ccf099)}
+.original-layout .advanced-architecture .arch-stream-group.is-lit .fusion-stream{stroke-width:2.3;opacity:1;filter:drop-shadow(0 0 7px #6ce1ffdd)}
+.original-layout .advanced-architecture .arch-stream-group.is-lit .fusion-stream-track{stroke:#61c5e6;opacity:.85}
+.original-layout .advanced-architecture .fusion-port{r:2.3;opacity:.85;fill:#8eeeff;filter:drop-shadow(0 0 4px #52ccf099)}
+.original-layout .advanced-architecture .arch-stream-group.is-lit .fusion-port{r:3;opacity:1;fill:#c9fbff}
