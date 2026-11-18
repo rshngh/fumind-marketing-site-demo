@@ -14,7 +14,7 @@ const stations = {
   systems:['Operations & quality','Connected views make relationships visible.'],
   process:['Process equipment','Process signals retain their engineering context.'],
 };
-function Pulse({ path, duration=4, delay=0, enabled }) {return <g><path d={path} fill="none" stroke="#27768e" strokeWidth="1.3" opacity=".65"/>{enabled&&<><circle r="3" fill="#96ecff" filter="url(#factory-glow)"><animateMotion dur={`${duration}s`} begin={`${-delay}s`} repeatCount="indefinite" path={path}/></circle><circle r="1.7" fill="#5abdcf"><animateMotion dur={`${duration}s`} begin={`${-delay-duration/2}s`} repeatCount="indefinite" path={path}/></circle></>}</g>}
+function Pulse({ path, duration=4, delay=0, enabled }) {return <g className="plant-pulse-group"><path d={path} fill="none" stroke="#27768e" strokeWidth="1.3" opacity=".65" className="plant-trace"/>{enabled&&<><circle r="3" fill="#96ecff" filter="url(#factory-glow)" className="plant-pulse-head"><animateMotion dur={`${duration}s`} begin={`${-delay}s`} repeatCount="indefinite" path={path}/></circle><circle r="1.7" fill="#5abdcf" className="plant-pulse-tail"><animateMotion dur={`${duration}s`} begin={`${-delay-duration/2}s`} repeatCount="indefinite" path={path}/></circle></>}</g>}
 export default function FactoryScene({motionEnabled=true}){
  const reduced=useReducedMotion(),[paused,setPaused]=useState(false),[selected,setSelected]=useState('fusion');
  const moving=motionEnabled&&!paused&&!reduced;
@@ -23,25 +23,25 @@ export default function FactoryScene({motionEnabled=true}){
  <div className="plant-topline"><span><i/> CONNECTED FACTORY</span><span>CONCEPT EXPLORER</span></div>
  <svg viewBox="0 0 680 580" className="plant-svg" aria-label="Interactive animated factory with connected machines, a conveyor, process tanks, and a central FuMind Fusion hub">
  <defs>
-  <radialGradient id="plant-ambient"><stop stopColor="#167caf" stopOpacity=".2"/><stop offset="1" stopColor="#080b0e" stopOpacity="0"/></radialGradient>
+  <radialGradient id="plant-ambient"><stop stopColor="#167caf" stopOpacity=".2"/><stop offset="1" stopColor="#167caf" stopOpacity="0"/></radialGradient>
   <linearGradient id="plant-floor" x2="0.7" y2="1"><stop stopColor="#142c3b" stopOpacity=".7"/><stop offset="1" stopColor="#0a131c" stopOpacity=".2"/></linearGradient>
   <linearGradient id="tank-metal"><stop stopColor="#335267"/><stop offset=".45" stopColor="#9dbbc9"/><stop offset=".7" stopColor="#547b91"/><stop offset="1" stopColor="#203a4b"/></linearGradient>
   <linearGradient id="hub-column" x2="0" y2="1"><stop stopColor="#49c9fb" stopOpacity="0"/><stop offset="1" stopColor="#49c9fb" stopOpacity=".22"/></linearGradient>
   <filter id="factory-glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="3"/></filter>
   <filter id="floor-shadow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="8"/></filter>
  </defs>
- <ellipse cx="340" cy="320" rx="325" ry="230" fill="url(#plant-ambient)"/>
+ <ellipse cx="340" cy="320" rx="325" ry="230" fill="url(#plant-ambient)" className="plant-ambient-glow"/>
  <g transform="translate(340 300)">
- <path d="M 0 -204 L 322 -17 Q 333 -10 322 -3 L 0 184 L -322 -3 Q -333 -10 -322 -17 Z" fill="url(#plant-floor)" stroke="#244152" strokeWidth=".8"/>
- <g opacity=".18" stroke="#426b7e" strokeWidth=".6">{Array.from({length:11},(_,i)=>{let n=-180+i*36;return <g key={i}><path d={`M ${point(n,-180)} L ${point(n,180)}`}/><path d={`M ${point(-180,n)} L ${point(180,n)}`}/></g>})}</g>
+ <path d="M 0 -204 L 322 -17 Q 333 -10 322 -3 L 0 184 L -322 -3 Q -333 -10 -322 -17 Z" fill="url(#plant-floor)" stroke="#244152" strokeWidth=".8" className="plant-floor-slab"/>
+ <g opacity=".18" stroke="#426b7e" strokeWidth=".6" className="plant-grid">{Array.from({length:11},(_,i)=>{let n=-180+i*36;return <g key={i}><path d={`M ${point(n,-180)} L ${point(n,180)}`}/><path d={`M ${point(-180,n)} L ${point(180,n)}`}/></g>})}</g>
  <g>{[[-115,-100],[55,-140],[-155,35],[-45,145],[155,-20],[125,110]].map(([x,y],i)=><Pulse key={i} path={`M ${point(x,y)} L ${point(x*.5,y*.5)} L 0 0`} enabled={moving} delay={i*.7} duration={3.5+i*.3}/>)}</g>
  {/* Rear machining center */}
  {station('machining',-145,-95,<>
  <Box x={-9} y={-9} w={76} d={64} h={6} tone="plinth"/>
  <Box w={58} d={43} h={51}/><Box x={6} y={-1} z={10} w={36} d={3} h={33} tone="dark"/>
  <Box x={8} y={5} z={51} w={22} d={25} h={7} tone="light"/>
- <path d={`M ${point(14,44,39)} L ${point(44,44,39)} L ${point(44,44,12)} L ${point(14,44,12)} Z`} fill="#0b202d" stroke="#50758a"/>
- <g className="mill-head"><path d={`M ${point(29,45,35)} L ${point(29,45,21)}`} stroke="#8dc9dd" strokeWidth="5"/><circle cx={project(29,45,18)[0]} cy={project(29,45,18)[1]} r="2" fill="#76e6f7"/></g>
+ <path className="plant-window" d={`M ${point(14,44,39)} L ${point(44,44,39)} L ${point(44,44,12)} L ${point(14,44,12)} Z`} fill="#0b202d" stroke="#50758a"/>
+ <g className="mill-head"><path className="plant-spindle" d={`M ${point(29,45,35)} L ${point(29,45,21)}`} stroke="#8dc9dd" strokeWidth="5"/><circle className="plant-spindle-tip" cx={project(29,45,18)[0]} cy={project(29,45,18)[1]} r="2" fill="#76e6f7"/></g>
  <Box x={47} y={44} z={22} w={9} d={3} h={14} tone="cyan"/>
  <circle cx="24" cy="-42" r="2.5" fill="#7ce1be" className="machine-light"/>
  </>)}
@@ -50,7 +50,7 @@ export default function FactoryScene({motionEnabled=true}){
  <Box x={-8} y={-8} w={91} d={72} h={6} tone="plinth"/>
  <Box x={0} y={0} w={70} d={49} h={54}/>
  <Box x={6} y={5} z={54} w={20} d={19} h={8} tone="light"/><Box x={37} y={5} z={54} w={20} d={19} h={8} tone="light"/>
- {[10,29,48].map(x=><g key={x}><path d={`M ${point(x,49,39)} L ${point(x+12,49,39)} L ${point(x+12,49,26)} L ${point(x,49,26)} Z`} fill="#1c4e68" stroke="#76a2b7" strokeWidth=".6"/><path d={`M ${point(x+6,49,39)} L ${point(x+6,49,26)}`} stroke="#6b9eb8" strokeWidth=".6"/></g>)}
+ {[10,29,48].map(x=><g key={x}><path className="plant-window" d={`M ${point(x,49,39)} L ${point(x+12,49,39)} L ${point(x+12,49,26)} L ${point(x,49,26)} Z`} fill="#1c4e68" stroke="#76a2b7" strokeWidth=".6"/><path className="plant-window-mullion" d={`M ${point(x+6,49,39)} L ${point(x+6,49,26)}`} stroke="#6b9eb8" strokeWidth=".6"/></g>)}
  <Box x={7} y={49} w={26} d={2} h={21} tone="dark"/>
  <Box x={65} y={4} z={54} w={9} d={9} h={47} tone="light"/>
  <Box x={65} y={4} z={87} w={9} d={9} h={5} tone="cyan"/>
@@ -61,7 +61,7 @@ export default function FactoryScene({motionEnabled=true}){
  <Box x={-20} y={-20} w={73} d={70} h={6} tone="plinth"/>
  <Box x={0} y={0} w={26} d={26} h={12} tone="dark"/>
  <ellipse cx="0" cy="3" rx="14" ry="7" fill="#64849b" stroke="#a5c3d4"/>
- <g className="robot-arm"><path d="M 0 0 L -9 -31 L 16 -53 L 34 -34" fill="none" stroke="#2c4556" strokeWidth="13" strokeLinejoin="round"/><path d="M 0 0 L -9 -31 L 16 -53 L 34 -34" fill="none" stroke="#aac5ce" strokeWidth="8" strokeLinejoin="round"/>{[[0,0],[-9,-31],[16,-53]].map(([x,y])=><circle key={x} cx={x} cy={y} r="5.5" fill="#1a4d68" stroke="#62c0e3" strokeWidth="1.5"/>)}<path d="M 34 -34 l -1 12 m 1 -12 l 10 2" stroke="#63cce9" strokeWidth="3"/></g>
+ <g className="robot-arm"><path className="plant-robot-outer" d="M 0 0 L -9 -31 L 16 -53 L 34 -34" fill="none" stroke="#2c4556" strokeWidth="13" strokeLinejoin="round"/><path className="plant-robot-inner" d="M 0 0 L -9 -31 L 16 -53 L 34 -34" fill="none" stroke="#aac5ce" strokeWidth="8" strokeLinejoin="round"/>{[[0,0],[-9,-31],[16,-53]].map(([x,y])=><circle className="plant-robot-joint" key={x} cx={x} cy={y} r="5.5" fill="#1a4d68" stroke="#62c0e3" strokeWidth="1.5"/>)}<path className="plant-robot-claw" d="M 34 -34 l -1 12 m 1 -12 l 10 2" stroke="#63cce9" strokeWidth="3"/></g>
  <Box x={29} y={13} w={17} d={20} h={15} tone="cyan"/>
  </>)}
  {/* Central intelligence hub */}
@@ -69,9 +69,9 @@ export default function FactoryScene({motionEnabled=true}){
  {/* Floating operations screens */}
  {station('systems',150,-45,<>
  <Box x={-5} y={-5} w={57} d={51} h={5} tone="plinth"/>
- <path d="M 0 10 L 0 -44 M -12 17 L 12 4" stroke="#476b80" strokeWidth="4"/>
- <g transform="matrix(.86 .5 0 1 -22 -104)"><rect width="74" height="52" rx="4" fill="#122a3c" stroke="#6c9bb5" strokeWidth="1.2"/><rect x="5" y="5" width="64" height="42" rx="2" fill="#081721"/><path d="M 10 34 L 20 29 L 29 32 L 40 18 L 50 24 L 62 12" stroke="#55cdee" fill="none" strokeWidth="1.8" className="screen-line"/><path d="M 10 40 H 63" stroke="#2e5369"/>{[12,24,36,48,60].map((x,i)=><rect key={x} x={x} y={34-i*3} width="4" height={8+i*3} fill="#3686a9" opacity=".5"/>)}</g>
- <g transform="matrix(.86 .5 0 1 10 -35)"><rect width="54" height="36" rx="3" fill="#102739" stroke="#507e98"/><circle cx="14" cy="18" r="8" fill="none" stroke="#284b62" strokeWidth="3"/><circle cx="14" cy="18" r="8" fill="none" stroke="#61d7e8" strokeWidth="3" strokeDasharray="34 17" className="gauge-ring"/><path d="M 29 12 H 45 M 29 18 H 41 M 29 24 H 46" stroke="#6a9eb8" strokeWidth="2"/></g>
+ <path className="plant-stand" d="M 0 10 L 0 -44 M -12 17 L 12 4" stroke="#476b80" strokeWidth="4"/>
+ <g transform="matrix(.86 .5 0 1 -22 -104)"><rect className="plant-screen-bezel" width="74" height="52" rx="4" fill="#122a3c" stroke="#6c9bb5" strokeWidth="1.2"/><rect className="plant-screen-glass" x="5" y="5" width="64" height="42" rx="2" fill="#081721"/><path d="M 10 34 L 20 29 L 29 32 L 40 18 L 50 24 L 62 12" stroke="#55cdee" fill="none" strokeWidth="1.8" className="screen-line"/><path className="plant-screen-grid" d="M 10 40 H 63" stroke="#2e5369"/>{[12,24,36,48,60].map((x,i)=><rect className="plant-screen-bar" key={x} x={x} y={34-i*3} width="4" height={8+i*3} fill="#3686a9" opacity=".5"/>)}</g>
+ <g transform="matrix(.86 .5 0 1 10 -35)"><rect className="plant-screen-bezel" width="54" height="36" rx="3" fill="#102739" stroke="#507e98"/><circle className="plant-gauge-track" cx="14" cy="18" r="8" fill="none" stroke="#284b62" strokeWidth="3"/><circle cx="14" cy="18" r="8" fill="none" stroke="#61d7e8" strokeWidth="3" strokeDasharray="34 17" className="gauge-ring"/><path className="plant-screen-grid" d="M 29 12 H 45 M 29 18 H 41 M 29 24 H 46" stroke="#6a9eb8" strokeWidth="2"/></g>
  </>)}
  {/* Conveyor and inspection arch */}
  {station('quality',-35,135,<>

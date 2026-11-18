@@ -4,20 +4,20 @@ import FusionStack from './FusionStack';
 import './workflow-scene.css';
 
 function Link({a,b,delay=0}){const d=`M ${point(...a)} L ${point(...b)}`;return <g><path d={d} className="workflow-wire"/><path d={d} className="workflow-pulse" style={{animationDelay:`${delay}s`}}/></g>}
-function Module({x,y,h=22,delay=0}){return <g><Box x={x} y={y} w={25} d={25} h={h} tone="hub"/><path d={`M ${point(x+5,y+25,6)} L ${point(x+19,y+25,6)} L ${point(x+19,y+25,h-6)} L ${point(x+5,y+25,h-6)} Z`} fill="#17394e" stroke="#72a8bf" strokeWidth=".6"/><circle cx={(x-y)*.86} cy={(x+y)/2+12.5-h} r="2" className="workflow-light" style={{animationDelay:`${delay}s`}}/></g>}
+function Module({x,y,h=22,delay=0}){return <g><Box x={x} y={y} w={25} d={25} h={h} tone="hub"/><path className="workflow-pane" d={`M ${point(x+5,y+25,6)} L ${point(x+19,y+25,6)} L ${point(x+19,y+25,h-6)} L ${point(x+5,y+25,h-6)} Z`} fill="#17394e" stroke="#72a8bf" strokeWidth=".6"/><circle cx={(x-y)*.86} cy={(x+y)/2+12.5-h} r="2" className="workflow-light" style={{animationDelay:`${delay}s`}}/></g>}
 function Display({investigate=false}){return <g>
   <Box x={-43} y={-26} w={86} d={52} h={5} tone="hub"/>
   <Box x={-7} y={-2} z={5} w={14} d={10} h={25} tone="hub"/>
   <g transform="matrix(.86 .5 0 1 -43 -94)">
-    <path d="M 0 0 L 6 -4 H 106 V 65 L 100 69 Z" fill="var(--wf-screen-edge, #173c54)" stroke="#448aab" strokeWidth=".8"/>
-    <rect width="100" height="69" rx="3" fill="var(--wf-screen, #102c40)" stroke="#65c9ee" strokeWidth=".9"/>
-    <path d="M 9 13 H 90 M 9 58 H 90" stroke="#66b6d5" strokeOpacity=".25"/>
-    <circle cx="9" cy="7" r="1.5" fill="#8adfee"/>
+    <path className="workflow-screen-bezel" d="M 0 0 L 6 -4 H 106 V 65 L 100 69 Z" fill="var(--wf-screen-edge, #173c54)" stroke="#448aab" strokeWidth=".8"/>
+    <rect className="workflow-screen" width="100" height="69" rx="3" fill="var(--wf-screen, #102c40)" stroke="#65c9ee" strokeWidth=".9"/>
+    <path className="workflow-screen-rule" d="M 9 13 H 90 M 9 58 H 90" stroke="#66b6d5" strokeOpacity=".25"/>
+    <circle className="workflow-screen-dot" cx="9" cy="7" r="1.5" fill="#8adfee"/>
     {investigate?<g>
       <path d="M 18 34 H 39 L 58 25 H 81 M 39 34 L 58 48 H 81" className="workflow-wire"/>
-      {[[18,34],[39,34],[58,25],[58,48]].map(([x,y],i)=><g key={i}><rect x={x-4} y={y-4} width="8" height="8" rx="1.5" fill="var(--wf-record, #246084)" stroke="#6cc7e7" strokeWidth=".7"/><circle cx={x} cy={y} r="1.4" className="workflow-light" style={{animationDelay:`${i*.65}s`}}/></g>)}
+      {[[18,34],[39,34],[58,25],[58,48]].map(([x,y],i)=><g key={i}><rect className="workflow-record" x={x-4} y={y-4} width="8" height="8" rx="1.5" fill="var(--wf-record, #246084)" stroke="#6cc7e7" strokeWidth=".7"/><circle cx={x} cy={y} r="1.4" className="workflow-light" style={{animationDelay:`${i*.65}s`}}/></g>)}
       <rect x="74" y="18" width="15" height="15" rx="3" fill="var(--wf-finding, #1e526d)" stroke="#8de7f2" className="workflow-finding"/>
-      <path d="m78 25 3 3 5 -6" fill="none" stroke="#a9eef4" strokeWidth="1.2"/>
+      <path className="workflow-check" d="m78 25 3 3 5 -6" fill="none" stroke="#a9eef4" strokeWidth="1.2"/>
     </g>:<g>{[20,31,26,40,35].map((h,i)=><g key={i} transform={`translate(${14+i*15} 56)`}><g className="workflow-bar" style={{animationDelay:`${-i*.7}s`, ...(i%2?{'--wf-bar-face':'#9cb9c9','--wf-bar-top':'#d1e4ec'}:{})}}><path d={`M 0 0 V ${-h} L 4 ${-h-3} L 11 ${-h-3} V -3 L 7 0 Z`} fill="var(--wf-bar-side, #20516e)" stroke="#70c9e6" strokeWidth=".5"/><path d={`M 0 ${-h} H 7 V 0 H 0 Z`} fill="var(--wf-bar-face, #3a92b6)"/><path d={`M 0 ${-h} L 4 ${-h-3} H 11 L 7 ${-h} Z`} fill="var(--wf-bar-top, #79cde5)"/></g></g>)}</g>}
   </g>
 </g>}

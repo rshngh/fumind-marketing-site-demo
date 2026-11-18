@@ -1,0 +1,732 @@
+/* ==========================================================================
+   Section 03 (Platform Bento) & Section 05 (Sticky Widescreen Peek Carousel)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   03 / THE FUSION PLATFORM — Asymmetric Architecture Bento Grid
+   -------------------------------------------------------------------------- */
+.platform-bento {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.pb-card {
+  border: 1px solid #4d758f38;
+  border-radius: 14px;
+  background: linear-gradient(145deg, #0f1a24, #0a1118);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.pb-wide {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: .72fr 1.48fr;
+  gap: 36px;
+  align-items: center;
+  padding: 34px;
+  background: radial-gradient(ellipse at 78% 40%, #153c5244, transparent 62%),
+    linear-gradient(145deg, #0f1a24, #0a1118);
+}
+
+.pb-half {
+  padding: 28px;
+  gap: 22px;
+}
+
+.pb-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.pb-meta > span {
+  font-size: 9px;
+  font-weight: 600;
+  padding: 3px 7px;
+  border-radius: 4px;
+  background: #133245;
+  color: #77d4ee;
+  letter-spacing: .1em;
+}
+
+.pb-meta > small {
+  font-size: 9px;
+  letter-spacing: .15em;
+  color: #7ca8be;
+}
+
+.pb-copy h3,
+.pb-half-head h3 {
+  white-space: pre-line;
+  font-size: 28px;
+  font-weight: 550;
+  line-height: 1.15;
+  margin-bottom: 12px;
+}
+
+.pb-wide .pb-copy h3 {
+  font-size: 32px;
+}
+
+.pb-copy p,
+.pb-half-head p {
+  font-size: 12.5px;
+  line-height: 1.8;
+}
+
+.pb-copy ul {
+  margin-top: 20px;
+}
+
+.pb-copy li {
+  font-size: 11px;
+  margin: 11px 0;
+}
+
+.original-layout .pb-stage.capability {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  min-height: 0;
+  margin-top: auto;
+  gap: 0;
+  flex: 1;
+  width: 100%;
+}
+
+.pb-window {
+  background: linear-gradient(135deg, #0d141c, #090f15);
+  border: 1px solid #ffffff16;
+  border-radius: 10px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  width: 100%;
+}
+
+.pb-half .pb-window {
+  min-height: 410px;
+}
+
+.pb-flow-divider {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 2px 0;
+}
+
+.pb-flow-divider > span {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #4f94b455, transparent);
+}
+
+.pb-flow-divider > small {
+  font-size: 8px;
+  letter-spacing: .18em;
+  color: #6ea9c4;
+  white-space: nowrap;
+}
+
+/* --------------------------------------------------------------------------
+   05 / MANUFACTURING USE CASES — Sticky Widescreen Peek Carousel
+   -------------------------------------------------------------------------- */
+.solutions-section {
+  padding-top: 90px;
+  padding-bottom: 90px;
+}
+
+.solutions-section .solutions-tail {
+  margin-top: 24px;
+}
+
+.sc-runway {
+  position: relative;
+}
+
+.sc-runway.is-sticky-mode {
+  height: 240vh;
+}
+
+.sc-pin {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.sc-runway.is-sticky-mode .sc-pin {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  padding: 24px 0 20px;
+}
+
+.sc-header-wrap .eyebrow {
+  margin-bottom: 16px;
+}
+
+.sc-heading {
+  margin-bottom: 24px !important;
+  align-items: flex-end !important;
+  gap: 36px !important;
+}
+
+.sc-header-right {
+  width: 390px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 16px;
+}
+
+.sc-header-right > p {
+  font-size: 12px;
+  line-height: 1.8;
+  max-width: 390px;
+}
+
+.sc-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sc-counter {
+  font-size: 11px;
+  color: #6f8ea1;
+  margin-right: 4px;
+  letter-spacing: .08em;
+}
+
+.sc-counter strong {
+  color: var(--blue);
+  font-weight: 600;
+}
+
+.sc-arrow {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid #5889a444;
+  background: #0f1d29;
+  color: #c5e2ef;
+  transition: border-color .2s, background .2s;
+}
+
+.sc-arrow:hover {
+  border-color: #65cef0;
+  background: #163042;
+}
+
+.sc-viewport {
+  --slide-w: min(1040px, 80vw);
+  --slide-gap: 28px;
+  width: 100%;
+  overflow: hidden;
+  padding: 6px 0 18px;
+}
+
+.sc-track {
+  display: flex;
+  align-items: stretch;
+  gap: var(--slide-gap);
+  will-change: transform;
+}
+
+.sc-runway.is-manual-mode .sc-track {
+  transition: transform .55s cubic-bezier(.22, 1, .36, 1);
+}
+
+.sc-slide {
+  flex: 0 0 var(--slide-w);
+  display: flex;
+  transform-origin: center center;
+  transition: opacity .35s ease, transform .4s cubic-bezier(.22, 1, .36, 1);
+}
+
+.sc-slide.is-peek {
+  opacity: .42;
+  transform: scale(.93);
+  cursor: pointer;
+}
+
+.sc-slide.is-peek:hover {
+  opacity: .7;
+}
+
+.sc-slide.is-peek .sc-card {
+  pointer-events: none;
+}
+
+.sc-card {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: .9fr 1.4fr;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid #5386a140;
+  background: #0d1620;
+  box-shadow: 0 22px 54px #00000044;
+}
+
+.sc-slide.is-active .sc-card {
+  border-color: #52c8f266;
+}
+
+.sc-card-copy {
+  padding: 30px 30px;
+  border-right: 1px solid #ffffff12;
+  display: flex;
+  flex-direction: column;
+}
+
+.sc-card-copy .eyebrow {
+  font-size: 7.5px;
+  margin-bottom: 14px;
+}
+
+.sc-card-copy h3 {
+  font-size: 27px;
+  font-weight: 550;
+  line-height: 1.18;
+}
+
+.sc-card-copy > p {
+  font-size: 11.5px;
+  line-height: 1.8;
+  margin: 14px 0 18px;
+}
+
+.sc-card-copy ol {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.sc-card-copy li {
+  display: flex;
+  gap: 12px;
+  padding: 11px 0;
+  margin: 0;
+  border-top: 1px solid var(--rule);
+  align-items: flex-start;
+}
+
+.sc-card-copy li > span {
+  font-size: 9px;
+  color: #6bb9d8;
+  padding-top: 2px;
+}
+
+.sc-card-copy li strong {
+  display: block;
+  font-size: 11px;
+  color: #c7dde9;
+  font-weight: 550;
+}
+
+.sc-card-copy li small {
+  display: block;
+  font-size: 9.5px;
+  color: #7d9aae;
+  margin-top: 3px;
+}
+
+.sc-card-copy .team-gains {
+  margin-top: auto;
+  padding-top: 16px;
+}
+
+.sc-card-stage {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.sc-sources-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 20px;
+  border-bottom: 1px solid #48738c26;
+  background: #0b141e;
+  flex-wrap: wrap;
+}
+
+.sc-sources-label {
+  font-size: 7.5px;
+  letter-spacing: .16em;
+  color: #6b91a6;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.sc-sources-pills {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.sc-source-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 8px;
+  border-radius: 5px;
+  border: 1px solid #48718a30;
+  background: #0d1924;
+  color: #88a7b9;
+  font-size: 9px;
+}
+
+.sc-source-pill svg {
+  color: #6ec8e4;
+}
+
+.sc-source-pill i {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #3d6278;
+}
+
+.sc-source-pill.is-linked {
+  border-color: #52c8f255;
+  background: #122a3a;
+  color: #d8ecf6;
+}
+
+.sc-source-pill.is-linked i {
+  background: #6ee2d2;
+  box-shadow: 0 0 6px #6ee2d2aa;
+}
+
+.sc-source-pill.is-idle {
+  opacity: .36;
+}
+
+.sc-card-stage .uc-window {
+  flex: 1;
+  border: 0;
+  border-radius: 0;
+}
+
+.sc-card-stage .uc-window .window-bar {
+  display: none;
+}
+
+.sc-footer-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-top: 6px;
+  flex-wrap: wrap;
+}
+
+.sc-dots {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.sc-dot-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid #4a748d36;
+  background: #0d1620;
+  color: #8aa5b6;
+  font-size: 10.5px;
+  transition: all .2s;
+}
+
+.sc-dot-btn span {
+  font-size: 9px;
+  color: #5c89a2;
+}
+
+.sc-dot-btn.is-active {
+  border-color: #52c8f288;
+  background: #143347;
+  color: #e9f6fc;
+}
+
+.sc-dot-btn.is-active span {
+  color: #7adcf5;
+}
+
+.sc-scroll-meter {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.sc-scroll-meter small {
+  font-size: 8px;
+  letter-spacing: .16em;
+  color: #6c8ea2;
+}
+
+.sc-scroll-track {
+  width: 110px;
+  height: 3px;
+  border-radius: 3px;
+  background: #47718a33;
+  overflow: hidden;
+}
+
+.sc-scroll-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, #42bce8, #7ee7d5);
+  transform-origin: left;
+}
+
+/* ==========================================================================
+   LIGHT MODE OVERRIDES
+   ========================================================================== */
+[data-theme=light] .pb-card {
+  background: linear-gradient(145deg, #ffffff, #f2f7fa);
+  border-color: #355e7524;
+  box-shadow: 0 10px 28px #1834430a;
+}
+
+[data-theme=light] .pb-wide {
+  background: radial-gradient(ellipse at 78% 40%, #38bdf818, transparent 62%),
+    linear-gradient(145deg, #ffffff, #f1f7fa);
+}
+
+[data-theme=light] .pb-meta > span {
+  background: #dff0f7;
+  color: #146f90;
+}
+
+[data-theme=light] .pb-meta > small,
+[data-theme=light] .pb-flow-divider > small {
+  color: #3c728c;
+}
+
+[data-theme=light] .pb-copy li {
+  color: #456579;
+}
+
+[data-theme=light] .pb-window {
+  background: linear-gradient(135deg, #ffffff, #edf4f7);
+  border-color: #6d90a63b;
+}
+
+[data-theme=light] .sc-arrow {
+  background: #fff;
+  border-color: #355e7533;
+  color: #1d455b;
+}
+
+[data-theme=light] .sc-arrow:hover {
+  border-color: #1a7b9d;
+  background: #ebf4f8;
+}
+
+[data-theme=light] .sc-card {
+  background: #fff;
+  border-color: #355e7526;
+  box-shadow: 0 20px 46px #18344314;
+}
+
+[data-theme=light] .sc-slide.is-active .sc-card {
+  border-color: #1d86ab66;
+}
+
+[data-theme=light] .sc-card-copy {
+  border-right-color: #355e751f;
+}
+
+[data-theme=light] .sc-card-copy li strong {
+  color: #1f4459;
+}
+
+[data-theme=light] .sc-card-copy li small {
+  color: #547488;
+}
+
+[data-theme=light] .sc-sources-bar {
+  background: #f3f8fb;
+  border-bottom-color: #355e751f;
+}
+
+[data-theme=light] .sc-sources-label {
+  color: #4d7287;
+}
+
+[data-theme=light] .sc-source-pill {
+  background: #fff;
+  border-color: #4b78912b;
+  color: #486a7e;
+}
+
+[data-theme=light] .sc-source-pill svg {
+  color: #15779c;
+}
+
+[data-theme=light] .sc-source-pill.is-linked {
+  background: #fff;
+  border-color: #1e88ad66;
+  color: #193e53;
+  box-shadow: 0 2px 8px #0ea5e916;
+}
+
+[data-theme=light] .sc-source-pill.is-linked i {
+  background: #0d9488;
+  box-shadow: 0 0 6px #0d948866;
+}
+
+[data-theme=light] .sc-dot-btn {
+  background: #eef4f7;
+  border-color: #4f7b9433;
+  color: #456578;
+}
+
+[data-theme=light] .sc-dot-btn.is-active {
+  background: #176580;
+  border-color: #176580;
+  color: #fff;
+}
+
+[data-theme=light] .sc-dot-btn.is-active span {
+  color: #9de9fb;
+}
+
+[data-theme=light] .sc-scroll-meter small {
+  color: #557487;
+}
+
+[data-theme=light] .sc-scroll-track {
+  background: #355e7520;
+}
+
+[data-theme=light] .sc-scroll-fill {
+  background: linear-gradient(90deg, #176f91, #22b3c9);
+}
+
+/* ==========================================================================
+   COMPACT LAPTOP HEIGHT SAFETY (fits comfortably in 720px–820px height)
+   ========================================================================== */
+@media (max-height: 830px) and (min-width: 920px) {
+  .sc-runway.is-sticky-mode .sc-pin {
+    padding: 14px 0 12px;
+  }
+  .sc-header-wrap .eyebrow {
+    margin-bottom: 10px;
+  }
+  .sc-heading {
+    margin-bottom: 14px !important;
+  }
+  .sc-heading h2 {
+    font-size: 34px !important;
+  }
+  .sc-card-copy {
+    padding: 22px 24px;
+  }
+  .sc-card-copy h3 {
+    font-size: 23px;
+  }
+  .sc-card-copy > p {
+    margin: 10px 0 12px;
+  }
+  .sc-card-copy li {
+    padding: 8px 0;
+  }
+  .sc-card-stage .uc-content {
+    padding: 18px 22px 14px;
+  }
+  .sc-card-stage .uc-chart {
+    height: 124px;
+    margin: 16px 0 30px;
+  }
+  .sc-card-stage .uc-comparison {
+    margin: 16px 0 16px;
+  }
+  .sc-card-stage .uc-metric {
+    padding: 11px 0;
+  }
+  .sc-card-stage .uc-timeline {
+    margin: 14px 0;
+  }
+  .sc-card-stage .uc-timeline button {
+    padding: 11px 0;
+  }
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================================== */
+@media (max-width: 1040px) {
+  .pb-wide {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .sc-header-right {
+    width: 310px;
+  }
+}
+
+@media (max-width: 919px) {
+  .platform-bento {
+    grid-template-columns: 1fr;
+  }
+  .pb-half .pb-window {
+    min-height: 0;
+  }
+  .solutions-section {
+    padding-top: 65px;
+    padding-bottom: 65px;
+  }
+  .sc-heading {
+    display: block !important;
+    margin-bottom: 24px !important;
+  }
+  .sc-header-right {
+    width: auto;
+    align-items: flex-start;
+    margin-top: 18px;
+  }
+  .sc-viewport {
+    --slide-w: 88vw;
+    --slide-gap: 16px;
+  }
+  .sc-card {
+    grid-template-columns: 1fr;
+  }
+  .sc-card-copy {
+    border-right: 0;
+    border-bottom: 1px solid var(--rule);
+    padding: 24px 22px;
+  }
+  .sc-card-copy h3 {
+    font-size: 24px;
+  }
+}
+
+@media (max-width: 600px) {
+  .pb-wide,
+  .pb-half {
+    padding: 20px;
+  }
+  .sc-viewport {
+    --slide-w: 91vw;
+    --slide-gap: 12px;
+  }
+}
