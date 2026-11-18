@@ -18,16 +18,16 @@ export default function ConvergingFlow() {
   return <div className="converging-flow" aria-hidden="true">
     <svg viewBox="0 0 1440 520" preserveAspectRatio="xMidYMid slice">
       <defs>
-        <linearGradient id="cta-thread" x1="0" x2="1"><stop stopColor="#295e6b"/><stop offset=".43" stopColor="#398fa1"/><stop offset=".68" stopColor="#82fff0"/><stop offset="1" stopColor="#287b8e"/></linearGradient>
-        <radialGradient id="cta-radiance"><stop stopColor="#45f4df" stopOpacity=".3"/><stop offset=".35" stopColor="#25b5b9" stopOpacity=".12"/><stop offset="1" stopColor="#10222c" stopOpacity="0"/></radialGradient>
+        <linearGradient id="cta-thread" x1="0" x2="1"><stop stopColor="#16445e"/><stop offset=".42" stopColor="#2b7ea3"/><stop offset=".68" stopColor="#8ce4fc"/><stop offset=".82" stopColor="#d8f9ff"/><stop offset="1" stopColor="#276c8e"/></linearGradient>
+        <radialGradient id="cta-radiance"><stop stopColor="#58dcfa" stopOpacity=".28"/><stop offset=".38" stopColor="#1d7ba3" stopOpacity=".12"/><stop offset="1" stopColor="#081520" stopOpacity="0"/></radialGradient>
         <filter id="cta-soft-glow" x="-50%" y="-100%" width="200%" height="300%"><feGaussianBlur stdDeviation="6"/></filter>
       </defs>
       <ellipse className="flow-radiance" cx="1020" cy="260" rx="390" ry="155" fill="url(#cta-radiance)"/>
       <g className="strand-field" fill="none" stroke="url(#cta-thread)">
         {strands.map((s,i)=><path key={i} d={s.d} strokeWidth={s.width} opacity={s.opacity}/>)}
       </g>
-      <g className="strand-field" fill="none" stroke="#6ffff0" filter="url(#cta-soft-glow)" opacity=".28">{strands.filter((_,i)=>i%12===0).map((s,i)=><path key={i} d={s.d} strokeWidth="3"/>)}</g>
-      <g fill="none" stroke="#b8fff7" strokeWidth="1.1" className="flow-tracers strand-field">{strands.filter((_,i)=>[9,24,39].includes(i)).map((s,i)=><path key={i} d={s.d} pathLength="1000" style={{animationDelay:`${-i*5}s`,animationDuration:`18s`}}/>)}</g>
+      <g className="strand-field" fill="none" stroke="#6be4ff" filter="url(#cta-soft-glow)" opacity=".26">{strands.filter((_,i)=>i%12===0).map((s,i)=><path key={i} d={s.d} strokeWidth="3"/>)}</g>
+      <g fill="none" stroke="#e6fbff" strokeWidth="1.15" className="flow-tracers strand-field">{strands.filter((_,i)=>[9,24,39].includes(i)).map((s,i)=><path key={i} d={s.d} pathLength="1000" style={{animationDelay:`${-i*5}s`,animationDuration:`18s`}}/>)}</g>
     </svg>
   </div>;
 }

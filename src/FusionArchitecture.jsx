@@ -57,15 +57,15 @@ const destinations = [
 function Stream({ d, index, portX, portY, state }) {
   return (
     <g className={'arch-stream-group is-' + state}>
-      <path d={d} fill="none" stroke="#3ea8cd" strokeWidth="7" opacity=".06" className="fusion-stream-halo" />
-      <path d={d} fill="none" stroke="#387b99" strokeWidth="1.1" opacity=".6" className="fusion-stream-track" />
+      <path d={d} fill="none" stroke="#58dcfa" strokeWidth="7" opacity=".06" className="fusion-stream-halo" />
+      <path d={d} fill="none" stroke="#2b7ea3" strokeWidth="1.15" opacity=".68" className="fusion-stream-track" />
       <path
         d={d}
         className="fusion-stream"
         pathLength="100"
         style={{ animationDelay: `${-index * 1.05}s` }}
       />
-      <circle r="2.6" fill="#9eeeff" className="fusion-port" cx={portX} cy={portY} />
+      <circle r="2.6" fill="#c4f6ff" className="fusion-port" cx={portX} cy={portY} />
     </g>
   );
 }
@@ -105,18 +105,19 @@ export default function FusionArchitecture() {
       >
         <defs>
           <radialGradient id="arch-halo">
-            <stop stopColor="#28b9e8" stopOpacity=".21" />
-            <stop offset=".6" stopColor="#1b8db3" stopOpacity=".06" />
-            <stop offset="1" stopColor="#1b8db3" stopOpacity="0" />
+            <stop stopColor="#58dcfa" stopOpacity=".22" />
+            <stop offset=".55" stopColor="#1d7ba3" stopOpacity=".07" />
+            <stop offset="1" stopColor="#081520" stopOpacity="0" />
           </radialGradient>
           <linearGradient id="arch-stream">
-            <stop stopColor="#42c6ee" />
-            <stop offset="1" stopColor="#97f2dc" />
+            <stop stopColor="#58dcfa" />
+            <stop offset=".55" stopColor="#8ce4fc" />
+            <stop offset="1" stopColor="#e6fbff" />
           </linearGradient>
         </defs>
 
         <ellipse className="arch-halo-glow" cx="550" cy="265" rx="275" ry="240" fill="url(#arch-halo)" />
-        <g className="arch-floor" stroke="#4487a3" strokeWidth=".5" fill="none" opacity=".13">
+        <g className="arch-floor" stroke="#58b8dc" strokeWidth=".55" fill="none" opacity=".16">
           {Array.from({ length: 9 }, (_, i) => (
             <g key={i}>
               <path d={`M ${355 + i * 24} 350 L ${550 + i * 24} 445`} />
@@ -163,7 +164,7 @@ export default function FusionArchitecture() {
             >
               <rect className="arch-hit" x="4" y="14" width="242" height="68" rx="8" fill="transparent" />
               <rect className="arch-icon-plate" x="10" y="23" width="43" height="43" rx="10" />
-              <Icon x="19" y="32" width="25" height="25" color="#8fb6c9" strokeWidth="1.3" />
+              <Icon x="19" y="32" width="25" height="25" color="#8ce4fc" strokeWidth="1.3" />
               <text x="66" y="42" className="arch-title">
                 {s.title}
               </text>
@@ -203,7 +204,7 @@ export default function FusionArchitecture() {
             >
               <rect className="arch-hit" x="4" y="16" width="290" height="68" rx="8" fill="transparent" />
               <rect className="arch-icon-plate" x="10" y="25" width="43" height="43" rx="10" />
-              <Icon x="19" y="34" width="25" height="25" color="#8fb6c9" strokeWidth="1.3" />
+              <Icon x="19" y="34" width="25" height="25" color="#8ce4fc" strokeWidth="1.3" />
               <text x="66" y="44" className="arch-title">
                 {d.title}
               </text>

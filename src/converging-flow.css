@@ -11,7 +11,7 @@
   border: 0;
   border-top: 1px solid #52c8f23d;
   border-bottom: 1px solid #52c8f230;
-  background: #091822;
+  background: #081520;
 }
 
 .converging-flow {
@@ -35,8 +35,8 @@
   z-index: -1;
   pointer-events: none;
   background:
-    linear-gradient(90deg, #091822 0%, #091822f2 28%, #091822a6 46%, #0918221e 72%, transparent 100%),
-    linear-gradient(180deg, #09182277, transparent 45%, #09182266);
+    linear-gradient(90deg, #081520 0%, #081520f2 28%, #081520a6 46%, #0815201e 72%, transparent 100%),
+    linear-gradient(180deg, #08152077, transparent 45%, #08152066);
 }
 
 .original-layout .fusion-banner .fusion-banner-copy {
