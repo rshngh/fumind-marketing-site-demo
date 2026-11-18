@@ -2,6 +2,7 @@
 html[data-theme=light]{background:#f5f8fa}
 .original-layout[data-theme=light]{--blue:#197895;--cyan:#167d9d;--muted:#526878;--line:#24475924;--rule:#24475926;background:#f5f8fa;color:#183443}
 [data-theme=light] header{background:#f5f8faf2;border-color:#284b6020}
+[data-theme=light] header .brand-logo{filter:brightness(.66) saturate(1.35) contrast(1.08)}
 [data-theme=light] nav a{color:#435e6e}[data-theme=light] nav a:hover{color:#106d8e}
 [data-theme=light] .theme-toggle{background:#e2edf2;color:#245570;border-color:#7a9aaa55}
 [data-theme=light] .button{color:#234b60;border-color:#527e9650;background:#edf4f7}
@@ -39,10 +40,21 @@ html[data-theme=light]{background:#f5f8fa}
 .original-layout[data-theme=light] #founder .experience-row strong,[data-theme=light] .engineering-stage h4{color:#294f64}
 .original-layout[data-theme=light] #about .thinking-statement h3 span{color:#197895}
 [data-theme=light] .engineering-caption,[data-theme=light] .engineering-note,[data-theme=light] .engineering-stage p{color:#54788c!important}
-.original-layout[data-theme=light] .supporter-section{background:#eaf2f6}.original-layout[data-theme=light] .supporter-grid h3{color:#31586d}
-.original-layout[data-theme=light] #contact.contact-section{background:radial-gradient(ellipse at top right,#d3e9f2,transparent 70%),#f6fafc}.original-layout[data-theme=light] #contact.contact-section h2 span{color:#197895}
-.original-layout[data-theme=light] .contact-grid .button.primary{background:#176580;color:white;border-color:#176580}
-[data-theme=light] .motion-toggle{color:#426d84;background:#eaf2f6;border-color:#7b9bad55}
+.original-layout[data-theme=light] .supporter-section{background:#eef4f7;border-top:1px solid #355e7520}
+.original-layout[data-theme=light] .supporter-grid article{background:#fff;border-color:#355e7522;box-shadow:0 6px 20px #18344309}
+/* Keep the closing contact & footer band as a high-contrast dark anchor in both themes. */
+.original-layout[data-theme=light] #contact.contact-section{background:radial-gradient(ellipse at 85% 0,#18496385,transparent 62%),#0b1a26;color:#edf5f9;border-top:3px solid #52c8f2}
+.original-layout[data-theme=light] #contact.contact-section .eyebrow{color:#76d0ea}
+.original-layout[data-theme=light] #contact.contact-section h2{color:#f0f6fa}
+.original-layout[data-theme=light] #contact.contact-section h2 span{color:#74d0eb}
+.original-layout[data-theme=light] #contact.contact-section .contact-grid p{color:#9eb6c6}
+.original-layout[data-theme=light] #contact.contact-section .contact-pending p{color:#86a5b8}
+.original-layout[data-theme=light] .contact-grid .button.primary{background:#b8e6f1;color:#103242;border-color:#c7f1f8}
+.original-layout[data-theme=light] #contact.contact-section .footer{border-top-color:#74a5be2e}
+.original-layout[data-theme=light] #contact.contact-section .footer .brand{color:#f0f6fa}
+.original-layout[data-theme=light] #contact.contact-section .footer .brand svg,.original-layout[data-theme=light] #contact.contact-section .footer .brand>span{color:#65cde9}
+.original-layout[data-theme=light] #contact.contact-section .footer>span,.original-layout[data-theme=light] #contact.contact-section .footer>a:last-child{color:#8aa6b8}
+[data-theme=light] .motion-toggle{color:#a8cadc;background:#132a3a;border-color:#689eb844}
 [data-theme=light] .plant-topline,[data-theme=light] .plant-topline>span:first-child,[data-theme=light] .plant-footnote{color:#55778c}
 [data-theme=light] .plant-caption{background:#e8f1f6;border-color:#7d9db24d}[data-theme=light] .plant-caption strong{color:#254d65}[data-theme=light] .plant-caption-description{color:#55778b}[data-theme=light] .plant-caption button{background:#d8e8f0;color:#2e637c}
 [data-theme=light] .advanced-architecture text{fill:#446c82}[data-theme=light] .advanced-architecture .fusion-wordmark{fill:#204a63}
@@ -103,4 +115,5 @@ html[data-theme=light]{background:#f8fafb}
 .original-layout[data-theme=light] .plant-topline i,.original-layout[data-theme=light] .plant-status{background:#258c8c;box-shadow:none}
 .original-layout[data-theme=light] .engineering-stage h4{color:#25495e}
 .original-layout[data-theme=light] .engineering-note>span{background:#27837f}
+.original-layout[data-theme=light] #about .about-products-note{color:#5a7788}
 .original-layout[data-theme=light] .workflow-rail-node{animation:none;fill:#5f92a9;stroke:#326b89}

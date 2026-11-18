@@ -1,23 +1,28 @@
-.original-layout .supporter-section{background:#0a1016;border-block:1px solid #668ba01f}
-.original-layout .supporter-section .section{padding-top:64px;padding-bottom:60px}
+.original-layout .supporter-section{background:#0b131b;border-top:1px solid #668ba024;border-bottom:0}
+.original-layout .supporter-section .section{padding-top:72px;padding-bottom:76px}
 .original-layout .supporter-section h2{font-size:34px}
-.original-layout .supporter-section .section-heading{margin-bottom:30px}
+.original-layout .supporter-section .section-heading{margin-bottom:34px}
 .original-layout .supporter-section .heading-description p{font-size:12px}
-.original-layout .supporter-grid{gap:0;border-block:1px solid #6c90a32b}
-.original-layout .supporter-grid article{min-height:110px;padding:24px 30px;background:none;border:0;border-right:1px solid #6c90a32b;border-radius:0}
-.original-layout .supporter-grid article:last-child{border-right:0}
-.original-layout .supporter-grid h3{font-size:19px;line-height:1.4;font-weight:500;color:#b9cdd9;max-width:280px;letter-spacing:-.025em}
-.original-layout #contact.contact-section{background:radial-gradient(ellipse at 95% 0,#17344755,transparent 65%),#080e14;padding-top:75px}
-.original-layout .contact-grid{grid-template-columns:1fr auto;gap:50px;padding-bottom:25px}
+.original-layout .supporter-grid{grid-template-columns:repeat(4,1fr);gap:18px;border:0}
+.original-layout .supporter-grid article{min-height:124px;padding:22px 20px;background:#f4f8fb;border:1px solid #6c90a33b;border-radius:10px;justify-content:center;align-items:center;box-shadow:0 8px 24px #00000024}
+.original-layout .supporter-logo{display:block;max-width:100%;height:auto;object-fit:contain}
+.original-layout .supporter-logo-ssh{max-height:70px;width:auto}
+.original-layout .supporter-logo-rwth{max-height:34px;width:100%;max-width:220px}
+.original-layout .supporter-logo-dehub{max-height:46px;width:auto}
+.original-layout .supporter-logo-aws{max-height:44px;width:auto}
+.original-layout #contact.contact-section{background:radial-gradient(ellipse at 85% 0,#1b4d6870,transparent 62%),#0c1e2c;border-top:1px solid #52c8f23d;padding-top:84px}
+.original-layout .contact-grid{grid-template-columns:1fr auto;gap:50px;padding-bottom:32px}
 .original-layout #contact.contact-section h2{font-size:43px;line-height:1.15;font-weight:550;letter-spacing:-.04em}
 .original-layout #contact.contact-section h2 span{color:#77cce7}
 .original-layout #contact.contact-section .contact-grid p{font-size:12px;line-height:1.9;max-width:490px;margin:24px 0 0}
 .original-layout #contact .contact-pending{padding:0;background:none;border:0;border-radius:0}
-.original-layout #contact.contact-section .contact-pending p{font-size:9px;color:#718c9d;margin:12px 0 0;text-align:center}
-.original-layout .contact-grid .button.primary{min-width:255px;padding:19px 23px;font-size:13px;gap:25px;border-radius:7px;background:#b8e6f1;color:#133647;border:1px solid #c7f1f8;box-shadow:none}
+.original-layout #contact.contact-section .contact-pending p{font-size:9px;color:#7e9cae;margin:12px 0 0;text-align:center}
+.original-layout .contact-grid .button.primary{min-width:255px;padding:19px 23px;font-size:13px;gap:25px;border-radius:7px;background:#b8e6f1;color:#103242;border:1px solid #c7f1f8;box-shadow:none;font-weight:550}
 .original-layout .contact-demo-button[aria-disabled=true]{cursor:default}
 .original-layout .contact-demo-button[aria-disabled=true]:hover{transform:none}
-.original-layout #contact.contact-section .footer{margin-top:35px;padding:26px 0;border-top:1px solid #668ba02b}
-.original-layout #contact.contact-section .footer>span{color:#657d8c}
-@media(max-width:1000px){.original-layout #contact.contact-section h2{font-size:35px}.original-layout .contact-grid{gap:25px}}
-@media(max-width:700px){.original-layout .supporter-section h2{font-size:30px}.original-layout .supporter-section .section{padding-top:48px;padding-bottom:48px}.original-layout .supporter-grid{grid-template-columns:1fr}.original-layout .supporter-grid article{min-height:85px;border-right:0;border-bottom:1px solid #6c90a32b;padding:22px 10px}.original-layout .supporter-grid article:last-child{border-bottom:0}.original-layout .supporter-grid h3{font-size:18px}.original-layout #contact.contact-section{padding-top:50px}.original-layout .contact-grid{grid-template-columns:1fr;gap:28px}.original-layout #contact.contact-section h2{font-size:32px}.original-layout #contact .contact-pending{max-width:none}.original-layout .contact-grid .button.primary{width:100%}.original-layout #contact.contact-section .contact-pending p{text-align:left}.original-layout #contact.contact-section .footer{margin-top:20px}}
+.original-layout #contact.contact-section .footer{margin-top:40px;padding:26px 0;border-top:1px solid #668ba033}
+.original-layout #contact.contact-section .footer .brand-logo{width:23px;height:23px}
+.original-layout #contact.contact-section .footer>span{color:#7792a3}
+@media(max-width:1000px){.original-layout .supporter-grid{grid-template-columns:repeat(2,1fr)}.original-layout #contact.contact-section h2{font-size:35px}.original-layout .contact-grid{gap:25px}}
+@media(max-width:700px){.original-layout .supporter-section h2{font-size:30px}.original-layout .supporter-section .section{padding-top:52px;padding-bottom:56px}.original-layout .supporter-grid{grid-template-columns:repeat(2,1fr);gap:12px}.original-layout .supporter-grid article{min-height:104px;padding:18px 14px}.original-layout .supporter-logo-ssh{max-height:58px}.original-layout .supporter-logo-dehub{max-height:38px}.original-layout .supporter-logo-aws{max-height:36px}.original-layout #contact.contact-section{padding-top:56px}.original-layout .contact-grid{grid-template-columns:1fr;gap:28px}.original-layout #contact.contact-section h2{font-size:32px}.original-layout #contact .contact-pending{max-width:none}.original-layout .contact-grid .button.primary{width:100%}.original-layout #contact.contact-section .contact-pending p{text-align:left}.original-layout #contact.contact-section .footer{margin-top:24px}}
+@media(max-width:440px){.original-layout .supporter-grid{grid-template-columns:1fr}}
