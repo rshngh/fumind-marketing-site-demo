@@ -1,20 +1,407 @@
-.original-layout #founder .founder-grid{grid-template-columns:1.3fr 1fr;gap:48px;border-block:1px solid #648aa033;padding:36px 0}
-.original-layout #founder .founder-profile{display:flex;flex-direction:column;border:0;border-radius:0;background:none;overflow:visible}
-.original-layout #founder .founder-portrait{min-height:0;width:112px;height:112px;flex-shrink:0;justify-content:flex-start;padding:18px;background:linear-gradient(140deg,#1c3849,#10212e);border:1px solid #719fb83d;border-radius:9px;overflow:hidden}
-.original-layout #founder .founder-portrait>strong{font-size:43px;letter-spacing:-.065em;color:#c1dce9;font-weight:500;line-height:1}
-.original-layout #founder .founder-portrait>strong span{color:#70cde5}
-.original-layout #founder .founder-portrait small{font-size:5px;left:18px;bottom:13px;letter-spacing:.08em;color:#7698ac}
-.original-layout #founder .founder-bio{padding:26px 0 0;max-width:470px;flex:1}
-.original-layout #founder .founder-bio .eyebrow{font-size:8px;margin-bottom:12px}
-.original-layout #founder .founder-bio h3{font-size:33px;font-weight:550;letter-spacing:-.04em}
-.original-layout #founder .founder-bio>strong{font-size:11px;margin:12px 0 20px;color:#83b7cc}
-.original-layout #founder .founder-bio p{font-size:13px;line-height:1.85;color:#92a9b7;max-width:450px}
-.original-layout #founder .founder-bio a{font-size:11px;padding-top:25px;margin-top:0;color:#8ed2e7}
-.original-layout #founder .experience-card{background:none;border:0;border-left:1px solid #648aa033;border-radius:0;padding:6px 0 6px 36px}
-.original-layout #founder .experience-card>.eyebrow{font-size:8px;margin-bottom:18px}
-.original-layout #founder .experience-card>h3{font-size:24px;font-weight:500;line-height:1.3;margin-bottom:26px;max-width:300px}
-.original-layout #founder .experience-row{padding:22px 0;border-top:1px solid #648aa029;gap:16px}
-.original-layout #founder .experience-row>span{font-size:9px;color:#6d9db5;padding-top:2px}
-.original-layout #founder .experience-row strong{font-size:13px;color:#c2dce8;font-weight:500}
-.original-layout #founder .experience-row p{font-size:11px;color:#819cac;line-height:1.85;margin-top:8px}
-@media(max-width:700px){.original-layout #founder .founder-grid{grid-template-columns:1fr;gap:30px;padding:28px 0}.original-layout #founder .experience-card{border-left:0;border-top:1px solid #648aa033;padding:28px 0 0}.original-layout #founder .founder-bio h3{font-size:30px}.original-layout #founder .founder-bio p{font-size:12px}.original-layout #founder .experience-card>h3{max-width:none}.original-layout #founder .founder-portrait{width:96px;height:96px}}
+/* ==========================================================================
+   07 / THE FOUNDER — Sculpted Executive Split Panel
+   Distinct container surface from the open feature sections, with restrained
+   editorial interior typography (zero nested box/pill clutter).
+   ========================================================================== */
+
+.fd-card {
+  --fd-rule: #648aa029;
+  --fd-rule-hover: #70cbe852;
+  --fd-kicker: #6ec9e6;
+  --fd-title: #f0f7fb;
+  --fd-cred: #8fc8de;
+  --fd-body: #94aebd;
+  --fd-strong: #e8f3f9;
+  --fd-org: #6c9db5;
+  --fd-num: #63bad9;
+  --fd-num-hover: #9be8ff;
+  --fd-pedigree: #7aa3b8;
+
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.24fr);
+  border-radius: 16px;
+  border: 1px solid #59859e36;
+  background: linear-gradient(155deg, #0d1822 0%, #091119 100%);
+  overflow: hidden;
+  box-shadow:
+    inset 0 1px 0 #c4f2ff1a,
+    0 24px 60px #03091066;
+}
+
+/* Razor-sharp subtle top-edge light catch along outer bezel */
+.fd-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 6%;
+  width: 52%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #8ae2fc66 38%, #c8f6ff80 54%, transparent);
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* ---------- LEFT PANE: EXECUTIVE IDENTITY PLATE ---------- */
+.fd-left {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 44px 42px 40px;
+  background:
+    radial-gradient(ellipse at 12% 0%, #3fb4db17 0%, transparent 58%),
+    linear-gradient(165deg, #10202d 0%, #0b1620 100%);
+  border-right: 1px solid var(--fd-rule);
+  overflow: hidden;
+}
+
+/* Subtle architectural monogram watermark recessed in upper-right */
+.fd-watermark {
+  position: absolute;
+  top: -14px;
+  right: 18px;
+  font-size: 132px;
+  font-weight: 600;
+  letter-spacing: -0.07em;
+  line-height: 1;
+  color: #8ad8f5;
+  opacity: 0.045;
+  pointer-events: none;
+  user-select: none;
+}
+
+.fd-watermark span {
+  color: #6fd3ef;
+}
+
+.fd-identity {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.fd-seal {
+  width: 60px;
+  height: 60px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(circle at 25% 20%, #72d9f726, transparent 65%),
+    linear-gradient(145deg, #183447, #0e202e);
+  border: 1px solid #7fc3de3d;
+  box-shadow: inset 0 1px 0 #d0f6ff22, 0 8px 20px #040d144d;
+  font-size: 23px;
+  font-weight: 600;
+  letter-spacing: -0.06em;
+  color: #ddeef6;
+  line-height: 1;
+}
+
+.fd-seal span {
+  color: #6fd3ef;
+}
+
+.fd-kicker {
+  font-size: 10px;
+  font-weight: 550;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--fd-kicker);
+  margin-bottom: 7px;
+}
+
+.fd-identity-copy h3 {
+  font-size: 30px;
+  font-weight: 550;
+  letter-spacing: -0.04em;
+  line-height: 1.08;
+  color: var(--fd-title);
+  margin: 0;
+}
+
+.fd-credential {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--fd-cred);
+  margin-top: 6px;
+}
+
+.fd-bio {
+  position: relative;
+  font-size: 14.5px;
+  line-height: 1.8;
+  color: var(--fd-body);
+  margin: 28px 0 0;
+  padding-top: 26px;
+  border-top: 1px solid var(--fd-rule);
+}
+
+.fd-left-foot {
+  position: relative;
+  margin-top: auto;
+  padding-top: 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+/* Quiet typographic affiliation line (no pill noise) */
+.fd-pedigree {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--fd-pedigree);
+}
+
+.fd-pedigree i {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #5ca8c466;
+}
+
+/* Crisp editorial CTA link with subtle bottom hairline accent */
+.fd-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #c8f1fc;
+  text-decoration: none;
+  padding-bottom: 5px;
+  border-bottom: 1px solid #74d3ee55;
+  transition: color 0.2s ease, border-color 0.2s ease, gap 0.2s ease;
+}
+
+.fd-cta svg {
+  transition: transform 0.2s ease;
+}
+
+.fd-cta:hover {
+  color: #f0fbff;
+  border-bottom-color: #9aeaff;
+}
+
+.fd-cta:hover svg {
+  transform: translate(2px, -2px);
+}
+
+/* ---------- RIGHT PANE: ARCHITECTURAL CREDENTIAL LEDGER ---------- */
+.fd-right {
+  display: flex;
+  flex-direction: column;
+  padding: 44px 48px 40px;
+}
+
+.fd-right-head {
+  margin-bottom: 10px;
+}
+
+.fd-track-title {
+  font-size: 25px;
+  font-weight: 550;
+  letter-spacing: -0.032em;
+  line-height: 1.2;
+  color: var(--fd-title);
+  margin: 0;
+}
+
+.fd-ledger {
+  display: flex;
+  flex-direction: column;
+  margin-top: 18px;
+  flex: 1;
+}
+
+.fd-ledger-row {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  gap: 18px;
+  align-items: baseline;
+  padding: 24px 0;
+  border-top: 1px solid var(--fd-rule);
+  transition: border-color 0.22s ease;
+}
+
+.fd-ledger-row:last-child {
+  padding-bottom: 4px;
+}
+
+.fd-ledger-row:hover {
+  border-top-color: var(--fd-rule-hover);
+}
+
+.fd-ledger-num {
+  font-size: 12px;
+  font-weight: 550;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.08em;
+  color: var(--fd-num);
+  transition: color 0.22s ease;
+}
+
+.fd-ledger-row:hover .fd-ledger-num {
+  color: var(--fd-num-hover);
+}
+
+.fd-ledger-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.fd-ledger-top strong {
+  font-size: 16px;
+  font-weight: 550;
+  letter-spacing: -0.015em;
+  color: var(--fd-strong);
+}
+
+/* Clean typographic org metadata (no pill box) */
+.fd-ledger-org {
+  font-size: 10px;
+  font-weight: 550;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--fd-org);
+  white-space: nowrap;
+}
+
+.fd-ledger-body p {
+  font-size: 14px;
+  line-height: 1.72;
+  color: var(--fd-body);
+  margin: 7px 0 0;
+}
+
+/* ==========================================================================
+   LIGHT MODE OVERRIDES
+   ========================================================================== */
+[data-theme=light] .fd-card {
+  --fd-rule: #2447591f;
+  --fd-rule-hover: #1879984d;
+  --fd-kicker: #167895;
+  --fd-title: #143344;
+  --fd-cred: #176c8b;
+  --fd-body: #4d6879;
+  --fd-strong: #15384b;
+  --fd-org: #3a758f;
+  --fd-num: #1a7b9d;
+  --fd-num-hover: #0e5d79;
+  --fd-pedigree: #497187;
+
+  border-color: #355e7526;
+  background: linear-gradient(155deg, #ffffff 0%, #f5f9fc 100%);
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    0 16px 40px #1834430f;
+}
+
+[data-theme=light] .fd-card::before {
+  background: linear-gradient(90deg, transparent, #2596be44 38%, #38bdf855 54%, transparent);
+}
+
+[data-theme=light] .fd-left {
+  background:
+    radial-gradient(ellipse at 12% 0%, #38bdf818 0%, transparent 58%),
+    linear-gradient(165deg, #f3f9fc 0%, #eaf3f8 100%);
+}
+
+[data-theme=light] .fd-watermark {
+  color: #166c8c;
+  opacity: 0.055;
+}
+
+[data-theme=light] .fd-seal {
+  background:
+    radial-gradient(circle at 25% 20%, #38bdf822, transparent 65%),
+    linear-gradient(145deg, #e1eff6, #cfe3ee);
+  border-color: #2b719036;
+  box-shadow: inset 0 1px 0 #ffffffcc, 0 6px 16px #18344312;
+  color: #153c52;
+}
+
+[data-theme=light] .fd-seal span {
+  color: #147da0;
+}
+
+[data-theme=light] .fd-pedigree i {
+  background: #2f75914d;
+}
+
+[data-theme=light] .fd-cta {
+  color: #145e7b;
+  border-bottom-color: #19789552;
+}
+
+[data-theme=light] .fd-cta:hover {
+  color: #0d445b;
+  border-bottom-color: #146f8e;
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================================== */
+@media (max-width: 960px) {
+  .fd-card {
+    grid-template-columns: 1fr;
+  }
+
+  .fd-left {
+    border-right: 0;
+    border-bottom: 1px solid var(--fd-rule);
+    padding: 34px 32px;
+  }
+
+  .fd-right {
+    padding: 34px 32px;
+  }
+
+  .fd-left-foot {
+    padding-top: 24px;
+  }
+}
+
+@media (max-width: 600px) {
+  .fd-left,
+  .fd-right {
+    padding: 26px 22px;
+  }
+
+  .fd-identity {
+    gap: 14px;
+  }
+
+  .fd-seal {
+    width: 52px;
+    height: 52px;
+    font-size: 20px;
+  }
+
+  .fd-identity-copy h3 {
+    font-size: 25px;
+  }
+
+  .fd-watermark {
+    font-size: 96px;
+    right: 12px;
+  }
+
+  .fd-ledger-row {
+    grid-template-columns: 28px minmax(0, 1fr);
+    gap: 12px;
+    padding: 20px 0;
+  }
+}
