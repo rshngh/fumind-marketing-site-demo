@@ -137,6 +137,20 @@ html[data-theme=light]{background:#f8fafb}
 .original-layout[data-theme=light] .iso-box.cargo .box-right{fill:#235775}
 .original-layout[data-theme=light] .plant-caption{background:#ffffffeb;backdrop-filter:blur(10px);border-color:#9fc6da;box-shadow:0 12px 28px #0e416017,inset 0 1px 0 #fff}
 .original-layout[data-theme=light] .plant-topline i,.original-layout[data-theme=light] .plant-status{background:#0ea5e9;box-shadow:0 0 9px #0ea5e999}
+.original-layout[data-theme=light] .plant-callout{opacity:.86}
+.original-layout[data-theme=light] .plant-callout-line{stroke:#4e90ad;opacity:.7}
+.original-layout[data-theme=light] .plant-callout-anchor{fill:#1885ad}
+.original-layout[data-theme=light] .plant-callout-bg{fill:#ffffffeb;stroke:#8ab8ce;filter:drop-shadow(0 4px 10px #0f3a5414)}
+.original-layout[data-theme=light] .plant-callout-dot{fill:#4e95b5}
+.original-layout[data-theme=light] .plant-callout-text{fill:#22485d}
+.original-layout[data-theme=light] .plant-callout.is-core .plant-callout-bg{fill:#eef8fc;stroke:#1f89b0}
+.original-layout[data-theme=light] .plant-callout.is-core .plant-callout-dot{fill:#0ea5e9}
+.original-layout[data-theme=light] .plant-callout.is-core .plant-callout-text{fill:#11394f}
+.original-layout[data-theme=light] .plant-callout.is-selected .plant-callout-line{stroke:#0ea5e9;opacity:1}
+.original-layout[data-theme=light] .plant-callout.is-selected .plant-callout-anchor{fill:#0ea5e9}
+.original-layout[data-theme=light] .plant-callout.is-selected .plant-callout-bg{fill:#176580;stroke:#176580;filter:drop-shadow(0 6px 14px #0e4c692e)}
+.original-layout[data-theme=light] .plant-callout.is-selected .plant-callout-dot{fill:#8bf2e0;filter:none}
+.original-layout[data-theme=light] .plant-callout.is-selected .plant-callout-text{fill:#ffffff}
 
 /* 02 / Fusion Architecture */
 .original-layout[data-theme=light] .advanced-architecture .arch-halo-glow{opacity:.85}
@@ -186,6 +200,16 @@ html[data-theme=light]{background:#f8fafb}
 .original-layout[data-theme=light] .workflow-rail-pulse{stroke:#0ea5e9;stroke-width:2.4;filter:drop-shadow(0 0 5px #0ea5e9cc)}
 .original-layout[data-theme=light] .workflow-rail-node{fill:#ffffff;stroke:#2b85aa;stroke-width:1.35;animation:workflow-anchor-light 10s linear infinite}
 
+.original-layout[data-theme=light] #about.about-section{background:radial-gradient(ellipse at 50% 0,#38bdf81c,transparent 62%),#edf4f8;border-block:1px solid #355e7522}
+.original-layout[data-theme=light] #about .principle-card{background:#fff;border-color:#355e7524;box-shadow:0 10px 28px #1834430c}
+.original-layout[data-theme=light] #about .principle-card:before{background:linear-gradient(90deg,#1a84ab,#29b6cc 55%,transparent 85%);opacity:.85}
+.original-layout[data-theme=light] #about .principle-card:hover{border-color:#1c84aa77;box-shadow:0 16px 36px #18344314,0 0 20px #0ea5e916}
+.original-layout[data-theme=light] #about .principle-icon{background:linear-gradient(145deg,#e6f4f9,#d5ebf4);border-color:#1e82a633;color:#147192;box-shadow:none}
+.original-layout[data-theme=light] #about .principle-num{color:#497890}
+.original-layout[data-theme=light] #about .principle-card h3{color:#15364a}
+.original-layout[data-theme=light] #about .principle-card p{color:#4d6b7d}
+.original-layout[data-theme=light] #about .principle-tag{border-top-color:#355e751f;color:#167190}
+.original-layout[data-theme=light] #about .principle-tag i{background:#0d9488;box-shadow:0 0 6px #0d948866}
 .original-layout[data-theme=light] .engineering-stage h4{color:#25495e}
 .original-layout[data-theme=light] .engineering-note>span{background:#27837f}
 .original-layout[data-theme=light] #about .about-products-note{color:#5a7788}

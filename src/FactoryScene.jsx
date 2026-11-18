@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useReducedMotion } from 'motion/react';
 import { Pause, Play } from 'lucide-react';
 import './factory.css';
@@ -11,17 +11,29 @@ const stations = {
   production:['Production systems','Orders and operations connect to the wider factory.'],
   robotics:['Automation cell','Machine activity becomes part of the same picture.'],
   quality:['Quality inspection','Inspection events stay connected to production context.'],
-  systems:['Operations & quality','Connected views make relationships visible.'],
+  systems:['AI & Analytics','Connected views and insights make relationships visible.'],
   process:['Process equipment','Process signals retain their engineering context.'],
 };
+const tourOrder = ['fusion','machining','production','systems','process','quality','robotics'];
+const callouts = [
+  { id:'fusion', label:'FuMind Fusion', x:68, y:-156, w:108, lx:44, ly:-144, tx:10, ty:-82, core:true },
+  { id:'machining', label:'Machines · OPC UA', x:-178, y:-182, w:122, lx:-117, ly:-182, tx:-76, ty:-150 },
+  { id:'production', label:'MES & ERP', x:224, y:-156, w:88, lx:210, ly:-144, tx:186, ty:-112 },
+  { id:'robotics', label:'Automation', x:-258, y:-94, w:90, lx:-213, ly:-94, tx:-184, ty:-84 },
+  { id:'quality', label:'Quality inspection', x:-226, y:128, w:120, lx:-166, ly:128, tx:-146, ty:92 },
+  { id:'process', label:'Process', x:116, y:178, w:76, lx:78, ly:178, tx:46, ty:152 },
+  { id:'systems', label:'AI & Analytics', x:256, y:96, w:102, lx:205, ly:96, tx:186, ty:62 },
+];
 function Pulse({ path, duration=4, delay=0, enabled }) {return <g className="plant-pulse-group"><path d={path} fill="none" stroke="#27768e" strokeWidth="1.3" opacity=".65" className="plant-trace"/>{enabled&&<><circle r="3" fill="#96ecff" filter="url(#factory-glow)" className="plant-pulse-head"><animateMotion dur={`${duration}s`} begin={`${-delay}s`} repeatCount="indefinite" path={path}/></circle><circle r="1.7" fill="#5abdcf" className="plant-pulse-tail"><animateMotion dur={`${duration}s`} begin={`${-delay-duration/2}s`} repeatCount="indefinite" path={path}/></circle></>}</g>}
 export default function FactoryScene({motionEnabled=true}){
- const reduced=useReducedMotion(),[paused,setPaused]=useState(false),[selected,setSelected]=useState('fusion');
+ const reduced=useReducedMotion(),[paused,setPaused]=useState(false),[selected,setSelected]=useState('fusion'),[interacted,setInteracted]=useState(false);
  const moving=motionEnabled&&!paused&&!reduced;
- const station=(id,x,y,children)=> <g transform={`translate(${project(x,y).join(' ')})`} className={'factory-station '+(selected===id?'selected':'')} tabIndex="0" role="button" aria-label={`Explore ${stations[id][0]}`} onMouseEnter={()=>setSelected(id)} onFocus={()=>setSelected(id)} onClick={()=>setSelected(id)} onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();setSelected(id)}}}><title>{stations[id][0]}</title>{children}</g>;
+ useEffect(()=>{if(!moving||interacted)return;const id=window.setInterval(()=>{setSelected(curr=>tourOrder[(tourOrder.indexOf(curr)+1)%tourOrder.length])},4200);return ()=>window.clearInterval(id)},[moving,interacted]);
+ const choose=(id)=>{setInteracted(true);setSelected(id)};
+ const station=(id,x,y,children)=> <g transform={`translate(${project(x,y).join(' ')})`} className={'factory-station '+(selected===id?'selected':'')} tabIndex="0" role="button" aria-label={`Explore ${stations[id][0]}`} onMouseEnter={()=>choose(id)} onFocus={()=>choose(id)} onClick={()=>choose(id)} onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();choose(id)}}}><title>{stations[id][0]}</title>{children}</g>;
  return <div className={'factory-scene '+(moving?'is-running':'is-paused')}>
  <div className="plant-topline"><span><i/> CONNECTED FACTORY</span><span>CONCEPT EXPLORER</span></div>
- <svg viewBox="0 0 680 580" className="plant-svg" aria-label="Interactive animated factory with connected machines, a conveyor, process tanks, and a central FuMind Fusion hub">
+ <svg viewBox="0 60 680 470" className="plant-svg" aria-label="Interactive animated factory with connected machines, a conveyor, process tanks, and a central FuMind Fusion hub">
  <defs>
   <radialGradient id="plant-ambient"><stop stopColor="#167caf" stopOpacity=".2"/><stop offset="1" stopColor="#167caf" stopOpacity="0"/></radialGradient>
   <linearGradient id="plant-floor" x2="0.7" y2="1"><stop stopColor="#142c3b" stopOpacity=".7"/><stop offset="1" stopColor="#0a131c" stopOpacity=".2"/></linearGradient>
@@ -89,6 +101,16 @@ export default function FactoryScene({motionEnabled=true}){
  {[[-15,-12,45],[21,6,59],[0,24,34]].map(([x,y,h],i)=><g key={i}><path d={`M ${x-12} ${y-h} v ${h} a 12 6 0 0 0 24 0 v ${-h} Z`} fill="url(#tank-metal)" stroke="#60879a" strokeWidth=".6"/><ellipse cx={x} cy={y-h} rx="12" ry="6" fill="#a3bfca" stroke="#628b9e"/><path d={`M ${x-12} ${y-10} a 12 6 0 0 0 24 0`} fill="none" stroke="#274e63" strokeWidth="2"/><path d={`M ${x} ${y-h-4} v -6`} stroke="#79a3b9" strokeWidth="4"/><rect x={x+3} y={y-h+11} width="3" height={h*.4} rx="1.5" fill="#62d4e9" className="tank-level"/></g>)}
  <path d="M -25 0 L -39 8 L -39 24 L -14 37 L 7 25" fill="none" stroke="#376d89" strokeWidth="5"/><path d="M -25 0 L -39 8 L -39 24 L -14 37 L 7 25" fill="none" stroke="#6ccce2" strokeWidth="1" strokeDasharray="4 8" className="pipe-flow"/>
  </>)}
+ {/* Floating interactive station callouts */}
+ <g className="plant-callouts">
+ {callouts.map(c=>{const isSel=selected===c.id;return <g key={c.id} className={'plant-callout'+(c.core?' is-core':'')+(isSel?' is-selected':'')} onMouseEnter={()=>choose(c.id)} onClick={()=>choose(c.id)}>
+  <line x1={c.lx} y1={c.ly} x2={c.tx} y2={c.ty} className="plant-callout-line"/>
+  <circle cx={c.tx} cy={c.ty} r="2.2" className="plant-callout-anchor"/>
+  <rect x={c.x-c.w/2} y={c.y-12} width={c.w} height="24" rx="12" className="plant-callout-bg"/>
+  <circle cx={c.x-c.w/2+12} cy={c.y} r="2.5" className="plant-callout-dot"/>
+  <text x={c.x+5} y={c.y+3.3} textAnchor="middle" className="plant-callout-text">{c.label}</text>
+ </g>})}
+ </g>
  </g>
  </svg>
  <div className="plant-caption"><div><span className="plant-status"/><strong>{stations[selected][0]}</strong><span className="plant-caption-description">{stations[selected][1]}</span></div><button type="button" onClick={()=>setPaused(!paused)} aria-label={!motionEnabled?'Factory animation paused globally':paused?'Play factory animation':'Pause factory animation'} disabled={!!reduced||!motionEnabled}>{paused||reduced?<Play size={13}/>:<Pause size={13}/>}</button></div>
