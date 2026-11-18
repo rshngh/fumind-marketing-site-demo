@@ -1,0 +1,384 @@
+.original-layout #contact.contact-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #081520;
+  border-top: 1px solid #52c8f23d;
+  padding-top: 78px;
+}
+
+.footer-blueprint {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.footer-blueprint svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Soft veil keeps the subtle CAD grid atmospheric without competing with foreground copy */
+.original-layout #contact.contact-section:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, #081520 0%, #081520ee 34%, #08152096 58%, #08152038 82%, transparent 100%),
+    linear-gradient(180deg, #08152038 0%, transparent 28%, #061019c8 82%, #050d15f2 100%);
+}
+
+/* Contact row: crisp headline + CTA on left, jewel-scale animated FuMind emblem on right */
+.original-layout #contact .contact-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) auto;
+  gap: 56px;
+  align-items: center;
+  padding-bottom: 58px;
+}
+
+.original-layout #contact.contact-section h2 {
+  font-size: clamp(32px, 3.35vw, 43px);
+  line-height: 1.13;
+  font-weight: 550;
+  letter-spacing: -.042em;
+  color: #f0f7fb;
+  text-shadow: 0 2px 24px #040d14;
+}
+
+.original-layout #contact.contact-section h2 span {
+  color: #77d1ee;
+}
+
+.original-layout #contact.contact-section .contact-grid > div > p {
+  font-size: 13px;
+  line-height: 1.85;
+  max-width: 470px;
+  margin: 20px 0 0;
+  color: #a6c1d1;
+}
+
+.original-layout #contact .contact-pending {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px 22px;
+  margin-top: 28px;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.original-layout #contact .contact-grid .button.primary {
+  width: auto;
+  min-width: 236px;
+  justify-content: space-between;
+  padding: 15px 22px;
+  font-size: 12.5px;
+  gap: 20px;
+  border-radius: 8px;
+  background: #b8e6f1;
+  color: #0e2e3e;
+  border: 1px solid #cef3fa;
+  box-shadow: 0 10px 28px #0ea5e924;
+  font-weight: 550;
+}
+
+.original-layout #contact .contact-grid .button.primary:hover {
+  background: #d2f2fa;
+  border-color: #e6fbff;
+}
+
+.original-layout #contact .contact-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 10.5px;
+  color: #93b8cc;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.original-layout #contact .contact-status .status {
+  flex-shrink: 0;
+}
+
+/* Isometric neural glass stack + 3D rotating industrial gear stage */
+.fumind-emblem-stage {
+  width: 344px;
+  height: 336px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  margin-right: -4px;
+  opacity: 1;
+}
+
+.fumind-emblem-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* Calm precision motion across the 3D neural stack */
+.fb-radiance {
+  animation: fb-breathe 9s ease-in-out infinite;
+}
+
+.fb-neural-pulses path {
+  stroke-dasharray: 56 944;
+  animation: fb-signal 6.2s linear infinite;
+  opacity: 0.92;
+}
+
+.fb-node-halo {
+  animation: fb-node-halo-pulse 4.8s ease-in-out infinite;
+}
+
+.fb-node-core {
+  animation: fb-node-core-pulse 4.8s ease-in-out infinite;
+}
+
+.fb-node-core-hub {
+  animation: fb-node-hub-pulse 4.8s ease-in-out infinite;
+}
+
+@keyframes fb-signal {
+  from { stroke-dashoffset: 1000; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes fb-breathe {
+  0%, 100% { opacity: 0.78; }
+  50% { opacity: 1; }
+}
+
+@keyframes fb-node-halo-pulse {
+  0%, 100% { opacity: 0.04; }
+  45% { opacity: 0.26; }
+}
+
+@keyframes fb-node-core-pulse {
+  0%, 100% { opacity: 0.34; }
+  45% { opacity: 0.82; }
+}
+
+@keyframes fb-node-hub-pulse {
+  0%, 100% { opacity: 0.54; }
+  45% { opacity: 1; }
+}
+
+/* Advanced structured footer columns */
+.footer-columns {
+  display: grid;
+  grid-template-columns: 1.65fr repeat(3, minmax(120px, 1fr));
+  gap: 44px;
+  padding: 40px 0 36px;
+  border-top: 1px solid #669cb629;
+}
+
+.footer-brand-col {
+  max-width: 340px;
+}
+
+.footer-brand-col .brand {
+  font-size: 20px;
+  color: #f0f6fa;
+}
+
+.footer-brand-col .brand-logo {
+  width: 24px;
+  height: 24px;
+}
+
+.footer-brand-col p {
+  font-size: 11.5px;
+  line-height: 1.8;
+  color: #88a7b9;
+  margin: 14px 0 0;
+}
+
+.footer-meta-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 18px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1px solid #5eb6d62e;
+  background: #0d2130b0;
+  font-size: 9.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #88c6dc;
+}
+
+.footer-col h4 {
+  font-size: 9px;
+  font-weight: 550;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #6bc4e3;
+  margin: 0 0 16px;
+}
+
+.footer-col ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.footer-col a {
+  font-size: 11.5px;
+  color: #9ab5c5;
+  text-decoration: none;
+  transition: color 0.18s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.footer-col a:hover {
+  color: #e6f6fc;
+}
+
+/* Bottom utility bar */
+.original-layout #contact.contact-section .footer {
+  margin-top: 0;
+  padding: 20px 0 26px;
+  border-top: 1px solid #669cb622;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.original-layout #contact.contact-section .footer .footer-utility-note {
+  order: 0;
+  width: auto;
+  font-size: 10px;
+  color: #7794a6;
+  letter-spacing: 0.02em;
+}
+
+.footer-utility-actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.original-layout #contact.contact-section .footer .motion-toggle {
+  color: #9cc2d6;
+  background: #0e2231b8;
+  border: 1px solid #66a3c03a;
+  font-size: 9.5px;
+  padding: 7px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.original-layout #contact.contact-section .footer .motion-toggle:hover {
+  border-color: #77d4ee88;
+  color: #e4f6fc;
+}
+
+.footer-top-link {
+  font-size: 10px;
+  color: #8cb2c7;
+  text-decoration: none;
+  transition: color 0.18s ease;
+}
+
+.footer-top-link:hover {
+  color: #e8f8fd;
+}
+
+/* Respect global motion toggle & reduced motion */
+.motion-off .footer-blueprint *,
+.motion-off .fumind-emblem-stage * {
+  animation: none !important;
+}
+
+.motion-off .fb-neural-pulses {
+  opacity: 0 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer-blueprint *,
+  .fumind-emblem-stage * {
+    animation: none !important;
+  }
+  .fb-neural-pulses {
+    opacity: 0 !important;
+  }
+}
+
+@media (max-width: 1000px) {
+  .original-layout #contact .contact-grid {
+    gap: 32px;
+  }
+  .fumind-emblem-stage {
+    width: 268px;
+    height: 262px;
+    margin-right: 0;
+  }
+  .footer-columns {
+    grid-template-columns: 1.4fr repeat(3, 1fr);
+    gap: 28px;
+  }
+}
+
+@media (max-width: 760px) {
+  .original-layout #contact.contact-section {
+    padding-top: 56px;
+  }
+  .original-layout #contact .contact-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding-bottom: 40px;
+  }
+  .fumind-emblem-stage {
+    width: 248px;
+    height: 242px;
+    margin: 4px auto 0;
+  }
+  .original-layout #contact .contact-pending {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .original-layout #contact .contact-grid .button.primary {
+    width: 100%;
+  }
+  .footer-columns {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px 24px;
+    padding: 34px 0 30px;
+  }
+  .footer-brand-col {
+    grid-column: 1 / -1;
+    max-width: none;
+  }
+  .original-layout #contact.contact-section .footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .footer-utility-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+}

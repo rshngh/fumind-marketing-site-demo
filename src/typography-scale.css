@@ -1,0 +1,1305 @@
+/* ==========================================================================
+   Site-Wide Typography & Contrast Uplift
+   Brings the entire site up from micro 6–12px sizing to a clean, legible,
+   high-contrast editorial scale across dark and light modes.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Global Contrast Tokens & Base Copy
+   -------------------------------------------------------------------------- */
+.original-layout[data-theme=dark] {
+  --muted: #a8bcc9;
+}
+
+.original-layout[data-theme=light] {
+  --muted: #344e5e;
+}
+
+.original-layout .wrap,
+.original-layout .nav-wrap {
+  max-width: 1220px;
+}
+
+.original-layout p {
+  font-size: 15.5px;
+  line-height: 1.75;
+}
+
+/* --------------------------------------------------------------------------
+   2. Header & Navigation
+   -------------------------------------------------------------------------- */
+.original-layout .brand {
+  font-size: 24px;
+}
+
+.original-layout nav {
+  gap: 30px;
+}
+
+.original-layout nav a {
+  font-size: 14px;
+  font-weight: 450;
+}
+
+.original-layout[data-theme=dark] nav a {
+  color: #c2d3de;
+}
+
+.original-layout[data-theme=dark] nav a:hover {
+  color: #ffffff;
+}
+
+.original-layout[data-theme=light] nav a {
+  color: #294657;
+}
+
+.original-layout[data-theme=light] nav a:hover {
+  color: #0e6b8c;
+}
+
+.original-layout .nav-cta {
+  font-size: 13.5px;
+  font-weight: 500;
+  padding: 11px 18px;
+  gap: 12px;
+}
+
+/* --------------------------------------------------------------------------
+   3. Global Section Headings, Eyebrows & Section Footers
+   -------------------------------------------------------------------------- */
+.original-layout .eyebrow {
+  font-size: 11.5px;
+  letter-spacing: .14em;
+  margin-bottom: 20px;
+}
+
+.original-layout h2 {
+  font-size: clamp(34px, 3.6vw, 46px);
+  line-height: 1.13;
+}
+
+.original-layout .section-heading {
+  gap: 52px;
+  margin-bottom: 42px;
+}
+
+.original-layout .heading-description {
+  width: 390px;
+}
+
+.original-layout .heading-description p {
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+.original-layout .section-foot {
+  font-size: 13.5px;
+  line-height: 1.65;
+  padding-top: 22px;
+  margin-top: 28px;
+}
+
+.original-layout .section-foot a,
+.original-layout .text-link {
+  font-size: 13.5px;
+  font-weight: 500;
+}
+
+.original-layout[data-theme=dark] .section-foot {
+  color: #a0b8c7;
+}
+
+.original-layout[data-theme=dark] .section-foot strong {
+  color: #dcecf4;
+}
+
+.original-layout[data-theme=dark] .section-foot a,
+.original-layout[data-theme=dark] .text-link {
+  color: #84d2ee;
+}
+
+.original-layout[data-theme=light] .section-foot {
+  color: #365263;
+}
+
+.original-layout[data-theme=light] .section-foot strong {
+  color: #15364a;
+}
+
+.original-layout[data-theme=light] .section-foot a,
+.original-layout[data-theme=light] .text-link {
+  color: #126a8a;
+}
+
+/* --------------------------------------------------------------------------
+   4. 01 / Hero & Connected Factory Scene
+   -------------------------------------------------------------------------- */
+.original-layout .hero-copy .eyebrow {
+  font-size: 11px;
+  letter-spacing: .14em;
+}
+
+.original-layout h1 {
+  font-size: clamp(46px, 4.6vw, 60px);
+  line-height: 1.05;
+}
+
+.original-layout .hero-copy p {
+  font-size: 16px;
+  line-height: 1.75;
+  max-width: 470px;
+  margin-top: 24px;
+}
+
+.original-layout[data-theme=dark] .hero-copy p {
+  color: #b6cad6;
+}
+
+.original-layout[data-theme=light] .hero-copy p {
+  color: #324d5e;
+}
+
+.original-layout .actions {
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.original-layout .actions .button {
+  font-size: 13.5px;
+  font-weight: 500;
+  padding: 13px 20px;
+  gap: 14px;
+}
+
+.original-layout .hero-value {
+  font-size: 13.5px;
+}
+
+.original-layout .hero-bottom a {
+  font-size: 13px;
+}
+
+.original-layout[data-theme=dark] .hero-value {
+  color: #cce0ea;
+}
+
+.original-layout[data-theme=dark] .hero-bottom a {
+  color: #b8cdd9;
+}
+
+.original-layout[data-theme=light] .hero-value {
+  color: #1b3d50;
+}
+
+.original-layout[data-theme=light] .hero-bottom a {
+  color: #2b4f64;
+}
+
+.original-layout .plant-topline {
+  font-size: 10px;
+  letter-spacing: .13em;
+}
+
+.original-layout .plant-caption {
+  padding: 14px 18px;
+}
+
+.original-layout .plant-caption strong {
+  font-size: 14px;
+}
+
+.original-layout .plant-caption-description {
+  font-size: 12.5px;
+  line-height: 1.55;
+  margin-top: 4px;
+}
+
+.original-layout .plant-footnote {
+  font-size: 9.5px;
+  letter-spacing: .12em;
+}
+
+.original-layout .plant-callout-text {
+  font-size: 10.5px;
+}
+
+.original-layout[data-theme=dark] .plant-topline {
+  color: #8ab0c4;
+}
+
+.original-layout[data-theme=dark] .plant-topline > span:first-child {
+  color: #b4cddb;
+}
+
+.original-layout[data-theme=dark] .plant-caption strong {
+  color: #e6f4fb;
+}
+
+.original-layout[data-theme=dark] .plant-caption-description {
+  color: #a9c3d1;
+}
+
+.original-layout[data-theme=dark] .plant-footnote {
+  color: #82a3b6;
+}
+
+.original-layout[data-theme=light] .plant-topline,
+.original-layout[data-theme=light] .plant-topline > span:first-child,
+.original-layout[data-theme=light] .plant-footnote {
+  color: #385a6e;
+}
+
+.original-layout[data-theme=light] .plant-caption strong {
+  color: #14364a;
+}
+
+.original-layout[data-theme=light] .plant-caption-description {
+  color: #355467;
+}
+
+/* --------------------------------------------------------------------------
+   5. 02 / Meet FuMind Fusion Architecture
+   -------------------------------------------------------------------------- */
+.original-layout .advanced-architecture .arch-system .arch-title {
+  font-size: 14.5px;
+}
+
+.original-layout .advanced-architecture .arch-system .arch-detail {
+  font-size: 11.5px;
+}
+
+.original-layout .advanced-architecture .arch-live-caption {
+  font-size: 12px;
+}
+
+.original-layout .advanced-architecture .graphic-note {
+  font-size: 12px;
+}
+
+.original-layout[data-theme=dark] .advanced-architecture .arch-system .arch-title {
+  fill: #e4f2fa;
+}
+
+.original-layout[data-theme=dark] .advanced-architecture .arch-system .arch-detail {
+  fill: #b0c9d7;
+}
+
+.original-layout[data-theme=dark] .advanced-architecture .arch-live-caption {
+  fill: #b8d2df;
+}
+
+.original-layout[data-theme=dark] .advanced-architecture .graphic-note {
+  color: #9ab5c5;
+}
+
+.original-layout[data-theme=light] .advanced-architecture .arch-system .arch-title {
+  fill: #14374b;
+}
+
+.original-layout[data-theme=light] .advanced-architecture .arch-system .arch-detail,
+.original-layout[data-theme=light] .advanced-architecture .arch-live-caption {
+  fill: #38596d;
+}
+
+.original-layout[data-theme=light] .advanced-architecture .graphic-note {
+  color: #415f72;
+}
+
+/* --------------------------------------------------------------------------
+   6. 03 / The Fusion Platform (Bento + Interactive Capability Demos)
+   -------------------------------------------------------------------------- */
+.original-layout .pb-meta > span,
+.original-layout .pb-meta > small {
+  font-size: 11px;
+}
+
+.original-layout .pb-copy h3,
+.original-layout .pb-half-head h3 {
+  font-size: 29px;
+}
+
+.original-layout .pb-wide .pb-copy h3 {
+  font-size: 33px;
+}
+
+.original-layout .pb-copy p,
+.original-layout .pb-half-head p {
+  font-size: 15px;
+  line-height: 1.72;
+}
+
+.original-layout .pb-copy li {
+  font-size: 13.5px;
+  margin: 12px 0;
+}
+
+.original-layout .pb-flow-divider > small {
+  font-size: 10.5px;
+  letter-spacing: .16em;
+}
+
+.original-layout[data-theme=dark] .pb-meta > small {
+  color: #97c2d8;
+}
+
+.original-layout[data-theme=dark] .pb-copy li {
+  color: #c5d9e4;
+}
+
+.original-layout[data-theme=dark] .pb-flow-divider > small {
+  color: #90c5dd;
+}
+
+.original-layout[data-theme=light] .pb-copy li {
+  color: #2b4a5d;
+}
+
+/* Shared window chrome */
+.original-layout .window-bar {
+  font-size: 10.5px;
+  letter-spacing: .08em;
+  height: 42px;
+}
+
+.original-layout .window-bar small {
+  font-size: 9.5px;
+}
+
+.original-layout .diagram-note {
+  font-size: 11px;
+}
+
+.original-layout[data-theme=dark] .window-bar {
+  color: #acc6d5;
+}
+
+.original-layout[data-theme=dark] .diagram-note {
+  color: #8fa9b9;
+}
+
+.original-layout[data-theme=light] .window-bar {
+  color: #345466;
+}
+
+.original-layout[data-theme=light] .diagram-note {
+  color: #466476;
+}
+
+/* Harmonizer Demo */
+.original-layout .demo-heading small,
+.original-layout .ai-demo small {
+  font-size: 10px;
+  letter-spacing: .1em;
+}
+
+.original-layout .demo-heading h4 {
+  font-size: 19px;
+}
+
+.original-layout .demo-badge {
+  font-size: 9.5px;
+}
+
+.original-layout .mapping-label {
+  font-size: 10.5px;
+}
+
+.original-layout .mapping-source {
+  height: auto;
+  min-height: 82px;
+  padding: 11px 0;
+}
+
+.original-layout .mapping-source small {
+  font-size: 9.5px;
+}
+
+.original-layout .mapping-source dl {
+  font-size: 13px;
+  margin: 7px 0 4px;
+}
+
+.original-layout .mapping-source-name {
+  font-size: 11px;
+}
+
+.original-layout .mapping-bridge {
+  height: 246px;
+}
+
+.original-layout .mapping-entity > small {
+  font-size: 9.5px;
+}
+
+.original-layout .mapping-entity h5 {
+  font-size: 24px;
+}
+
+.original-layout .capability .mapping-entity > p {
+  font-size: 12px;
+}
+
+.original-layout .mapping-entity dl > div {
+  font-size: 11.5px;
+}
+
+.original-layout .mapping-review {
+  font-size: 11px;
+}
+
+.original-layout .mapping-stage {
+  font-size: 12px;
+}
+
+.original-layout .mapping-status-text {
+  height: 19px;
+}
+
+.original-layout .mapping-sequence > small {
+  font-size: 10.5px;
+}
+
+.original-layout[data-theme=dark] .demo-heading small,
+.original-layout[data-theme=dark] .ai-demo small {
+  color: #9cc3d8;
+}
+
+.original-layout[data-theme=dark] .demo-badge {
+  color: #92b4c8;
+}
+
+.original-layout[data-theme=dark] .mapping-label,
+.original-layout[data-theme=dark] .mapping-source dt,
+.original-layout[data-theme=dark] .mapping-entity dt {
+  color: #a1bece;
+}
+
+.original-layout[data-theme=dark] .mapping-source-name,
+.original-layout[data-theme=dark] .mapping-sequence > small {
+  color: #90b0c2;
+}
+
+.original-layout[data-theme=dark] .capability .mapping-entity > p {
+  color: #a8c7d8;
+}
+
+.original-layout[data-theme=dark] .mapping-review {
+  color: #b8d8dc;
+}
+
+/* Visualizer Demo */
+.original-layout .viz-legend {
+  font-size: 11px;
+}
+
+.original-layout .viz-axis,
+.original-layout .viz-times {
+  font-size: 10.5px;
+}
+
+.original-layout .viz-axis {
+  width: 28px;
+}
+
+.original-layout .viz-times {
+  padding-left: 38px;
+}
+
+.original-layout .viz-detail small {
+  font-size: 9.5px;
+}
+
+.original-layout .viz-detail strong {
+  font-size: 20px;
+}
+
+.original-layout .viz-detail strong span {
+  font-size: 11px;
+}
+
+.original-layout .capability .viz-detail p {
+  font-size: 11px;
+  max-width: 155px;
+}
+
+.original-layout[data-theme=dark] .viz-legend {
+  color: #b0cad9;
+}
+
+.original-layout[data-theme=dark] .viz-axis,
+.original-layout[data-theme=dark] .viz-times {
+  color: #9ab6c6;
+}
+
+.original-layout[data-theme=dark] .viz-detail small {
+  color: #a0c0d1;
+}
+
+.original-layout[data-theme=dark] .capability .viz-detail p {
+  color: #adc7d5;
+}
+
+/* Insights Demo */
+.original-layout .evidence-status {
+  font-size: 9.5px;
+}
+
+.original-layout .ai-question {
+  font-size: 14px;
+}
+
+.original-layout .ai-observation h4 {
+  font-size: 15px;
+}
+
+.original-layout .capability .ai-observation p {
+  font-size: 12.5px;
+  line-height: 1.65;
+}
+
+.original-layout .hypothesis-label {
+  font-size: 10.5px;
+}
+
+.original-layout .evidence-buttons button {
+  font-size: 11px;
+  padding: 7px 10px;
+}
+
+.original-layout .capability .evidence-excerpt {
+  font-size: 11.5px;
+}
+
+.original-layout .capability .ai-next p {
+  font-size: 11.5px;
+}
+
+.original-layout .ai-demo + .diagram-note {
+  font-size: 10px;
+}
+
+.original-layout[data-theme=dark] .ai-question {
+  color: #e6f3fa;
+}
+
+.original-layout[data-theme=dark] .capability .ai-observation p,
+.original-layout[data-theme=dark] .capability .evidence-excerpt,
+.original-layout[data-theme=dark] .capability .ai-next p {
+  color: #b4ccd9;
+}
+
+.original-layout[data-theme=dark] .evidence-buttons button {
+  color: #afc9d8;
+}
+
+/* --------------------------------------------------------------------------
+   7. 04 / How Fusion Works
+   -------------------------------------------------------------------------- */
+.original-layout .workflow-intro > p {
+  font-size: 16px;
+  line-height: 1.75;
+  max-width: 700px;
+}
+
+.original-layout .step-number {
+  font-size: 11px;
+  letter-spacing: .12em;
+}
+
+.original-layout .step h3 {
+  font-size: 21px;
+}
+
+.original-layout .step p {
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.original-layout[data-theme=dark] .step-number {
+  color: #90c6e0;
+}
+
+/* --------------------------------------------------------------------------
+   8. 05 / Manufacturing Use Cases Carousel & Fusion Finale Banner
+   -------------------------------------------------------------------------- */
+.original-layout .sc-header-right {
+  width: 440px;
+}
+
+.original-layout .sc-header-right > p {
+  font-size: 14.5px;
+  line-height: 1.7;
+  max-width: 440px;
+}
+
+.original-layout .sc-counter {
+  font-size: 13px;
+}
+
+.original-layout .sc-card-copy .eyebrow {
+  font-size: 10.5px;
+  margin-bottom: 12px;
+}
+
+.original-layout .sc-card-copy h3 {
+  font-size: 28px;
+}
+
+.original-layout .sc-card-copy > p {
+  font-size: 14px;
+  line-height: 1.68;
+}
+
+.original-layout .sc-card-copy li > span {
+  font-size: 11px;
+}
+
+.original-layout .sc-card-copy li strong {
+  font-size: 13.5px;
+}
+
+.original-layout .sc-card-copy li small {
+  font-size: 12px;
+}
+
+.original-layout .team-gains strong {
+  font-size: 13px;
+}
+
+.original-layout .team-gains p {
+  font-size: 12.5px;
+  line-height: 1.65;
+}
+
+.original-layout .sc-sources-label {
+  font-size: 10px;
+}
+
+.original-layout .sc-source-pill {
+  font-size: 11.5px;
+  padding: 5px 10px;
+}
+
+.original-layout .sc-dot-btn {
+  font-size: 13px;
+  padding: 9px 16px;
+}
+
+.original-layout .sc-dot-btn span {
+  font-size: 11px;
+}
+
+.original-layout .sc-scroll-meter small {
+  font-size: 10.5px;
+}
+
+.original-layout[data-theme=dark] .sc-counter,
+.original-layout[data-theme=dark] .sc-scroll-meter small {
+  color: #97b7ca;
+}
+
+.original-layout[data-theme=dark] .sc-card-copy li strong,
+.original-layout[data-theme=dark] .team-gains strong {
+  color: #dff0f8;
+}
+
+.original-layout[data-theme=dark] .sc-card-copy li small,
+.original-layout[data-theme=dark] .team-gains p {
+  color: #a4becd;
+}
+
+.original-layout[data-theme=dark] .sc-sources-label {
+  color: #90b7cc;
+}
+
+.original-layout[data-theme=dark] .sc-dot-btn {
+  color: #b0c7d6;
+}
+
+.original-layout[data-theme=light] .sc-card-copy li strong,
+.original-layout[data-theme=light] .team-gains strong {
+  color: #15384b;
+}
+
+.original-layout[data-theme=light] .sc-card-copy li small,
+.original-layout[data-theme=light] .team-gains p {
+  color: #39586b;
+}
+
+/* UsecaseDemo inside carousel cards */
+.original-layout .uc-heading small {
+  font-size: 10.5px;
+}
+
+.original-layout .uc-heading h4 {
+  font-size: 24px;
+}
+
+.original-layout .uc-heading p {
+  font-size: 13.5px;
+}
+
+.original-layout .uc-axis,
+.original-layout .uc-bars button > small {
+  font-size: 11.5px;
+}
+
+.original-layout .uc-axis {
+  width: 28px;
+}
+
+.original-layout .uc-evidence-title strong {
+  font-size: 14px;
+}
+
+.original-layout .uc-evidence-title > span {
+  font-size: 13px;
+}
+
+.original-layout .uc-evidence p,
+.original-layout .uc-next p {
+  font-size: 13px;
+  line-height: 1.68;
+}
+
+.original-layout .uc-tags span {
+  font-size: 11px;
+  padding: 5px 9px;
+}
+
+.original-layout .uc-next small {
+  font-size: 10.5px;
+}
+
+.original-layout .uc-window > .diagram-note {
+  font-size: 10.5px;
+}
+
+.original-layout .uc-compare-head > span,
+.original-layout .uc-compare-head small {
+  font-size: 10.5px;
+}
+
+.original-layout .uc-compare-head strong {
+  font-size: 15px;
+}
+
+.original-layout .uc-metric > span {
+  font-size: 13.5px;
+}
+
+.original-layout .uc-metric strong {
+  font-size: 15px;
+}
+
+.original-layout .uc-timeline time {
+  font-size: 12.5px;
+  width: 48px;
+}
+
+.original-layout .uc-timeline:before {
+  left: 72px;
+}
+
+.original-layout .uc-timeline strong {
+  font-size: 14px;
+}
+
+.original-layout .uc-timeline small {
+  font-size: 12px;
+}
+
+.original-layout[data-theme=dark] .uc-heading p,
+.original-layout[data-theme=dark] .uc-evidence p,
+.original-layout[data-theme=dark] .uc-next p,
+.original-layout[data-theme=dark] .uc-metric > span {
+  color: #aec7d5;
+}
+
+.original-layout[data-theme=dark] .uc-axis,
+.original-layout[data-theme=dark] .uc-bars button > small,
+.original-layout[data-theme=dark] .uc-compare-head > span,
+.original-layout[data-theme=dark] .uc-compare-head small,
+.original-layout[data-theme=dark] .uc-timeline small {
+  color: #9cb8c9;
+}
+
+.original-layout[data-theme=dark] .uc-window > .diagram-note {
+  color: #8faab9;
+}
+
+.original-layout[data-theme=light] .uc-heading p,
+.original-layout[data-theme=light] .uc-evidence p,
+.original-layout[data-theme=light] .uc-next p,
+.original-layout[data-theme=light] .uc-metric > span,
+.original-layout[data-theme=light] .uc-timeline small {
+  color: #365467;
+}
+
+/* Fusion edge-to-edge CTA banner (dark in both themes) */
+.original-layout .fusion-banner .eyebrow {
+  font-size: 11px;
+}
+
+.original-layout .fusion-banner p {
+  font-size: 16px;
+  line-height: 1.75;
+  max-width: 470px;
+  color: #c2dae6;
+}
+
+.original-layout .fusion-banner .button.primary {
+  font-size: 14px;
+  padding: 15px 24px;
+}
+
+.original-layout .fusion-banner .fusion-banner-next {
+  font-size: 13.5px;
+  color: #b7d9e9;
+}
+
+/* --------------------------------------------------------------------------
+   9. 06 / The FuMind Suite (ProductSuiteTabs & Mini Product UIs)
+   -------------------------------------------------------------------------- */
+.original-layout #products .pst-copy .eyebrow {
+  font-size: 11px;
+}
+
+.original-layout .pst-tabs button {
+  font-size: 15px;
+  font-weight: 450;
+}
+
+.original-layout .pst-tabs button span {
+  font-size: 11.5px;
+}
+
+.original-layout .pst-copy h3 {
+  font-size: 33px;
+}
+
+.original-layout .pst-copy > p {
+  font-size: 15.5px;
+  line-height: 1.75;
+}
+
+.original-layout .ps-highlights li {
+  font-size: 14px;
+}
+
+.original-layout .ps-detail-btn {
+  font-size: 13.5px;
+  padding: 13px 22px;
+}
+
+.original-layout .ps-coming-note {
+  font-size: 12px;
+}
+
+.original-layout .ps-mock-bar > small {
+  font-size: 10.5px;
+}
+
+.original-layout .ps-live-tag {
+  font-size: 10px;
+}
+
+.original-layout .ps-oee-ring small,
+.original-layout .ps-kpi-stack small,
+.original-layout .ps-sublabel {
+  font-size: 10px;
+}
+
+.original-layout .ps-kpi-stack strong {
+  font-size: 15px;
+}
+
+.original-layout .ps-driver-row > div:first-child {
+  font-size: 12px;
+}
+
+.original-layout .ps-edge-asset strong {
+  font-size: 12.5px;
+}
+
+.original-layout .ps-edge-asset small {
+  font-size: 10.5px;
+}
+
+.original-layout .ps-edge-hub small {
+  font-size: 9.5px;
+}
+
+.original-layout .ps-edge-stats span,
+.original-layout .ps-edge-target {
+  font-size: 10.5px;
+}
+
+.original-layout .ps-mes-id {
+  font-size: 11.5px;
+}
+
+.original-layout .ps-mes-top strong {
+  font-size: 13.5px;
+}
+
+.original-layout .ps-mes-status {
+  font-size: 9.5px;
+}
+
+.original-layout .ps-mes-meta {
+  font-size: 11px;
+}
+
+.original-layout .ps-mentor-q {
+  font-size: 13.5px;
+}
+
+.original-layout .ps-mentor-a-head small {
+  font-size: 10px;
+}
+
+.original-layout .ps-mentor-a li {
+  font-size: 12.5px;
+}
+
+.original-layout .ps-mentor-a li span {
+  font-size: 11px;
+}
+
+.original-layout .ps-mentor-sources span {
+  font-size: 10.5px;
+}
+
+.original-layout .ps-fusion-note {
+  font-size: 12.5px;
+}
+
+.original-layout[data-theme=dark] .pst-tabs button {
+  color: #a0b7c4;
+}
+
+.original-layout[data-theme=dark] .pst-tabs button span {
+  color: #7c98ab;
+}
+
+.original-layout[data-theme=dark] .ps-highlights li {
+  color: #c6dae5;
+}
+
+.original-layout[data-theme=dark] .ps-coming-note,
+.original-layout[data-theme=dark] .ps-oee-ring small,
+.original-layout[data-theme=dark] .ps-kpi-stack small,
+.original-layout[data-theme=dark] .ps-sublabel,
+.original-layout[data-theme=dark] .ps-edge-asset small,
+.original-layout[data-theme=dark] .ps-mes-meta,
+.original-layout[data-theme=dark] .ps-fusion-note {
+  color: #9cb8c9;
+}
+
+.original-layout[data-theme=dark] .ps-driver-row > div:first-child {
+  color: #c2d6e2;
+}
+
+.original-layout[data-theme=light] .ps-highlights li {
+  color: #2a495c;
+}
+
+/* --------------------------------------------------------------------------
+   10. 07 / The Founder
+   -------------------------------------------------------------------------- */
+.original-layout #founder .founder-portrait small {
+  font-size: 8.5px;
+}
+
+.original-layout #founder .founder-bio .eyebrow,
+.original-layout #founder .experience-card > .eyebrow {
+  font-size: 11px;
+}
+
+.original-layout #founder .founder-bio h3 {
+  font-size: 35px;
+}
+
+.original-layout #founder .founder-bio > strong {
+  font-size: 14px;
+}
+
+.original-layout #founder .founder-bio p {
+  font-size: 15.5px;
+  line-height: 1.78;
+  max-width: 500px;
+}
+
+.original-layout #founder .founder-bio a {
+  font-size: 14px;
+}
+
+.original-layout #founder .experience-card > h3 {
+  font-size: 26px;
+  max-width: 360px;
+}
+
+.original-layout #founder .experience-row > span {
+  font-size: 12px;
+}
+
+.original-layout #founder .experience-row strong {
+  font-size: 15.5px;
+}
+
+.original-layout #founder .experience-row p {
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.original-layout[data-theme=dark] #founder .founder-portrait small {
+  color: #9ebdce;
+}
+
+.original-layout[data-theme=dark] #founder .founder-bio > strong {
+  color: #97cfe4;
+}
+
+.original-layout[data-theme=dark] #founder .founder-bio p,
+.original-layout[data-theme=dark] #founder .experience-row p {
+  color: var(--muted);
+}
+
+.original-layout[data-theme=dark] #founder .experience-row > span {
+  color: #8cc0d9;
+}
+
+.original-layout[data-theme=dark] #founder .experience-row strong {
+  color: #e0eff6;
+}
+
+.original-layout[data-theme=light] #founder .founder-bio > strong {
+  color: #156c8c;
+}
+
+.original-layout[data-theme=light] #founder .founder-bio p,
+.original-layout[data-theme=light] #founder .experience-row p {
+  color: var(--muted);
+}
+
+.original-layout[data-theme=light] #founder .experience-row strong {
+  color: #14384d;
+}
+
+/* --------------------------------------------------------------------------
+   11. 08 / Our Supporters
+   -------------------------------------------------------------------------- */
+.original-layout .supporter-section h2 {
+  font-size: clamp(32px, 3.2vw, 40px);
+}
+
+.original-layout .supporter-section .heading-description p {
+  font-size: 15px;
+  line-height: 1.72;
+}
+
+/* --------------------------------------------------------------------------
+   12. 09 / Contact & Footer (dark anchor in both themes)
+   -------------------------------------------------------------------------- */
+.original-layout #contact.contact-section .contact-grid > div > p {
+  font-size: 15.5px;
+  line-height: 1.75;
+  max-width: 510px;
+  color: #c2d8e4;
+}
+
+.original-layout #contact .contact-grid .button.primary {
+  font-size: 14.5px;
+  padding: 16px 24px;
+}
+
+.original-layout #contact .contact-status {
+  font-size: 13px;
+  color: #aecddc;
+}
+
+.original-layout #contact .footer-brand-col p {
+  font-size: 13.5px;
+  line-height: 1.72;
+  color: #a8c3d3;
+}
+
+.original-layout #contact .footer-meta-pill {
+  font-size: 11px;
+  color: #a6d8eb;
+}
+
+.original-layout #contact .footer-col h4 {
+  font-size: 11px;
+  color: #82d3ef;
+}
+
+.original-layout #contact .footer-col a {
+  font-size: 13.5px;
+  color: #b8cfdc;
+}
+
+.original-layout #contact .footer-col a:hover {
+  color: #ffffff;
+}
+
+.original-layout #contact.contact-section .footer .footer-utility-note {
+  font-size: 12.5px;
+  color: #9ab6c7;
+}
+
+.original-layout #contact.contact-section .footer .motion-toggle {
+  font-size: 12px;
+  padding: 8px 14px;
+  color: #bad8e8;
+}
+
+.original-layout #contact .footer-top-link {
+  font-size: 12.5px;
+  color: #aacadc;
+}
+
+/* --------------------------------------------------------------------------
+   13. Viewport Height Safety for Sticky Carousel (fits cleanly without clipping)
+   -------------------------------------------------------------------------- */
+@media (max-height: 960px) and (min-width: 920px) {
+  .original-layout .sc-runway.is-sticky-mode .sc-pin {
+    padding: 14px 0 14px;
+  }
+  .original-layout .sc-header-wrap .eyebrow {
+    margin-bottom: 10px;
+  }
+  .original-layout .sc-heading {
+    margin-bottom: 14px !important;
+  }
+  .original-layout .sc-heading h2 {
+    font-size: clamp(30px, 3vw, 38px) !important;
+  }
+  .original-layout .sc-card-copy {
+    padding: 22px 26px;
+  }
+  .original-layout .sc-card-copy h3 {
+    font-size: 25px;
+  }
+  .original-layout .sc-card-copy > p {
+    font-size: 13.5px;
+    line-height: 1.62;
+    margin: 10px 0 12px;
+  }
+  .original-layout .sc-card-copy li {
+    padding: 8px 0;
+  }
+  .original-layout .sc-card-copy li strong {
+    font-size: 13px;
+  }
+  .original-layout .sc-card-copy li small {
+    font-size: 11.5px;
+  }
+  .original-layout .sc-card-copy .team-gains {
+    padding-top: 12px;
+  }
+  .original-layout .sc-sources-bar {
+    padding: 10px 18px;
+  }
+  .original-layout .uc-content {
+    padding: 18px 22px 12px;
+  }
+  .original-layout .uc-heading h4 {
+    margin: 6px 0;
+    font-size: 22px;
+  }
+  .original-layout .uc-chart {
+    height: 122px;
+    margin: 16px 0 30px;
+  }
+  .original-layout .uc-evidence {
+    padding: 13px 15px;
+  }
+  .original-layout .uc-evidence p,
+  .original-layout .uc-next p {
+    font-size: 12.5px;
+    line-height: 1.58;
+    margin-top: 6px;
+  }
+  .original-layout .uc-tags {
+    margin-top: 9px;
+  }
+  .original-layout .uc-next {
+    margin-top: 12px;
+  }
+  .original-layout .uc-window > .diagram-note {
+    padding: 9px 20px;
+  }
+  .original-layout .uc-comparison {
+    margin: 14px 0 14px;
+  }
+  .original-layout .uc-metric {
+    padding: 11px 0;
+  }
+  .original-layout .uc-timeline {
+    margin: 12px 0;
+  }
+  .original-layout .uc-timeline button {
+    padding: 10px 0;
+  }
+  .original-layout .sc-viewport {
+    padding: 4px 0 12px;
+  }
+  .original-layout .sc-footer-bar {
+    margin-top: 2px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   14. Responsive Adjustments (Tablet & Mobile)
+   -------------------------------------------------------------------------- */
+@media (max-width: 1040px) {
+  .original-layout .heading-description,
+  .original-layout .sc-header-right {
+    width: 320px;
+  }
+  .original-layout nav {
+    gap: 20px;
+  }
+  .original-layout nav a {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 700px) {
+  .original-layout .heading-description,
+  .original-layout .sc-header-right {
+    width: auto;
+  }
+  .original-layout .eyebrow {
+    font-size: 10.5px;
+  }
+  .original-layout .hero-copy p {
+    font-size: 15px;
+  }
+  .original-layout .actions .button {
+    font-size: 13px;
+    padding: 13px 16px;
+  }
+  .original-layout .hero-value {
+    font-size: 12.5px;
+  }
+  .original-layout .hero-bottom a {
+    font-size: 12px;
+    max-width: none;
+  }
+  .original-layout .section-foot,
+  .original-layout .section-foot a {
+    font-size: 12.5px;
+  }
+  .original-layout .step p {
+    font-size: 13.5px;
+  }
+  .original-layout .pst-tabs button {
+    font-size: 13px;
+  }
+  .original-layout #founder .founder-bio p {
+    font-size: 14.5px;
+  }
+}

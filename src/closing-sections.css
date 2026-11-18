@@ -13,19 +13,8 @@
 .original-layout .supporter-logo-rwth{max-height:36px;width:100%;max-width:230px}
 .original-layout .supporter-logo-dehub{max-height:48px;width:auto}
 .original-layout .supporter-logo-aws{max-height:44px;width:auto}
-.original-layout #contact.contact-section{background:radial-gradient(ellipse at 85% 0,#1b4d6870,transparent 62%),#0c1e2c;border-top:1px solid #52c8f23d;padding-top:84px}
-.original-layout .contact-grid{grid-template-columns:1fr auto;gap:50px;padding-bottom:32px}
-.original-layout #contact.contact-section h2{font-size:43px;line-height:1.15;font-weight:550;letter-spacing:-.04em}
-.original-layout #contact.contact-section h2 span{color:#77cce7}
-.original-layout #contact.contact-section .contact-grid p{font-size:12px;line-height:1.9;max-width:490px;margin:24px 0 0}
-.original-layout #contact .contact-pending{padding:0;background:none;border:0;border-radius:0}
-.original-layout #contact.contact-section .contact-pending p{font-size:9px;color:#7e9cae;margin:12px 0 0;text-align:center}
-.original-layout .contact-grid .button.primary{min-width:255px;padding:19px 23px;font-size:13px;gap:25px;border-radius:7px;background:#b8e6f1;color:#103242;border:1px solid #c7f1f8;box-shadow:none;font-weight:550}
 .original-layout .contact-demo-button[aria-disabled=true]{cursor:default}
 .original-layout .contact-demo-button[aria-disabled=true]:hover{transform:none}
-.original-layout #contact.contact-section .footer{margin-top:40px;padding:26px 0;border-top:1px solid #668ba033}
-.original-layout #contact.contact-section .footer .brand-logo{width:23px;height:23px}
-.original-layout #contact.contact-section .footer>span{color:#7792a3}
-@media(max-width:1000px){.original-layout .supporter-grid{grid-template-columns:repeat(2,1fr)}.original-layout .supporter-grid article:nth-child(2n){border-right:0}.original-layout .supporter-grid article:nth-child(-n+2){border-bottom:1px solid var(--rule)}.original-layout #contact.contact-section h2{font-size:35px}.original-layout .contact-grid{gap:25px}}
-@media(max-width:700px){.original-layout .supporter-section h2{font-size:30px}.original-layout .supporter-section .section{padding-top:52px;padding-bottom:56px}.original-layout .supporter-grid{grid-template-columns:repeat(2,1fr);gap:0}.original-layout .supporter-grid article{min-height:104px;padding:20px 16px}.original-layout .supporter-logo-ssh{max-height:60px}.original-layout .supporter-logo-dehub{max-height:38px}.original-layout .supporter-logo-aws{max-height:36px}.original-layout #contact.contact-section{padding-top:56px}.original-layout .contact-grid{grid-template-columns:1fr;gap:28px}.original-layout #contact.contact-section h2{font-size:32px}.original-layout #contact .contact-pending{max-width:none}.original-layout .contact-grid .button.primary{width:100%}.original-layout #contact.contact-section .contact-pending p{text-align:left}.original-layout #contact.contact-section .footer{margin-top:24px}}
+@media(max-width:1000px){.original-layout .supporter-grid{grid-template-columns:repeat(2,1fr)}.original-layout .supporter-grid article:nth-child(2n){border-right:0}.original-layout .supporter-grid article:nth-child(-n+2){border-bottom:1px solid var(--rule)}}
+@media(max-width:700px){.original-layout .supporter-section h2{font-size:30px}.original-layout .supporter-section .section{padding-top:52px;padding-bottom:56px}.original-layout .supporter-grid{grid-template-columns:repeat(2,1fr);gap:0}.original-layout .supporter-grid article{min-height:104px;padding:20px 16px}.original-layout .supporter-logo-ssh{max-height:60px}.original-layout .supporter-logo-dehub{max-height:38px}.original-layout .supporter-logo-aws{max-height:36px}}
 @media(max-width:440px){.original-layout .supporter-grid{grid-template-columns:1fr}.original-layout .supporter-grid article{border-right:0;border-bottom:1px solid var(--rule);min-height:94px}.original-layout .supporter-grid article:last-child{border-bottom:0}}

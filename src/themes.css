@@ -50,17 +50,20 @@ html[data-theme=light]{background:#f5f8fa}
 .original-layout[data-theme=light] .supporter-logo{opacity:.9}
 .original-layout[data-theme=light] .supporter-grid article:hover .supporter-logo{opacity:1}
 /* Keep the closing contact & footer band as a high-contrast dark anchor in both themes. */
-.original-layout[data-theme=light] #contact.contact-section{background:radial-gradient(ellipse at 85% 0,#18496385,transparent 62%),#0b1a26;color:#edf5f9;border-top:3px solid #52c8f2}
+.original-layout[data-theme=light] #contact.contact-section{background:#081520;color:#edf5f9;border-top:2px solid #52c8f2}
 .original-layout[data-theme=light] #contact.contact-section .eyebrow{color:#76d0ea}
-.original-layout[data-theme=light] #contact.contact-section h2{color:#f0f6fa}
-.original-layout[data-theme=light] #contact.contact-section h2 span{color:#74d0eb}
-.original-layout[data-theme=light] #contact.contact-section .contact-grid p{color:#9eb6c6}
-.original-layout[data-theme=light] #contact.contact-section .contact-pending p{color:#86a5b8}
-.original-layout[data-theme=light] .contact-grid .button.primary{background:#b8e6f1;color:#103242;border-color:#c7f1f8}
-.original-layout[data-theme=light] #contact.contact-section .footer{border-top-color:#74a5be2e}
-.original-layout[data-theme=light] #contact.contact-section .footer .brand{color:#f0f6fa}
-.original-layout[data-theme=light] #contact.contact-section .footer .brand svg,.original-layout[data-theme=light] #contact.contact-section .footer .brand>span{color:#65cde9}
-.original-layout[data-theme=light] #contact.contact-section .footer>span,.original-layout[data-theme=light] #contact.contact-section .footer>a:last-child{color:#8aa6b8}
+.original-layout[data-theme=light] #contact.contact-section h2{color:#f0f7fb}
+.original-layout[data-theme=light] #contact.contact-section h2 span{color:#77d1ee}
+.original-layout[data-theme=light] #contact.contact-section .contact-grid>div>p{color:#a6c1d1}
+.original-layout[data-theme=light] #contact.contact-section .contact-status{color:#8eb3c7}
+.original-layout[data-theme=light] #contact .contact-grid .button.primary{background:#b8e6f1;color:#0e2e3e;border-color:#cef3fa}
+.original-layout[data-theme=light] #contact .footer-brand-col .brand{color:#f0f6fa}
+.original-layout[data-theme=light] #contact .footer-brand-col .brand>span{color:#65cde9}
+.original-layout[data-theme=light] #contact .footer-brand-col p{color:#88a7b9}
+.original-layout[data-theme=light] #contact .footer-col h4{color:#6bc4e3}
+.original-layout[data-theme=light] #contact .footer-col a{color:#9ab5c5}
+.original-layout[data-theme=light] #contact .footer-col a:hover{color:#e6f6fc}
+.original-layout[data-theme=light] #contact .footer-utility-note,.original-layout[data-theme=light] #contact .footer-top-link{color:#8aa6b8}
 [data-theme=light] .motion-toggle{color:#a8cadc;background:#132a3a;border-color:#689eb844}
 [data-theme=light] .plant-topline,[data-theme=light] .plant-topline>span:first-child,[data-theme=light] .plant-footnote{color:#55778c}
 [data-theme=light] .plant-caption{background:#e8f1f6;border-color:#7d9db24d}[data-theme=light] .plant-caption strong{color:#254d65}[data-theme=light] .plant-caption-description{color:#55778b}[data-theme=light] .plant-caption button{background:#d8e8f0;color:#2e637c}
