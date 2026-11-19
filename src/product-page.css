@@ -60,6 +60,16 @@
   margin-bottom: 90px;
 }
 
+.product-hero.is-orbit {
+  grid-template-columns: 1fr 1.32fr;
+  gap: 30px;
+  align-items: center;
+}
+
+.product-hero.is-orbit .product-hero-visual {
+  gap: 0;
+}
+
 .product-hero-copy {
   display: flex;
   flex-direction: column;
@@ -154,6 +164,7 @@
   background: rgba(82, 200, 242, 0.05);
   border: 1px solid rgba(82, 200, 242, 0.15);
 }
+
 
 /* Deep dive capabilities */
 .product-capabilities-section {

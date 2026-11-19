@@ -1,0 +1,81 @@
+/* ============================================================
+   FuMind Orbit - Unpanelled Isometric Conveyor Inspection
+   Matches FactoryScene size, negative margins, and open layout
+   ============================================================ */
+
+.orbit-hero-scene {
+  position: relative;
+  align-self: center;
+  min-width: 0;
+  margin: -24px -56px 0 -40px;
+  isolation: isolate;
+  background: none;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.orbit-hero-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+
+/* Subtle Animated Breathing in Scanner Curtain */
+.is-running .orbit-scan-curtain {
+  animation: scanBreathe 2.4s ease-in-out infinite;
+}
+
+@keyframes scanBreathe {
+  0%, 100% { opacity: 0.8; }
+  50% { opacity: 1; }
+}
+
+/* Light Theme Support */
+[data-theme='light'] .orbit-hero-scene .plant-topline {
+  color: #4a6a7c;
+}
+
+[data-theme='light'] .orbit-hero-scene .plant-caption {
+  background: linear-gradient(120deg, #e6f2f9, #d8eaf5);
+  border-color: #9ac4d8;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+}
+
+[data-theme='light'] .orbit-hero-scene .plant-caption strong {
+  color: #1a384a;
+}
+
+[data-theme='light'] .orbit-hero-scene .plant-caption-description {
+  color: #4a6e84;
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .orbit-hero-scene * {
+    animation: none !important;
+  }
+}
+
+/* Responsive adjustments */
+@media (min-width: 1400px) {
+  .orbit-hero-scene {
+    margin-left: -40px;
+    margin-right: -75px;
+  }
+}
+
+@media (max-width: 1000px) and (min-width: 701px) {
+  .orbit-hero-scene {
+    margin-left: -25px;
+    margin-right: -25px;
+  }
+}
+
+@media (max-width: 700px) {
+  .orbit-hero-scene {
+    margin: 30px -20px 0;
+    max-width: 550px;
+  }
+}

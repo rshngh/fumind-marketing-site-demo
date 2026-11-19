@@ -24,41 +24,54 @@ import {
   Clock,
 } from 'lucide-react';
 import { products, ProductVisual } from './ProductSuite';
+import OrbitConveyorInspection from './OrbitConveyorInspection';
 import fumindLogo from './assets/fumind-logo.png';
 import './product-page.css';
 
 const productDetails = {
   orbit: {
-    category: 'NO-CODE INDUSTRIAL AI',
-    headline: 'Adopt industrial AI without specialized programming.',
+    category: 'IMAGE QUALITY // NO-CODE AI',
+    headline: 'Automated visual defect inspection.',
+    subheadline: 'Inline AI Image Segmentation.',
     description:
-      'FuMind Orbit enables manufacturing and quality teams to build, configure, and deploy AI models for visual inspection, tabular process analytics, and plain-language project assistance without writing custom software.',
+      'FuMind Orbit integrates directly with existing line cameras to detect hairline scratches, inclusions, and surface blemishes with pixel-level segmentation masks—cutting manual inspection effort by up to 80% without line stoppages.',
     highlights: [
-      'Image Segmentation for automated defect detection & quality screening',
-      'AutoML tabular analytics predicting quality outcomes (R² ~0.95, MAE ~124)',
-      'Interrogable Project Assistant explaining model confidence to shift engineers',
-      'Line-side REST API deployment for real-time pass/fail gating',
+      'Non-invasive deployment with existing line cameras (zero new hardware required)',
+      'Sub-millimeter pixel segmentation for low-contrast scratches and blemishes',
+      'Sub-15ms REST API integration for automated pneumatic diverter gating',
+      'Up to 80% reduction in manual visual inspection overhead across shifts',
     ],
+    capabilitiesHeading: {
+      eyebrow: 'ORBIT IMAGE QUALITY CAPABILITIES',
+      title: 'Precision Vision. Line-Speed Inspection.',
+      subtitle: 'Built for industrial quality teams and rolling lines.',
+      desc: 'FuMind Orbit transforms existing shop-floor camera feeds into real-time optical screening cells—isolating microscopic flaws before parts leave the station.',
+    },
+    fusionCopy: {
+      title: 'Connected by FuMind Fusion.',
+      subtitle: 'End-to-End Visual Quality Traceability.',
+      desc: 'While Orbit performs sub-15ms optical screening at the line, coupling it with FuMind Fusion ties flagged defects and defect images directly to ERP work orders, upstream supplier lots, and shift maintenance logs.',
+    },
     capabilities: [
       {
         icon: Eye,
-        title: 'Industrial Image Segmentation',
-        desc: 'Detects small, low-contrast surface scratches, inclusions, and patches from line cameras with pixel-level masks, reducing manual inspection effort by up to 80%.',
+        title: 'Pixel-Level Defect Segmentation',
+        desc: 'Detects small, low-contrast surface scratches, inclusions, and patches from line cameras with precise segmentation masks—reducing manual inspection effort by up to 80%.',
       },
       {
-        icon: Sliders,
-        title: 'AutoML Structured Data Analysis',
-        desc: 'High-speed model training (<8 seconds using TabPFN) on process parameters (PLC RPM, ingredient dosing, temperatures) to predict batch viscosity and quality before lab tests.',
+        icon: Layers,
+        title: 'Existing Line-Camera Ingestion',
+        desc: 'Ingests raw surface images directly from existing factory line cameras with zero hardware changes, eliminating costly camera retrofits.',
       },
       {
-        icon: Bot,
-        title: 'Interrogable Project Assistant',
-        desc: 'Grounded natural-language assistant that turns metrics like R², MAE, and RMSE into actionable operational decision tables for line engineers without ML jargon.',
+        icon: Sparkles,
+        title: 'Defect Severity & Classification',
+        desc: 'Automatically categorizes defect types (scratches, inclusions, patches) and scores severity to distinguish critical defects from benign surface texture.',
       },
       {
         icon: Zap,
-        title: 'Line-Side API Deployment',
-        desc: 'Deploys trained vision and tabular models to production REST API endpoints (/predict) for immediate line-side pass/fail actions and MES integration.',
+        title: 'Line-Side API & Diverter Gating',
+        desc: 'Deploys trained vision models directly to line-side REST API endpoints with sub-15ms latency for automated pneumatic diverter gating and MES sync.',
       },
     ],
   },
@@ -221,7 +234,7 @@ export default function ProductPage({
       </nav>
 
       {/* Product Hero */}
-      <section className="product-hero">
+      <section className={`product-hero ${baseProduct.id === 'orbit' ? 'is-orbit' : ''}`}>
         <motion.div
           className="product-hero-copy"
           initial={motionEnabled ? { opacity: 0, y: 20 } : false}
@@ -238,7 +251,7 @@ export default function ProductPage({
           <h1 className="product-hero-title">
             {info.headline.split('.')[0]}.
             <br />
-            <span>Industrial Intelligence.</span>
+            <span>{info.subheadline || 'Industrial Intelligence.'}</span>
           </h1>
 
           <p className="product-hero-lead">{info.description}</p>
@@ -269,11 +282,17 @@ export default function ProductPage({
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.5, delay: 0.1 }}
         >
-          <ProductVisual id={baseProduct.id} />
-          <div className="product-visual-footer">
-            <span className="status" />
-            <span>{baseProduct.fusionLink}</span>
-          </div>
+          {baseProduct.id === 'orbit' ? (
+            <OrbitConveyorInspection motionEnabled={motionEnabled} />
+          ) : (
+            <>
+              <ProductVisual id={baseProduct.id} />
+              <div className="product-visual-footer">
+                <span className="status" />
+                <span>{baseProduct.fusionLink}</span>
+              </div>
+            </>
+          )}
         </motion.div>
       </section>
 
@@ -282,16 +301,16 @@ export default function ProductPage({
         <div className="product-grid-heading">
           <div>
             <div className="eyebrow">
-              <span className="status" /> CORE CAPABILITIES
+              <span className="status" /> {info.capabilitiesHeading?.eyebrow || 'CORE CAPABILITIES'}
             </div>
             <h3>
-              Engineered for precision.<br />
-              <span>Built for industrial operations.</span>
+              {info.capabilitiesHeading?.title || 'Engineered for precision.'}<br />
+              <span>{info.capabilitiesHeading?.subtitle || 'Built for industrial operations.'}</span>
             </h3>
           </div>
           <p>
-            {baseProduct.name} is built to address specific manufacturing operational challenges while
-            unifying seamlessly with the rest of your factory data stack.
+            {info.capabilitiesHeading?.desc ||
+              `${baseProduct.name} is built to address specific manufacturing operational challenges while unifying seamlessly with the rest of your factory data stack.`}
           </p>
         </div>
 
@@ -321,13 +340,12 @@ export default function ProductPage({
             <span className="status" /> FUMIND FUSION INTEGRATION
           </div>
           <h3>
-            Connected by FuMind Fusion.<br />
-            <span>Better together.</span>
+            {info.fusionCopy?.title || 'Connected by FuMind Fusion.'}<br />
+            <span>{info.fusionCopy?.subtitle || 'Better together.'}</span>
           </h3>
           <p>
-            While {baseProduct.name} provides immediate standalone value to operations teams, it
-            achieves peak impact when coupled with the FuMind Fusion intelligence layer. Machine
-            records, production orders, and engineering context flow continuously.
+            {info.fusionCopy?.desc ||
+              `While ${baseProduct.name} provides immediate standalone value to operations teams, it achieves peak impact when coupled with the FuMind Fusion intelligence layer. Machine records, production orders, and engineering context flow continuously.`}
           </p>
           <div className="product-fi-actions">
             <a className="button primary" href="#contact" onClick={handleContactClick}>

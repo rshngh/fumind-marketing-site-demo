@@ -1,0 +1,389 @@
+/* ============================================================
+   FuMind Orbit - Industrial AI Vision Inspection Graphic
+   ============================================================ */
+
+.orbit-vision-card {
+  position: relative;
+  width: 100%;
+  background: linear-gradient(165deg, rgba(14, 22, 32, 0.95), rgba(9, 14, 21, 0.98));
+  border: 1px solid rgba(82, 200, 242, 0.2);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(82, 200, 242, 0.08);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header bar */
+.ov-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px;
+  background: rgba(82, 200, 242, 0.04);
+  border-bottom: 1px solid rgba(82, 200, 242, 0.12);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: #728b9c;
+}
+
+.ov-header-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  color: #e2e8f0;
+}
+
+.ov-live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #10b981;
+  box-shadow: 0 0 8px #10b981;
+  animation: ovPulse 1.8s infinite ease-in-out;
+}
+
+@keyframes ovPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.85); }
+}
+
+.ov-header-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 9px;
+  font-family: monospace, sans-serif;
+  color: #648194;
+}
+
+.ov-model-tag {
+  color: var(--cyan, #52c8f2);
+  background: rgba(82, 200, 242, 0.08);
+  padding: 2px 6px;
+  border-radius: 4px;
+  border: 1px solid rgba(82, 200, 242, 0.2);
+}
+
+/* Viewport stage */
+.ov-viewport {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  background: #080d13;
+  overflow: hidden;
+  user-select: none;
+}
+
+.ov-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Laser sweep bar */
+.ov-laser-beam {
+  animation: ovSweep 4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.ov-laser-paused {
+  animation-play-state: paused;
+}
+
+@keyframes ovSweep {
+  0% {
+    transform: translateX(20px);
+    opacity: 0;
+  }
+  5% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(470px);
+    opacity: 0;
+  }
+}
+
+/* Defect bounding boxes & annotations */
+.ov-defect-box {
+  transition: opacity 0.2s ease;
+}
+
+.ov-defect-tag {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  fill: #ffffff;
+}
+
+.ov-defect-pill-bg {
+  fill: rgba(12, 22, 32, 0.9);
+  stroke: var(--cyan, #52c8f2);
+  stroke-width: 0.8;
+}
+
+.ov-defect-pill-warn {
+  fill: rgba(30, 20, 10, 0.9);
+  stroke: #f59e0b;
+  stroke-width: 0.8;
+}
+
+/* Overlay verdict pill (top-right of viewport) */
+.ov-verdict-overlay {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 10px;
+  border-radius: 6px;
+  background: rgba(15, 23, 42, 0.85);
+  backdrop-filter: blur(8px);
+  border: 1px solid #ef4444;
+  box-shadow: 0 4px 16px rgba(239, 68, 68, 0.25);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: #fca5a5;
+  z-index: 5;
+}
+
+.ov-verdict-overlay .verdict-indicator {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ef4444;
+  box-shadow: 0 0 8px #ef4444;
+}
+
+/* Overlay crosshair coordinates (bottom-left of viewport) */
+.ov-coords-overlay {
+  position: absolute;
+  bottom: 12px;
+  left: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: monospace, sans-serif;
+  font-size: 9px;
+  color: #728b9c;
+  background: rgba(10, 16, 24, 0.8);
+  padding: 4px 8px;
+  border-radius: 4px;
+  border: 1px solid rgba(82, 200, 242, 0.15);
+  backdrop-filter: blur(6px);
+  z-index: 5;
+}
+
+.ov-coords-overlay span {
+  color: var(--cyan, #52c8f2);
+}
+
+/* Control Toolbar */
+.ov-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 14px;
+  background: rgba(12, 19, 28, 0.92);
+  border-top: 1px solid rgba(82, 200, 242, 0.12);
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.ov-mode-buttons {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(8, 13, 20, 0.8);
+  padding: 3px;
+  border-radius: 6px;
+  border: 1px solid rgba(82, 200, 242, 0.12);
+}
+
+.ov-mode-btn {
+  background: none;
+  border: none;
+  padding: 4px 10px;
+  font-size: 10px;
+  font-weight: 500;
+  color: #7e95a5;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.ov-mode-btn:hover {
+  color: #ffffff;
+}
+
+.ov-mode-btn.is-active {
+  background: rgba(82, 200, 242, 0.18);
+  color: var(--cyan, #52c8f2);
+  font-weight: 600;
+}
+
+.ov-action-buttons {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ov-tool-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(82, 200, 242, 0.08);
+  border: 1px solid rgba(82, 200, 242, 0.2);
+  border-radius: 5px;
+  padding: 4px 9px;
+  font-size: 10px;
+  color: #c5d6e2;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.ov-tool-btn:hover {
+  background: rgba(82, 200, 242, 0.16);
+  border-color: rgba(82, 200, 242, 0.4);
+  color: #ffffff;
+}
+
+/* Inspection telemetry stats bar */
+.ov-stats-bar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 12px 16px;
+  background: rgba(9, 14, 21, 0.98);
+  border-top: 1px solid rgba(82, 200, 242, 0.08);
+  gap: 12px;
+}
+
+.ov-stat-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ov-stat-label {
+  font-size: 8.5px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #647b8c;
+}
+
+.ov-stat-value {
+  font-size: 13px;
+  font-weight: 600;
+  color: #f1f5f9;
+  letter-spacing: -0.01em;
+}
+
+.ov-stat-value.is-warn {
+  color: #fb923c;
+}
+
+.ov-stat-value.is-good {
+  color: var(--cyan, #52c8f2);
+}
+
+/* Light Theme Overrides */
+[data-theme='light'] .orbit-vision-card {
+  background: #ffffff;
+  border-color: rgba(20, 115, 148, 0.2);
+  box-shadow: 0 20px 45px rgba(15, 23, 42, 0.12), 0 0 0 1px rgba(20, 115, 148, 0.08);
+}
+
+[data-theme='light'] .ov-header {
+  background: rgba(20, 115, 148, 0.04);
+  border-bottom-color: rgba(20, 115, 148, 0.12);
+  color: #475569;
+}
+
+[data-theme='light'] .ov-header-left {
+  color: #0f172a;
+}
+
+[data-theme='light'] .ov-header-right {
+  color: #64748b;
+}
+
+[data-theme='light'] .ov-model-tag {
+  color: #147394;
+  background: rgba(20, 115, 148, 0.08);
+  border-color: rgba(20, 115, 148, 0.2);
+}
+
+[data-theme='light'] .ov-viewport {
+  background: #0f172a;
+}
+
+[data-theme='light'] .ov-toolbar {
+  background: #f8fafc;
+  border-top-color: rgba(20, 115, 148, 0.12);
+}
+
+[data-theme='light'] .ov-mode-buttons {
+  background: #edf2f7;
+  border-color: rgba(20, 115, 148, 0.15);
+}
+
+[data-theme='light'] .ov-mode-btn {
+  color: #475569;
+}
+
+[data-theme='light'] .ov-mode-btn:hover {
+  color: #0f172a;
+}
+
+[data-theme='light'] .ov-mode-btn.is-active {
+  background: #ffffff;
+  color: #147394;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+[data-theme='light'] .ov-tool-btn {
+  background: #ffffff;
+  border-color: rgba(20, 115, 148, 0.2);
+  color: #334155;
+}
+
+[data-theme='light'] .ov-tool-btn:hover {
+  background: rgba(20, 115, 148, 0.08);
+  color: #0f172a;
+}
+
+[data-theme='light'] .ov-stats-bar {
+  background: #f8fafc;
+  border-top-color: rgba(20, 115, 148, 0.1);
+}
+
+[data-theme='light'] .ov-stat-label {
+  color: #64748b;
+}
+
+[data-theme='light'] .ov-stat-value {
+  color: #0f172a;
+}
+
+[data-theme='light'] .ov-stat-value.is-good {
+  color: #0284c7;
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+  .ov-stats-bar {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .ov-header-right {
+    display: none;
+  }
+}

@@ -18,17 +18,17 @@ export const products = [
   {
     id: 'orbit',
     name: 'Orbit',
-    category: 'DECISION ENGINE',
-    shortDesc: 'AI decision engine for OEE & operational intelligence',
-    headline: 'Turn operational data into clearer shop-floor decisions.',
+    category: 'IMAGE QUALITY',
+    shortDesc: 'No-code deep learning vision for inline defect inspection',
+    headline: 'Automated visual inspection without custom software.',
     description:
-      'Orbit centralizes manufacturing performance to help teams monitor OEE, classify downtime patterns, and surface quality or process drift earlier.',
+      'Orbit connects directly to existing line cameras to segment micro-defects in real time—cutting manual inspection effort by up to 80% without line stoppages.',
     highlights: [
-      'Shift-level OEE and production performance visibility',
-      'Automated downtime reason classification',
-      'Predictive quality and root-cause analytics',
+      'Non-invasive deployment on existing line cameras',
+      'Pixel-level defect segmentation for hairline scratches',
+      'Line-side REST API integration for automated gating',
     ],
-    fusionLink: 'Consumes harmonized machine, shift, and quality context from Fusion.',
+    fusionLink: 'Streams defect classifications and visual QA records into Fusion.',
     icon: Compass,
   },
   {
