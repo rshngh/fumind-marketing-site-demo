@@ -3,6 +3,8 @@ import { motion } from 'motion/react';
 import {
   ArrowUpRight,
   ArrowRight,
+  ArrowLeft,
+  ArrowDown,
   Check,
   Compass,
   Cpu,
@@ -36,7 +38,12 @@ const productDetails = {
     subheadline: 'No-Code Industrial Image Segmentation.',
     description:
       'FuMind Orbit enables manufacturing and quality teams to automatically identify and isolate defects from industrial images—reducing manual inspection effort by up to 80% without specialized programming.',
-    highlights: [],
+    metrics: [
+      { label: 'Optical Scan', value: '240 FPS' },
+      { label: 'Gating Latency', value: '< 15 ms' },
+      { label: 'Manual Effort Cut', value: '~80%' },
+      { label: 'Hardware Changes', value: 'Zero' },
+    ],
     capabilitiesHeading: {
       eyebrow: 'CORE PLATFORM MODULE',
       title: 'Industrial Image Segmentation.',
@@ -71,8 +78,13 @@ const productDetails = {
     headline: 'Continuous condition monitoring.',
     subheadline: 'IoT Predictive Maintenance.',
     description:
-      'FuMind Edge is an IoT condition-monitoring stack for industrial equipment. Raspberry Pi sensing nodes measure vibration and temperature, streaming via MQTT to InfluxDB with real-time alerting and 3-minute SARIMA forecasts.',
-    highlights: [],
+      'FuMind Edge is an IoT condition-monitoring stack for industrial equipment. Raspberry Pi sensing nodes measure vibration and temperature, streaming via MQTT to InfluxDB with real-time alerting and predictive early-warning forecasts.',
+    metrics: [
+      { label: 'Sampling Cadence', value: '1.4s' },
+      { label: 'Sensor Channels', value: '3-Axis RMS + °C' },
+      { label: 'Early Warning', value: 'Pre-Failure' },
+      { label: 'Pipeline Security', value: 'Dual-Token Influx' },
+    ],
     capabilitiesHeading: {
       eyebrow: 'CORE PLATFORM MODULES',
       title: 'End-to-end condition monitoring.',
@@ -97,8 +109,8 @@ const productDetails = {
       },
       {
         icon: LineChart,
-        title: '3-Minute Predictive Forecasting with SARIMA',
-        desc: 'Server-side Seasonal Auto-Regressive Integrated Moving Average model projecting vibration and temperature 3 minutes ahead (89% confidence) to spot threshold crossings before limits are reached.',
+        title: 'Predictive Early-Warning Forecasting',
+        desc: 'Server-side predictive modeling projecting vibration and temperature trends ahead of time to spot early degradation and threshold crossings before failures occur.',
       },
     ],
   },
@@ -181,7 +193,6 @@ export default function ProductPage({
   const baseProduct = products[productIndex >= 0 ? productIndex : 0];
   const info = productDetails[baseProduct.id] || productDetails.orbit;
   const ProductIcon = baseProduct.icon;
-  const siblings = products.filter((p) => p.id !== baseProduct.id);
 
   const handleContactClick = (e) => {
     e.preventDefault();
@@ -195,130 +206,121 @@ export default function ProductPage({
 
   return (
     <div className="product-page wrap">
-      {/* Breadcrumb nav */}
-      <nav className="product-breadcrumb" aria-label="Breadcrumb">
-        <a
-          href="#home"
-          onClick={(e) => {
-            e.preventDefault();
-            onNavigate('home');
-          }}
-        >
-          FuMind
-        </a>
-        <span className="sep">/</span>
-        <a
-          href="#products"
-          onClick={(e) => {
-            e.preventDefault();
-            onNavigate('home', 'products');
-          }}
-        >
-          Solution
-        </a>
-        <span className="sep">/</span>
-        <span className="current" aria-current="page">
-          {baseProduct.name}
-        </span>
-        <div className="product-pill">
-          <span className="status" />
-          <span>PRODUCT SPECIFICATION</span>
-        </div>
-      </nav>
+      {/* Product Hero Stage (Full viewport landing module) */}
+      <div className="product-hero-stage">
+        <section className={`product-hero ${baseProduct.id === 'orbit' || baseProduct.id === 'edgeiot' ? 'is-orbit' : ''}`}>
+          <motion.div
+            className="product-hero-copy"
+            initial={motionEnabled ? { opacity: 0, y: 20 } : false}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+          >
+            <div className="product-hero-badge">
+              <span className="status" />
+              <span>
+                0{productIndex + 1} · FUMIND {baseProduct.name.toUpperCase()} · {info.category}
+              </span>
+            </div>
 
-      {/* Product Hero */}
-      <section className={`product-hero ${baseProduct.id === 'orbit' || baseProduct.id === 'edgeiot' ? 'is-orbit' : ''}`}>
-        <motion.div
-          className="product-hero-copy"
-          initial={motionEnabled ? { opacity: 0, y: 20 } : false}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-        >
-          <div className="product-hero-badge">
-            <ProductIcon size={14} />
-            <span>
-              0{productIndex + 1} · FUMIND {baseProduct.name.toUpperCase()} · {info.category}
-            </span>
-          </div>
+            <h1 className="product-hero-title">
+              {info.headline.split('.')[0]}.
+              <br />
+              <span>{info.subheadline || 'Industrial Intelligence.'}</span>
+            </h1>
 
-          <h1 className="product-hero-title">
-            {info.headline.split('.')[0]}.
-            <br />
-            <span>{info.subheadline || 'Industrial Intelligence.'}</span>
-          </h1>
+            <p className="product-hero-lead">{info.description}</p>
 
-          <p className="product-hero-lead">{info.description}</p>
+            <div className="product-hero-actions">
+              <a className="button primary" href="#contact" onClick={handleContactClick}>
+                Schedule {baseProduct.name} Demo <ArrowUpRight size={15} />
+              </a>
+              {baseProduct.id === 'orbit' ? (
+                <a
+                  className="button"
+                  href="#case-study"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    document.getElementById('case-study')?.scrollIntoView({ behavior: 'smooth' });
+                  }}
+                >
+                  Explore Steel Case Study <ArrowRight size={15} />
+                </a>
+              ) : baseProduct.id === 'edgeiot' ? (
+                <a
+                  className="button"
+                  href="#architecture"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    document.getElementById('architecture')?.scrollIntoView({ behavior: 'smooth' });
+                  }}
+                >
+                  Explore System Architecture <ArrowRight size={15} />
+                </a>
+              ) : (
+                <a className="button" href="#fusion" onClick={handleFusionClick}>
+                  Explore FuMind Fusion <ArrowUpRight size={15} />
+                </a>
+              )}
+            </div>
+          </motion.div>
 
-          {info.highlights && info.highlights.length > 0 && (
-            <ul className="product-hero-highlights">
-              {info.highlights.map((item) => (
-                <li key={item}>
-                  <Check size={14} />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-          )}
-
-          <div className="product-hero-actions">
-            <a className="button primary" href="#contact" onClick={handleContactClick}>
-              Schedule {baseProduct.name} Demo <ArrowUpRight size={15} />
-            </a>
+          {/* Hero Visual Mockup */}
+          <motion.div
+            className="product-hero-visual"
+            initial={motionEnabled ? { opacity: 0, scale: 0.98 } : false}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.5, delay: 0.1 }}
+          >
             {baseProduct.id === 'orbit' ? (
-              <a
-                className="button"
-                href="#case-study"
-                onClick={(e) => {
-                  e.preventDefault();
-                  document.getElementById('case-study')?.scrollIntoView({ behavior: 'smooth' });
-                }}
-              >
-                Explore Steel Case Study <ArrowRight size={15} />
-              </a>
+              <OrbitConveyorInspection
+                motionEnabled={motionEnabled}
+                showFloor={true}
+                showTopline={false}
+                showCaption={true}
+                showBadges={true}
+              />
             ) : baseProduct.id === 'edgeiot' ? (
-              <a
-                className="button"
-                href="#architecture"
-                onClick={(e) => {
-                  e.preventDefault();
-                  document.getElementById('architecture')?.scrollIntoView({ behavior: 'smooth' });
-                }}
-              >
-                Explore System Architecture <ArrowRight size={15} />
-              </a>
+              <EdgeIoTSystemGraphic
+                motionEnabled={motionEnabled}
+                showFloor={true}
+                showTopline={false}
+                showFootnote={false}
+                showCaption={true}
+                showBadges={true}
+              />
             ) : (
-              <a className="button" href="#fusion" onClick={handleFusionClick}>
-                Explore FuMind Fusion <ArrowUpRight size={15} />
-              </a>
-            )}
-          </div>
-        </motion.div>
-
-        {/* Hero Visual Mockup */}
-        <motion.div
-          className="product-hero-visual"
-          initial={motionEnabled ? { opacity: 0, scale: 0.98 } : false}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.5, delay: 0.1 }}
-        >
-          {baseProduct.id === 'orbit' ? (
-            <OrbitConveyorInspection motionEnabled={motionEnabled} />
-          ) : baseProduct.id === 'edgeiot' ? (
-            <EdgeIoTSystemGraphic motionEnabled={motionEnabled} />
-          ) : (
-            <>
               <ProductVisual id={baseProduct.id} />
-              <div className="product-visual-footer">
-                <span className="status" />
-                <span>{baseProduct.fusionLink}</span>
-              </div>
-            </>
-          )}
-        </motion.div>
-      </section>
+            )}
+          </motion.div>
+        </section>
+
+        {/* Viewport bottom metrics & scroll prompt (matching Homepage Hero) */}
+        <div className="product-hero-bottom">
+          <div className="product-hero-metrics" aria-label="Key technical specifications">
+            {info.metrics &&
+              info.metrics.map((m) => (
+                <div className="product-hero-metric" key={m.label}>
+                  <strong>{m.value}</strong>
+                  <span>{m.label}</span>
+                </div>
+              ))}
+          </div>
+          <a
+            href="#capabilities"
+            className="product-hero-scroll-cue"
+            onClick={(e) => {
+              e.preventDefault();
+              document.getElementById('capabilities')?.scrollIntoView({ behavior: 'smooth' });
+            }}
+          >
+            <span>Explore platform capabilities</span>
+            <ArrowDown size={13} />
+          </a>
+        </div>
+      </div>
 
       {/* Capabilities Section */}
-      <section className="product-capabilities-section">
+      <section className="product-capabilities-section" id="capabilities">
         <div className="product-grid-heading">
           <div>
             <div className="eyebrow">
@@ -543,8 +545,8 @@ export default function ProductPage({
                 </p>
                 <div className="orbit-doc-kpis">
                   <div className="orbit-doc-kpi">
-                    <strong>Now + 3m</strong>
-                    <span>Server-side SARIMA predictive forecast horizon</span>
+                    <strong>Pre-Failure</strong>
+                    <span>Server-side predictive early-warning horizon</span>
                   </div>
                   <div className="orbit-doc-kpi">
                     <strong>89%</strong>
@@ -665,7 +667,7 @@ export default function ProductPage({
                   </div>
                   <div className="edge-check-item">
                     <Check size={13} className="edge-check-icon" />
-                    <span>SARIMA forecast projects 3 minutes ahead with 89% model confidence</span>
+                    <span>Server-side predictive forecasting projects early degradation before limits are breached</span>
                   </div>
                 </div>
               </div>
@@ -720,57 +722,6 @@ export default function ProductPage({
         </section>
       )}
 
-      {/* Explore Other Products in the Suite */}
-      <section className="product-siblings-section">
-        <div className="eyebrow">
-          <span className="status" /> MORE FROM THE FUMIND SUITE
-        </div>
-        <div className="section-heading">
-          <h2>
-            Complementary solutions.<br />
-            <span>One manufacturing foundation.</span>
-          </h2>
-          <div className="heading-description">
-            <p>
-              Explore how other products in the FuMind suite work together to connect shop-floor
-              realities with enterprise-grade operational intelligence.
-            </p>
-          </div>
-        </div>
-
-        <div className="product-siblings-grid">
-          {siblings.map((sib) => {
-            const SibIcon = sib.icon;
-            const sibInfo = productDetails[sib.id] || {};
-            return (
-              <div
-                key={sib.id}
-                className="product-sibling-card"
-                onClick={() => onNavigate(`solution-${sib.id}`)}
-                role="button"
-                tabIndex={0}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' || e.key === ' ') {
-                    onNavigate(`solution-${sib.id}`);
-                  }
-                }}
-              >
-                <div className="product-sibling-top">
-                  <span className="product-sibling-icon">
-                    <SibIcon size={15} />
-                  </span>
-                  <ArrowUpRight size={14} style={{ color: 'var(--cyan)' }} />
-                </div>
-                <strong>{sib.name}</strong>
-                <p>{sibInfo.description || sib.shortDesc}</p>
-                <span className="product-sibling-link">
-                  Explore {sib.name} <ArrowRight size={12} />
-                </span>
-              </div>
-            );
-          })}
-        </div>
-      </section>
     </div>
   );
 }

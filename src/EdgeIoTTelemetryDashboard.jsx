@@ -356,7 +356,7 @@ export default function EdgeIoTTelemetryDashboard() {
                   <line x1="560" y1="10" x2="560" y2="145" stroke="#52c8f2" strokeWidth="1.2" strokeDasharray="3 3" opacity="0.8" />
                   <text x="540" y="152" fill="#8da4b4" fontSize="9" fontFamily="monospace">-15m</text>
                   <text x="548" y="24" fill="#52c8f2" fontSize="10" fontFamily="monospace" fontWeight="700">Now</text>
-                  <text x="575" y="24" fill="#a78bfa" fontSize="10" fontFamily="monospace" fontWeight="700">Now+3m (Forecast)</text>
+                  <text x="545" y="24" fill="#a78bfa" fontSize="10" fontFamily="monospace" fontWeight="700">Predictive Horizon</text>
 
                   {/* Telemetry Stream Waveform */}
                   <path
@@ -400,7 +400,7 @@ export default function EdgeIoTTelemetryDashboard() {
                   </div>
                   <div className="legend-item">
                     <span className="legend-dot purple" />
-                    <strong>SARIMA Forecast (Backend · Now + 3m)</strong>
+                    <strong>Predictive Forecast (Early-Warning Horizon)</strong>
                   </div>
                 </div>
               </div>

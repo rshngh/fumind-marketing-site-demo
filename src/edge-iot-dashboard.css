@@ -764,3 +764,139 @@
     grid-template-columns: 1fr;
   }
 }
+
+@media (max-width: 600px) {
+  .edge-dash-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 14px;
+  }
+  .edge-dash-mode-toggles {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .edge-dash-mode-btn {
+    flex: 1;
+    text-align: center;
+    padding: 6px 4px;
+  }
+  .edge-kpi-row {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .edge-dash-stat-card {
+    padding: 12px 14px;
+  }
+  .edge-stream-container {
+    height: 130px;
+  }
+  .chart-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+  .chart-legend {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .edge-thresh-pills {
+    flex-wrap: wrap;
+  }
+}
+
+/* ============================================================
+   Light Theme Overrides for EdgeIoT Live Telemetry Dashboard
+   ============================================================ */
+[data-theme='light'] .edge-dash-section {
+  border-top-color: rgba(29, 44, 54, 0.12);
+}
+
+[data-theme='light'] .edge-dash-frame {
+  background: #ffffff;
+  border-color: rgba(20, 115, 148, 0.15);
+  box-shadow: 0 10px 30px rgba(18, 40, 56, 0.06);
+}
+
+[data-theme='light'] .edge-dash-header {
+  background: #f8fafc;
+  border-bottom-color: rgba(20, 115, 148, 0.12);
+}
+
+[data-theme='light'] .edge-dash-breadcrumb {
+  color: #4b6371;
+}
+
+[data-theme='light'] .edge-dash-tag {
+  color: #0e7490;
+}
+
+[data-theme='light'] .edge-dash-mode-toggles {
+  background: #edf3f7;
+  border-color: rgba(20, 115, 148, 0.18);
+}
+
+[data-theme='light'] .edge-dash-mode-btn {
+  color: #556c7a;
+}
+
+[data-theme='light'] .edge-dash-mode-btn:hover {
+  color: #142632;
+}
+
+[data-theme='light'] .edge-dash-mode-btn.active {
+  background: #ffffff;
+  color: #0e7490;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+[data-theme='light'] .edge-dash-stat-card {
+  background: #f8fafc;
+  border-color: rgba(20, 115, 148, 0.12);
+}
+
+[data-theme='light'] .stat-label {
+  color: #556c7a;
+}
+
+[data-theme='light'] .stat-main strong {
+  color: #142632;
+}
+
+[data-theme='light'] .edge-chart-card,
+[data-theme='light'] .edge-insight-card,
+[data-theme='light'] .edge-log-card {
+  background: #ffffff;
+  border-color: rgba(20, 115, 148, 0.12);
+}
+
+[data-theme='light'] .chart-header strong,
+[data-theme='light'] .insight-card-header span,
+[data-theme='light'] .log-card-header span {
+  color: #142632;
+}
+
+[data-theme='light'] .chart-sub {
+  color: #556c7a;
+}
+
+[data-theme='light'] .legend-item {
+  color: #4b6371;
+}
+
+[data-theme='light'] .legend-item strong {
+  color: #142632;
+}
+
+[data-theme='light'] .activity-row {
+  border-bottom-color: rgba(20, 115, 148, 0.08);
+}
+
+[data-theme='light'] .activity-row.header {
+  color: #0e7490;
+  border-bottom-color: rgba(20, 115, 148, 0.18);
+}
+
+[data-theme='light'] .activity-row .val {
+  color: #142632;
+}

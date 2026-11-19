@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useReducedMotion } from 'motion/react';
+import { Pause, Play } from 'lucide-react';
 import { project, point, Box } from './IsometricBox';
 import './factory.css';
 import './orbit-conveyor.css';
@@ -20,11 +21,20 @@ import './orbit-conveyor.css';
  * - NO surrounding card panel or container borders
  * - Perfectly aligned callout badges with generous width (no text overlap)
  */
-export default function EdgeIoTSystemGraphic({ motionEnabled = true }) {
+export default function EdgeIoTSystemGraphic({
+  motionEnabled = true,
+  showFloor = true,
+  showTopline = true,
+  showFootnote = false,
+  showCaption = false,
+  showBadges = true,
+}) {
   const reduced = useReducedMotion();
   const [tick, setTick] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [hoveredPart, setHoveredPart] = useState(null);
 
-  const moving = motionEnabled && !reduced;
+  const moving = motionEnabled && !paused && !reduced;
   const animRef = useRef(null);
   const lastTimeRef = useRef(null);
 
@@ -121,15 +131,20 @@ export default function EdgeIoTSystemGraphic({ motionEnabled = true }) {
       const sinMid = Math.sin((th1 + th2) / 2);
       const cosMid = Math.cos((th1 + th2) / 2);
 
-      let fill = '#12384f';
+      let fill = 'var(--iso-cyl-rear, #16435e)';
+      let cls = 'iso-cyl-rear';
       if (sinMid > 0.4) {
-        fill = '#2c7399'; // top
+        fill = 'var(--iso-cyl-top, #2c7399)'; // top
+        cls = 'iso-cyl-top';
       } else if (sinMid > -0.2 && cosMid > 0) {
-        fill = '#1d5475'; // upper front
+        fill = 'var(--iso-cyl-front, #1d5475)'; // upper front
+        cls = 'iso-cyl-front';
       } else if (sinMid > -0.2 && cosMid <= 0) {
-        fill = '#16435e'; // upper rear
+        fill = 'var(--iso-cyl-rear, #16435e)'; // upper rear
+        cls = 'iso-cyl-rear';
       } else {
-        fill = '#0d2838'; // underside
+        fill = 'var(--iso-cyl-under, #0d2838)'; // underside
+        cls = 'iso-cyl-under';
       }
 
       facets.push(
@@ -137,8 +152,9 @@ export default function EdgeIoTSystemGraphic({ motionEnabled = true }) {
           key={`cyl-${i}`}
           points={`${p1.join(',')} ${p2.join(',')} ${p3.join(',')} ${p4.join(',')}`}
           fill={fill}
-          stroke="#52c8f2"
-          strokeOpacity="0.22"
+          className={`iso-cyl-facet ${cls}`}
+          stroke="var(--iso-cyl-stroke, #52c8f2)"
+          strokeOpacity="var(--iso-cyl-stroke-op, 0.22)"
           strokeWidth="0.5"
         />
       );
@@ -149,31 +165,33 @@ export default function EdgeIoTSystemGraphic({ motionEnabled = true }) {
   return (
     <div className={`factory-scene orbit-hero-scene ${moving ? 'is-running' : 'is-paused'}`}>
       {/* Topline header bar matching FuMind Connected Factory */}
-      <div className="plant-topline">
-        <span>
-          <i /> FUMIND EDGE // SENSING NODE &amp; GATEWAY INFRASTRUCTURE
-        </span>
-        <span>ADXL345: 1.77 M/S² · DS18B20: 31.40 °C · 1.4S CADENCE</span>
-      </div>
+      {showTopline && (
+        <div className="plant-topline">
+          <span>
+            <i /> FUMIND EDGE // SENSING NODE &amp; GATEWAY INFRASTRUCTURE
+          </span>
+          <span>ADXL345: 1.77 M/S² · DS18B20: 31.40 °C · 1.4S CADENCE</span>
+        </div>
+      )}
 
       {/* Main Isometric Blueprint SVG Viewport (Unpanelled, generous scale) */}
       <svg
-        viewBox="0 55 680 435"
+        viewBox={showFloor ? '22 55 680 435' : '155 145 375 210'}
         className="plant-svg orbit-hero-svg"
         aria-label="Interactive animated condition-monitoring installation with Raspberry Pi sensing nodes and edge gateway"
       >
         <defs>
           {/* Ambient radial glow under the machine */}
           <radialGradient id="edge-ambient" cx="50%" cy="50%" r="50%">
-            <stop stopColor="#58dcfa" stopOpacity="0.2" />
-            <stop offset="55%" stopColor="#1d7ba3" stopOpacity="0.06" />
+            <stop stopColor="#58dcfa" stopOpacity="0.32" />
+            <stop offset="46%" stopColor="#1d7ba3" stopOpacity="0.12" />
             <stop offset="100%" stopColor="#081520" stopOpacity="0" />
           </radialGradient>
 
           {/* Isometric floor slab gradient */}
           <linearGradient id="edge-floor" x1="0" y1="0" x2="0.7" y2="1">
-            <stop stopColor="#12394f" stopOpacity="0.75" />
-            <stop offset="100%" stopColor="#081520" stopOpacity="0.24" />
+            <stop stopColor="#14415e" stopOpacity="0.82" />
+            <stop offset="100%" stopColor="#091c2b" stopOpacity="0.45" />
           </linearGradient>
 
           {/* Camera optical cone gradient */}
@@ -189,29 +207,46 @@ export default function EdgeIoTSystemGraphic({ motionEnabled = true }) {
         </defs>
 
         {/* Ambient background glow */}
-        <ellipse cx="340" cy="285" rx="330" ry="175" fill="url(#edge-ambient)" className="plant-ambient-glow" />
+        <ellipse
+          cx={showFloor ? 340 : 345}
+          cy={showFloor ? 285 : 255}
+          rx={showFloor ? 330 : 190}
+          ry={showFloor ? 175 : 105}
+          fill="url(#edge-ambient)"
+          className="plant-ambient-glow"
+        />
 
         {/* Centered Isometric Stage */}
         <g transform="translate(340 275)">
-          {/* Floor Plinth Slab */}
-          <path
-            d="M 0 -185 L 300 -6 Q 312 0 300 6 L 0 185 L -300 6 Q -312 0 -300 -6 Z"
-            fill="url(#edge-floor)"
-            stroke="#2b7ea3"
-            strokeOpacity="0.55"
-            strokeWidth="0.85"
-            className="plant-floor-slab"
-          />
+          {showFloor && (
+            <>
+              {/* Floor Plinth Bevel Rim */}
+              <path
+                d="M 0 185 L 300 6 L 300 12 L 0 191 L -300 12 L -300 6 Z"
+                className="plant-floor-rim"
+              />
 
-          {/* Blueprint Grid Lines */}
-          <g opacity="0.18" stroke="#58b8dc" strokeWidth="0.6" className="plant-grid">
-            {[-150, -100, -50, 0, 50, 100, 150].map((n, i) => (
-              <g key={i}>
-                <path d={`M ${point(n, -140)} L ${point(n, 140)}`} />
-                <path d={`M ${point(-140, n)} L ${point(140, n)}`} />
+              {/* Floor Plinth Slab */}
+              <path
+                d="M 0 -185 L 300 -6 Q 312 0 300 6 L 0 185 L -300 6 Q -312 0 -300 -6 Z"
+                fill="url(#edge-floor)"
+                stroke="#359bc4"
+                strokeOpacity="0.68"
+                strokeWidth="0.95"
+                className="plant-floor-slab"
+              />
+
+              {/* Blueprint Grid Lines */}
+              <g opacity="0.25" stroke="#58b8dc" strokeWidth="0.65" className="plant-grid">
+                {[-150, -100, -50, 0, 50, 100, 150].map((n, i) => (
+                  <g key={i}>
+                    <path d={`M ${point(n, -140)} L ${point(n, 140)}`} />
+                    <path d={`M ${point(-140, n)} L ${point(140, n)}`} />
+                  </g>
+                ))}
               </g>
-            ))}
-          </g>
+            </>
+          )}
 
           {/* ======================================================== */}
           {/* PRECISION MACHINE BEDPLATE / RAILS                       */}
@@ -238,9 +273,10 @@ export default function EdgeIoTSystemGraphic({ motionEnabled = true }) {
           {renderCylinderFacets(-94, -84, 0, 35, 17, 12)}
           <path
             d={makeIsoCirclePath(-94, 0, 35, 17, 16)}
-            fill="#091d2a"
-            stroke="#52c8f2"
+            fill="var(--iso-cap-cowl, #091d2a)"
+            stroke="var(--iso-cyl-stroke, #52c8f2)"
             strokeWidth="0.8"
+            className="iso-cap-cowl"
           />
           {/* Rear fan intake grille slots */}
           {[-8, -4, 0, 4, 8].map((off) => (
@@ -250,7 +286,7 @@ export default function EdgeIoTSystemGraphic({ motionEnabled = true }) {
               y1={project(-94, off, 30)[1]}
               x2={project(-94, off, 40)[0]}
               y2={project(-94, off, 40)[1]}
-              stroke="#52c8f2"
+              stroke="var(--iso-cyl-stroke, #52c8f2)"
               strokeWidth="0.8"
               opacity="0.6"
             />
@@ -265,9 +301,10 @@ export default function EdgeIoTSystemGraphic({ motionEnabled = true }) {
               key={fx}
               d={makeIsoCirclePath(fx, 0, 35, 20.8, 16)}
               fill="none"
-              stroke="#52c8f2"
+              stroke="var(--iso-fin-stroke, #52c8f2)"
               strokeWidth="1.1"
-              strokeOpacity="0.75"
+              strokeOpacity="var(--iso-fin-op, 0.75)"
+              className="iso-fin-ring"
             />
           ))}
 
@@ -288,16 +325,17 @@ export default function EdgeIoTSystemGraphic({ motionEnabled = true }) {
           {renderCylinderFacets(-28, -22, 0, 35, 18.5, 12)}
           <path
             d={makeIsoCirclePath(-22, 0, 35, 18.5, 16)}
-            fill="#12384f"
-            stroke="#7cd7f5"
+            fill="var(--iso-cap-bell, #12384f)"
+            stroke="var(--iso-cyl-stroke, #7cd7f5)"
             strokeWidth="0.9"
+            className="iso-cap-bell"
           />
 
           {/* End-Bell Bolt Circle */}
           {[0, 60, 120, 180, 240, 300].map((deg) => {
             const rad = (deg * Math.PI) / 180;
             const pt = project(-22, 13 * Math.cos(rad), 35 + 13 * Math.sin(rad));
-            return <circle key={deg} cx={pt[0]} cy={pt[1]} r="1" fill="#7cd7f5" opacity="0.9" />;
+            return <circle key={deg} cx={pt[0]} cy={pt[1]} r="1" fill="var(--iso-cyl-stroke, #7cd7f5)" opacity="0.9" />;
           })}
 
           {/* ======================================================== */}
@@ -311,27 +349,30 @@ export default function EdgeIoTSystemGraphic({ motionEnabled = true }) {
           {renderCylinderFacets(-10, -3, 0, 35, 9.5, 12)}
           <path
             d={makeIsoCirclePath(-3, 0, 35, 9.5, 16)}
-            fill="#2c7399"
-            stroke="#7cd7f5"
+            fill="var(--iso-cap-coupling, #2c7399)"
+            stroke="var(--iso-cyl-stroke, #7cd7f5)"
             strokeWidth="0.8"
+            className="iso-cap-coupling"
           />
 
           {/* Elastomeric Spider Insert (Polyurethane Vibration Damper) */}
           {renderCylinderFacets(-3, 0, 0, 35, 9, 12)}
           <path
             d={makeIsoCirclePath(0, 0, 35, 9, 16)}
-            fill="#092230"
-            stroke="#10b981"
+            fill="var(--iso-cap-spider, #092230)"
+            stroke="var(--iso-spider-stroke, #10b981)"
             strokeWidth="1.2"
+            className="iso-cap-spider"
           />
 
           {/* Flexible Coupling Hub - Driven Half */}
           {renderCylinderFacets(0, 7, 0, 35, 9.5, 12)}
           <path
             d={makeIsoCirclePath(7, 0, 35, 9.5, 16)}
-            fill="#2c7399"
-            stroke="#7cd7f5"
+            fill="var(--iso-cap-coupling, #2c7399)"
+            stroke="var(--iso-cyl-stroke, #7cd7f5)"
             strokeWidth="0.8"
+            className="iso-cap-coupling"
           />
 
           {/* Intermediate Shaft leading to Bearing */}
@@ -369,26 +410,27 @@ export default function EdgeIoTSystemGraphic({ motionEnabled = true }) {
           {renderCylinderFacets(22, 40, 0, 35, 16, 12)}
           <path
             d={makeIsoCirclePath(40, 0, 35, 16, 16)}
-            fill="#12384f"
-            stroke="#7cd7f5"
+            fill="var(--iso-cap-bell, #12384f)"
+            stroke="var(--iso-cyl-stroke, #7cd7f5)"
             strokeWidth="0.9"
+            className="iso-cap-bell"
           />
 
           {/* Bearing Split Cap Seam */}
           <path
             d={`M ${project(22, -16, 35)[0]} ${project(22, -16, 35)[1]} L ${project(40, -16, 35)[0]} ${project(40, -16, 35)[1]}`}
-            stroke="#0a2130"
+            stroke="var(--iso-seam-stroke, #0a2130)"
             strokeWidth="1.2"
           />
           <path
             d={`M ${project(22, 16, 35)[0]} ${project(22, 16, 35)[1]} L ${project(40, 16, 35)[0]} ${project(40, 16, 35)[1]}`}
-            stroke="#0a2130"
+            stroke="var(--iso-seam-stroke, #0a2130)"
             strokeWidth="1.2"
           />
 
           {/* Bearing Cap Retaining Bolts */}
-          <circle cx={project(26, -11, 48)[0]} cy={project(26, -11, 48)[1]} r="1.5" fill="#7cd7f5" />
-          <circle cx={project(36, -11, 48)[0]} cy={project(36, -11, 48)[1]} r="1.5" fill="#7cd7f5" />
+          <circle cx={project(26, -11, 48)[0]} cy={project(26, -11, 48)[1]} r="1.5" fill="var(--iso-cyl-stroke, #7cd7f5)" />
+          <circle cx={project(36, -11, 48)[0]} cy={project(36, -11, 48)[1]} r="1.5" fill="var(--iso-cyl-stroke, #7cd7f5)" />
 
           {/* Brass Lubrication Fitting (Grease Zerk) */}
           <line
@@ -404,9 +446,10 @@ export default function EdgeIoTSystemGraphic({ motionEnabled = true }) {
           {/* Bearing Bore Inner Raceway */}
           <path
             d={makeIsoCirclePath(40, 0, 35, 10, 16)}
-            fill="#081824"
-            stroke="#52c8f2"
+            fill="var(--iso-cap-bore, #081824)"
+            stroke="var(--iso-cyl-stroke, #52c8f2)"
             strokeWidth="0.75"
+            className="iso-cap-bore"
           />
 
           {/* Output Shaft exiting bearing */}
@@ -416,11 +459,12 @@ export default function EdgeIoTSystemGraphic({ motionEnabled = true }) {
           {renderCylinderFacets(68, 74, 0, 35, 14, 12)}
           <path
             d={makeIsoCirclePath(74, 0, 35, 14, 16)}
-            fill="#12384f"
-            stroke="#52c8f2"
+            fill="var(--iso-cap-rotor, #12384f)"
+            stroke="var(--iso-cyl-stroke, #52c8f2)"
             strokeWidth="0.8"
+            className="iso-cap-rotor"
           />
-          <circle cx={project(74, 0, 35)[0]} cy={project(74, 0, 35)[1]} r="3" fill="#091c28" />
+          <circle cx={project(74, 0, 35)[0]} cy={project(74, 0, 35)[1]} r="3" fill="var(--iso-cap-center, #091c28)" className="iso-cap-center" />
 
           {/* ======================================================== */}
           {/* HARDWARE SENSING SUITE (Document Verified)               */}
@@ -428,133 +472,166 @@ export default function EdgeIoTSystemGraphic({ motionEnabled = true }) {
 
           {/* Sensor 1: ADXL345 Accelerometer Stud on Bearing Crown */}
           {/* Contact stud directly tapped into housing at (31, 0, 51) */}
-          <Box x={27} y={-4} z={51} w={8} d={8} h={4} tone="cyan" />
-          <circle cx={project(31, 0, 55)[0]} cy={project(31, 0, 55)[1]} r="2" fill="#58dcfa" />
+          <g
+            className="interactive-cad-part"
+            onMouseEnter={() => !showBadges && setHoveredPart('accelerometer')}
+            onMouseLeave={() => !showBadges && setHoveredPart(null)}
+          >
+            <Box x={27} y={-4} z={51} w={8} d={8} h={4} tone="cyan" />
+            <circle cx={project(31, 0, 55)[0]} cy={project(31, 0, 55)[1]} r="2" fill="#58dcfa" />
 
-          {/* Animated Harmonic Vibration Ripples from ADXL345 (1.77 m/s²) */}
-          {moving && (
-            <>
-              <ellipse
-                cx={project(31, 0, 55)[0]}
-                cy={project(31, 0, 55)[1]}
-                rx={rippleR1 * 0.86}
-                ry={rippleR1 * 0.45}
-                fill="none"
-                stroke="#58dcfa"
-                strokeWidth="1.2"
-                opacity={rippleOp1}
-              />
-              <ellipse
-                cx={project(31, 0, 55)[0]}
-                cy={project(31, 0, 55)[1]}
-                rx={rippleR2 * 0.86}
-                ry={rippleR2 * 0.45}
-                fill="none"
-                stroke="#8ce6ff"
-                strokeWidth="0.85"
-                opacity={rippleOp2}
-              />
-            </>
-          )}
+            {/* Animated Harmonic Vibration Ripples from ADXL345 (1.77 m/s²) */}
+            {moving && (
+              <>
+                <ellipse
+                  cx={project(31, 0, 55)[0]}
+                  cy={project(31, 0, 55)[1]}
+                  rx={rippleR1 * 0.86}
+                  ry={rippleR1 * 0.45}
+                  fill="none"
+                  stroke="#58dcfa"
+                  strokeWidth="1.2"
+                  opacity={rippleOp1}
+                />
+                <ellipse
+                  cx={project(31, 0, 55)[0]}
+                  cy={project(31, 0, 55)[1]}
+                  rx={rippleR2 * 0.86}
+                  ry={rippleR2 * 0.45}
+                  fill="none"
+                  stroke="#8ce6ff"
+                  strokeWidth="0.85"
+                  opacity={rippleOp2}
+                />
+              </>
+            )}
+          </g>
 
           {/* Sensor 2: DS18B20 Contact Temperature Sensor in Thermowell */}
           {/* Stainless steel probe entering bearing side tap at (31, -16, 35) */}
-          <circle
-            cx={project(31, -16, 35)[0]}
-            cy={project(31, -16, 35)[1]}
-            r="3.5"
-            fill="#12384f"
-            stroke="#8ecde6"
-            strokeWidth="1.2"
-          />
-          <circle
-            cx={project(31, -16, 35)[0]}
-            cy={project(31, -16, 35)[1]}
-            r="1.8"
-            fill="#dceef7"
-          />
-          {/* Sensor Cable from DS18B20 to Node */}
-          <path
-            d={`M ${project(31, -16, 35)[0]} ${project(31, -16, 35)[1]} Q ${project(20, -10, 48)[0]} ${project(20, -10, 48)[1]} ${project(24, 12, 63)[0]} ${project(24, 12, 63)[1]}`}
-            stroke="#8ecde6"
-            strokeWidth="1"
-            strokeDasharray="2 1"
-            fill="none"
-            opacity="0.8"
-          />
+          <g
+            className="interactive-cad-part"
+            onMouseEnter={() => !showBadges && setHoveredPart('temp')}
+            onMouseLeave={() => !showBadges && setHoveredPart(null)}
+          >
+            <circle
+              cx={project(31, -16, 35)[0]}
+              cy={project(31, -16, 35)[1]}
+              r="3.5"
+              fill="var(--iso-cap-bell, #12384f)"
+              stroke="var(--iso-cyl-stroke, #8ecde6)"
+              strokeWidth="1.2"
+              className="iso-cap-bell"
+            />
+            <circle
+              cx={project(31, -16, 35)[0]}
+              cy={project(31, -16, 35)[1]}
+              r="1.8"
+              fill="#dceef7"
+            />
+            {/* Sensor Cable from DS18B20 to Node */}
+            <path
+              d={`M ${project(31, -16, 35)[0]} ${project(31, -16, 35)[1]} Q ${project(20, -10, 48)[0]} ${project(20, -10, 48)[1]} ${project(24, 12, 63)[0]} ${project(24, 12, 63)[1]}`}
+              stroke="#8ecde6"
+              strokeWidth="1"
+              strokeDasharray="2 1"
+              fill="none"
+              opacity="0.8"
+            />
+          </g>
 
           {/* Sensing Node 01 (EDGE-01 · Raspberry Pi Zero W) */}
           {/* Custom isolated vibration bracket mounted above bearing at (20, 8, 62) */}
-          <Box x={20} y={6} z={62} w={18} d={16} h={8} tone="cyan" />
-          {/* Pulsing Green Heartbeat LED */}
-          <circle
-            cx={project(29, 14, 70)[0]}
-            cy={project(29, 14, 70)[1]}
-            r="2.8"
-            fill="#10b981"
-            filter="url(#edge-glow)"
-          />
-          <circle
-            cx={project(29, 14, 70)[0]}
-            cy={project(29, 14, 70)[1]}
-            r="1.5"
-            fill="#ffffff"
-          />
+          <g
+            className="interactive-cad-part"
+            onMouseEnter={() => !showBadges && setHoveredPart('node')}
+            onMouseLeave={() => !showBadges && setHoveredPart(null)}
+          >
+            <Box x={20} y={6} z={62} w={18} d={16} h={8} tone="cyan" />
+            {/* Pulsing Green Heartbeat LED */}
+            <circle
+              cx={project(29, 14, 70)[0]}
+              cy={project(29, 14, 70)[1]}
+              r="2.8"
+              fill="#10b981"
+              filter="url(#edge-glow)"
+            />
+            <circle
+              cx={project(29, 14, 70)[0]}
+              cy={project(29, 14, 70)[1]}
+              r="1.5"
+              fill="#ffffff"
+            />
+          </g>
 
           {/* Sensor 3: Pi Camera Module v2 Overhead Mount & Optical Cone */}
-          {/* Structural Articulated Stanchion */}
-          <path
-            d={`M ${project(-15, -30, 8)[0]} ${project(-15, -30, 8)[1]} L ${project(-10, -30, 75)[0]} ${project(-10, -30, 75)[1]} L ${project(5, -24, 96)[0]} ${project(5, -24, 96)[1]}`}
-            stroke="#2b7ea3"
-            strokeWidth="2.5"
-            strokeLinecap="round"
-            fill="none"
-          />
-          {/* Camera Enclosure Box */}
-          <Box x={2} y={-26} z={94} w={8} d={8} h={7} tone="cyan" />
-          {/* Optical Lens */}
-          <circle
-            cx={project(6, -22, 94)[0]}
-            cy={project(6, -22, 94)[1]}
-            r="2.4"
-            fill="#091d2a"
-            stroke="#58dcfa"
-            strokeWidth="0.8"
-          />
+          <g
+            className="interactive-cad-part"
+            onMouseEnter={() => !showBadges && setHoveredPart('camera')}
+            onMouseLeave={() => !showBadges && setHoveredPart(null)}
+          >
+            {/* Structural Articulated Stanchion */}
+            <path
+              d={`M ${project(-15, -30, 8)[0]} ${project(-15, -30, 8)[1]} L ${project(-10, -30, 75)[0]} ${project(-10, -30, 75)[1]} L ${project(5, -24, 96)[0]} ${project(5, -24, 96)[1]}`}
+              stroke="var(--iso-stanchion, #2b7ea3)"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+              fill="none"
+              className="iso-stanchion"
+            />
+            {/* Camera Enclosure Box */}
+            <Box x={2} y={-26} z={94} w={8} d={8} h={7} tone="cyan" />
+            {/* Optical Lens */}
+            <circle
+              cx={project(6, -22, 94)[0]}
+              cy={project(6, -22, 94)[1]}
+              r="2.4"
+              fill="var(--iso-lens-outer, #091d2a)"
+              stroke="var(--iso-cyl-stroke, #58dcfa)"
+              strokeWidth="0.8"
+              className="iso-lens-outer"
+            />
 
-          {/* Semi-translucent Optical Vision Cone aiming at the bearing */}
-          <polygon
-            points={`
-              ${project(6, -22, 94).join(',')}
-              ${project(20, -18, 35).join(',')}
-              ${project(42, 6, 35).join(',')}
-              ${project(18, 12, 35).join(',')}
-            `}
-            fill="url(#edge-cam-cone)"
-            stroke="#58dcfa"
-            strokeWidth="0.5"
-            strokeDasharray="3 3"
-            strokeOpacity="0.45"
-          />
+            {/* Semi-translucent Optical Vision Cone aiming at the bearing */}
+            <polygon
+              points={`
+                ${project(6, -22, 94).join(',')}
+                ${project(20, -18, 35).join(',')}
+                ${project(42, 6, 35).join(',')}
+                ${project(18, 12, 35).join(',')}
+              `}
+              fill="url(#edge-cam-cone)"
+              stroke="#58dcfa"
+              strokeWidth="0.5"
+              strokeDasharray="3 3"
+              strokeOpacity="0.45"
+            />
+          </g>
 
           {/* ======================================================== */}
           {/* RASPBERRY PI 4B EDGE GATEWAY & MQTT BROKER               */}
           {/* ======================================================== */}
 
-          {/* Industrial DIN-Rail Pedestal */}
-          <Box x={98} y={-42} z={0} w={24} d={20} h={12} tone="plinth" />
-          {/* Gateway Appliance Enclosure */}
-          <Box x={102} y={-38} z={12} w={16} d={12} h={14} tone="cyan" />
-          {/* Gateway Dipole WiFi / MQTT Antenna */}
-          <line
-            x1={project(114, -36, 26)[0]}
-            y1={project(114, -36, 26)[1]}
-            x2={project(114, -36, 44)[0]}
-            y2={project(114, -36, 44)[1]}
-            stroke="#52c8f2"
-            strokeWidth="1.6"
-          />
-          <circle cx={project(114, -36, 44)[0]} cy={project(114, -36, 44)[1]} r="1.8" fill="#10b981" />
+          <g
+            className="interactive-cad-part"
+            onMouseEnter={() => !showBadges && setHoveredPart('gateway')}
+            onMouseLeave={() => !showBadges && setHoveredPart(null)}
+          >
+            {/* Industrial DIN-Rail Pedestal */}
+            <Box x={98} y={-42} z={0} w={24} d={20} h={12} tone="plinth" />
+            {/* Gateway Appliance Enclosure */}
+            <Box x={102} y={-38} z={12} w={16} d={12} h={14} tone="cyan" />
+            {/* Gateway Dipole WiFi / MQTT Antenna */}
+            <line
+              x1={project(114, -36, 26)[0]}
+              y1={project(114, -36, 26)[1]}
+              x2={project(114, -36, 44)[0]}
+              y2={project(114, -36, 44)[1]}
+              stroke="#52c8f2"
+              strokeWidth="1.6"
+            />
+            <circle cx={project(114, -36, 44)[0]} cy={project(114, -36, 44)[1]} r="1.8" fill="#10b981" />
+          </g>
 
           {/* Telemetry Conduit / Virtual Bus Line */}
           <path
@@ -590,122 +667,128 @@ export default function EdgeIoTSystemGraphic({ motionEnabled = true }) {
           {/* ======================================================== */}
           {/* FLOATING CALLOUT BADGES (Generous width, NO text overlap) */}
           {/* ======================================================== */}
+          {showBadges && (
+            <>
+              {/* Badge 1: ADXL345 Accelerometer */}
+              <g transform="translate(-235, -75)" className="plant-callout orbit-callout">
+                <rect x="0" y="0" width="195" height="26" rx="13" className="plant-callout-bg" />
+                <circle cx="13" cy="13" r="2.8" className="plant-callout-dot" />
+                <text x="22" y="16.5" className="plant-callout-text">
+                  ADXL345 Accelerometer
+                </text>
+                <text x="146" y="16.5" className="plant-callout-meta">
+                  1.77 m/s²
+                </text>
+                {/* Leader Line to Probe at (31, 0, 55) */}
+                <path
+                  d={`M 195 13 L 225 13 L ${project(31, 0, 55)[0] + 235} ${project(31, 0, 55)[1] + 75}`}
+                  className="plant-callout-line"
+                />
+                <circle cx={project(31, 0, 55)[0] + 235} cy={project(31, 0, 55)[1] + 75} r="2" className="plant-callout-anchor" />
+              </g>
 
-          {/* Badge 1: ADXL345 Accelerometer */}
-          <g transform="translate(-235, -75)">
-            <rect x="0" y="0" width="195" height="26" rx="13" fill="rgba(8, 22, 34, 0.92)" stroke="#52c8f2" strokeWidth="0.9" />
-            <circle cx="13" cy="13" r="2.8" fill="#52c8f2" />
-            <text x="22" y="16.5" fill="#dceef7" fontSize="10" fontFamily="sans-serif" fontWeight="600">
-              ADXL345 Accelerometer
-            </text>
-            <text x="146" y="16.5" fill="#52c8f2" fontSize="9" fontFamily="monospace">
-              1.77 m/s²
-            </text>
-            {/* Leader Line to Probe at (31, 0, 55) */}
-            <path
-              d={`M 195 13 L 225 13 L ${project(31, 0, 55)[0] + 235} ${project(31, 0, 55)[1] + 75}`}
-              stroke="#52c8f2"
-              strokeWidth="0.85"
-              strokeDasharray="2 2"
-              fill="none"
-              opacity="0.85"
-            />
-            <circle cx={project(31, 0, 55)[0] + 235} cy={project(31, 0, 55)[1] + 75} r="2" fill="#52c8f2" />
-          </g>
+              {/* Badge 2: Pi Camera Module v2 */}
+              <g transform="translate(-180, -165)" className="plant-callout orbit-callout">
+                <rect x="0" y="0" width="200" height="26" rx="13" className="plant-callout-bg" />
+                <circle cx="13" cy="13" r="2.8" className="plant-callout-dot" />
+                <text x="22" y="16.5" className="plant-callout-text">
+                  Pi Camera Module v2
+                </text>
+                <text x="138" y="16.5" className="plant-callout-meta">
+                  1080p · RTSP
+                </text>
+                {/* Leader Line to Camera at (6, -22, 94) */}
+                <path
+                  d={`M 200 13 L 225 13 L ${project(6, -22, 94)[0] + 180} ${project(6, -22, 94)[1] + 165}`}
+                  className="plant-callout-line"
+                />
+                <circle cx={project(6, -22, 94)[0] + 180} cy={project(6, -22, 94)[1] + 165} r="2" className="plant-callout-anchor" />
+              </g>
 
-          {/* Badge 2: Pi Camera Module v2 */}
-          <g transform="translate(-180, -165)">
-            <rect x="0" y="0" width="200" height="26" rx="13" fill="rgba(8, 22, 34, 0.92)" stroke="#8ecde6" strokeWidth="0.9" />
-            <circle cx="13" cy="13" r="2.8" fill="#8ecde6" />
-            <text x="22" y="16.5" fill="#dceef7" fontSize="10" fontFamily="sans-serif" fontWeight="600">
-              Pi Camera Module v2
-            </text>
-            <text x="138" y="16.5" fill="#8ecde6" fontSize="8.5" fontFamily="monospace">
-              1080p · RTSP
-            </text>
-            {/* Leader Line to Camera at (6, -22, 94) */}
-            <path
-              d={`M 200 13 L 225 13 L ${project(6, -22, 94)[0] + 180} ${project(6, -22, 94)[1] + 165}`}
-              stroke="#8ecde6"
-              strokeWidth="0.85"
-              strokeDasharray="2 2"
-              fill="none"
-              opacity="0.85"
-            />
-            <circle cx={project(6, -22, 94)[0] + 180} cy={project(6, -22, 94)[1] + 165} r="2" fill="#8ecde6" />
-          </g>
+              {/* Badge 3: DS18B20 Sensor */}
+              <g transform="translate(-230, 20)" className="plant-callout orbit-callout">
+                <rect x="0" y="0" width="180" height="26" rx="13" className="plant-callout-bg" />
+                <circle cx="13" cy="13" r="2.8" className="plant-callout-dot" />
+                <text x="22" y="16.5" className="plant-callout-text">
+                  DS18B20 Sensor
+                </text>
+                <text x="124" y="16.5" className="plant-callout-meta">
+                  31.40 °C
+                </text>
+                {/* Leader Line to Thermowell at (31, -16, 35) */}
+                <path
+                  d={`M 180 13 L 210 13 L ${project(31, -16, 35)[0] + 230} ${project(31, -16, 35)[1] - 20}`}
+                  className="plant-callout-line"
+                />
+                <circle cx={project(31, -16, 35)[0] + 230} cy={project(31, -16, 35)[1] - 20} r="2" className="plant-callout-anchor" />
+              </g>
 
-          {/* Badge 3: DS18B20 Sensor */}
-          <g transform="translate(-230, 20)">
-            <rect x="0" y="0" width="180" height="26" rx="13" fill="rgba(8, 22, 34, 0.92)" stroke="#8ecde6" strokeWidth="0.9" />
-            <circle cx="13" cy="13" r="2.8" fill="#8ecde6" />
-            <text x="22" y="16.5" fill="#dceef7" fontSize="10" fontFamily="sans-serif" fontWeight="600">
-              DS18B20 Sensor
-            </text>
-            <text x="124" y="16.5" fill="#8ecde6" fontSize="9" fontFamily="monospace">
-              31.40 °C
-            </text>
-            {/* Leader Line to Thermowell at (31, -16, 35) */}
-            <path
-              d={`M 180 13 L 210 13 L ${project(31, -16, 35)[0] + 230} ${project(31, -16, 35)[1] - 20}`}
-              stroke="#8ecde6"
-              strokeWidth="0.85"
-              strokeDasharray="2 2"
-              fill="none"
-              opacity="0.85"
-            />
-            <circle cx={project(31, -16, 35)[0] + 230} cy={project(31, -16, 35)[1] - 20} r="2" fill="#8ecde6" />
-          </g>
+              {/* Badge 4: Sensing Node 01 (EDGE-01) */}
+              <g transform="translate(65, -145)" className="plant-callout orbit-callout is-active">
+                <rect x="0" y="0" width="185" height="26" rx="13" className="plant-callout-bg" />
+                <circle cx="13" cy="13" r="2.8" className="plant-callout-dot" />
+                <text x="22" y="16.5" className="plant-callout-text">
+                  Sensing Node 01 (EDGE-01)
+                </text>
+                {/* Leader Line to Node Box at (29, 14, 70) */}
+                <path
+                  d={`M 0 13 L -25 13 L ${project(29, 14, 70)[0] - 65} ${project(29, 14, 70)[1] + 145}`}
+                  className="plant-callout-line"
+                />
+                <circle cx={project(29, 14, 70)[0] - 65} cy={project(29, 14, 70)[1] + 145} r="2" className="plant-callout-anchor" />
+              </g>
 
-          {/* Badge 4: Sensing Node 01 (EDGE-01) */}
-          <g transform="translate(65, -145)">
-            <rect x="0" y="0" width="185" height="26" rx="13" fill="rgba(8, 22, 34, 0.92)" stroke="#10b981" strokeWidth="0.9" />
-            <circle cx="13" cy="13" r="2.8" fill="#10b981" />
-            <text x="22" y="16.5" fill="#ffffff" fontSize="10" fontFamily="sans-serif" fontWeight="600">
-              Sensing Node 01 (EDGE-01)
-            </text>
-            {/* Leader Line to Node Box at (29, 14, 70) */}
-            <path
-              d={`M 0 13 L -25 13 L ${project(29, 14, 70)[0] - 65} ${project(29, 14, 70)[1] + 145}`}
-              stroke="#10b981"
-              strokeWidth="0.85"
-              strokeDasharray="2 2"
-              fill="none"
-              opacity="0.85"
-            />
-            <circle cx={project(29, 14, 70)[0] - 65} cy={project(29, 14, 70)[1] + 145} r="2" fill="#10b981" />
-          </g>
-
-          {/* Badge 5: Raspberry Pi 4B Gateway */}
-          <g transform="translate(90, 35)">
-            <rect x="0" y="0" width="195" height="26" rx="13" fill="rgba(8, 22, 34, 0.92)" stroke="#52c8f2" strokeWidth="0.9" />
-            <circle cx="13" cy="13" r="2.8" fill="#52c8f2" />
-            <text x="22" y="16.5" fill="#dceef7" fontSize="10" fontFamily="sans-serif" fontWeight="600">
-              Raspberry Pi 4B Gateway
-            </text>
-            <text x="156" y="16.5" fill="#10b981" fontSize="8.5" fontFamily="monospace">
-              MQTT
-            </text>
-            {/* Leader Line to Gateway at (110, -32, 28) */}
-            <path
-              d={`M 0 13 L -20 13 L ${project(110, -32, 28)[0] - 90} ${project(110, -32, 28)[1] - 35}`}
-              stroke="#52c8f2"
-              strokeWidth="0.85"
-              strokeDasharray="2 2"
-              fill="none"
-              opacity="0.85"
-            />
-            <circle cx={project(110, -32, 28)[0] - 90} cy={project(110, -32, 28)[1] - 35} r="2" fill="#52c8f2" />
-          </g>
+              {/* Badge 5: Raspberry Pi 4B Gateway */}
+              <g transform="translate(90, 35)" className="plant-callout orbit-callout">
+                <rect x="0" y="0" width="195" height="26" rx="13" className="plant-callout-bg" />
+                <circle cx="13" cy="13" r="2.8" className="plant-callout-dot" />
+                <text x="22" y="16.5" className="plant-callout-text">
+                  Raspberry Pi 4B Gateway
+                </text>
+                <text x="156" y="16.5" className="plant-callout-meta">
+                  MQTT
+                </text>
+                {/* Leader Line to Gateway at (110, -32, 28) */}
+                <path
+                  d={`M 0 13 L -20 13 L ${project(110, -32, 28)[0] - 90} ${project(110, -32, 28)[1] - 35}`}
+                  className="plant-callout-line"
+                />
+                <circle cx={project(110, -32, 28)[0] - 90} cy={project(110, -32, 28)[1] - 35} r="2" className="plant-callout-anchor" />
+              </g>
+            </>
+          )}
         </g>
       </svg>
 
-      {/* Clean Unboxed Footer Metrics (Matching Orbit Banner, NO surrounding panel card) */}
-      <div className="plant-footnote">
-        <span>• 1.4S CONTINUOUS TELEMETRY CADENCE</span>
-        <span>• 3-MINUTE SARIMA PREDICTIVE FORECAST</span>
-        <span>• DUAL-TOKEN SECURE INFLUXDB WRITES</span>
-      </div>
+      {/* Interactive Caption Bar matching FuMind Connected Factory & Orbit */}
+      {showCaption && (
+        <div className="plant-caption">
+          <div>
+            <span className="plant-status" />
+            <strong>Condition Monitoring: IoT Predictive Maintenance</strong>
+            <span className="plant-caption-description">
+              Continuous 3-axis vibration and thermal condition monitoring on critical assets with SARIMA predictive forecasting.
+            </span>
+          </div>
+          <button
+            type="button"
+            onClick={() => setPaused(!paused)}
+            aria-label={paused ? 'Resume telemetry simulation' : 'Pause telemetry simulation'}
+            disabled={!!reduced || !motionEnabled}
+          >
+            {paused || reduced ? <Play size={13} /> : <Pause size={13} />}
+          </button>
+        </div>
+      )}
+
+      {/* Clean Unboxed Footer Metrics */}
+      {showFootnote && (
+        <div className="plant-footnote">
+          <span>• 1.4S CONTINUOUS TELEMETRY CADENCE</span>
+          <span>• PRE-FAILURE PREDICTIVE FORECASTING</span>
+          <span>• DUAL-TOKEN SECURE INFLUXDB WRITES</span>
+        </div>
+      )}
     </div>
   );
 }

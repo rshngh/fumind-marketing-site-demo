@@ -8,6 +8,151 @@
 @keyframes mapping-transfer{0%,25%{stroke-dashoffset:105;opacity:0}30%{opacity:1}60%{stroke-dashoffset:0;opacity:1}65%,100%{stroke-dashoffset:0;opacity:0}}
 @keyframes mapping-status{0%,30%{opacity:1;color:#c1dce9}33.33%,100%{opacity:0}}
 @keyframes mapping-result-glow{0%,45%,100%{border-color:#7cd7f570;box-shadow:0 0 18px #58dcfa1e,inset 0 1px 0 #c4f6ff1a}62%,84%{border-color:#b4f2ffdd;box-shadow:0 0 28px #58dcfa44,0 0 52px #2b7ea326,inset 0 1px 0 #e6fbff2e}}
-@media(max-width:700px){.mapping-workspace{grid-template-columns:1fr 32px 1fr;gap:0}.mapping-source{height:96px;padding:10px 0}.mapping-source dl{font-size:10px}.mapping-source small{font-size:6px}.mapping-bridge{height:288px}.mapping-entity{padding:13px 10px}.mapping-sequence{flex-wrap:wrap}.mapping-sequence>small{width:100%;padding-left:13px;font-size:8px}.mapping-stage{font-size:10px}.mapping-entity h5{font-size:19px}}
+@media(max-width:700px){
+  .harmonizer-demo {
+    padding: 16px 12px !important;
+  }
+  .mapping-workspace {
+    grid-template-columns: minmax(0, 1.05fr) 26px minmax(0, 1.25fr) !important;
+    gap: 0 !important;
+    min-width: 0 !important;
+    width: 100% !important;
+    margin-top: 14px !important;
+  }
+  .mapping-sources,
+  .mapping-result {
+    min-width: 0 !important;
+  }
+  .mapping-source {
+    height: auto !important;
+    min-height: 70px !important;
+    padding: 8px 0 !important;
+    min-width: 0 !important;
+  }
+  .mapping-source > div {
+    gap: 4px !important;
+  }
+  .mapping-source small {
+    font-size: 6.5px !important;
+    letter-spacing: 0.04em !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+  .mapping-source dl {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 2px !important;
+    margin: 4px 0 2px !important;
+  }
+  .mapping-source dt {
+    font-size: 8px !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+  .mapping-source dd {
+    font-size: 9.5px !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+  .mapping-source-name {
+    font-size: 7px !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+  .mapping-bridge {
+    width: 26px !important;
+    height: 210px !important;
+  }
+  .mapping-bridge > svg {
+    width: 100% !important;
+    height: 100% !important;
+    overflow: visible !important;
+  }
+  .mapping-entity {
+    padding: 10px 8px !important;
+    min-width: 0 !important;
+    border-radius: 8px !important;
+  }
+  .mapping-entity-icon {
+    margin-bottom: 5px !important;
+  }
+  .mapping-entity-icon svg {
+    width: 16px !important;
+    height: 16px !important;
+  }
+  .mapping-entity > small {
+    font-size: 6px !important;
+    letter-spacing: 0.1em !important;
+  }
+  .mapping-entity h5 {
+    font-size: 16px !important;
+    margin: 2px 0 1px !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+  .original-layout .capability .mapping-entity > p,
+  .mapping-entity > p {
+    font-size: 8px !important;
+    line-height: 1.3 !important;
+    margin: 0 !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+  .mapping-entity dl {
+    margin: 8px 0 6px !important;
+    padding-top: 5px !important;
+  }
+  .mapping-entity dl > div {
+    display: flex !important;
+    justify-content: space-between !important;
+    gap: 4px !important;
+    margin-top: 4px !important;
+    font-size: 7.5px !important;
+  }
+  .mapping-entity dt,
+  .mapping-entity dd {
+    white-space: nowrap !important;
+  }
+  .mapping-review {
+    padding-top: 6px !important;
+    font-size: 6.8px !important;
+    line-height: 1.3 !important;
+    gap: 4px !important;
+    white-space: normal !important;
+    word-break: break-word !important;
+  }
+  .mapping-review span {
+    white-space: normal !important;
+  }
+  .mapping-sequence {
+    flex-wrap: wrap !important;
+    margin-top: 14px !important;
+    padding-top: 10px !important;
+    gap: 6px !important;
+  }
+  .mapping-sequence > small {
+    width: 100% !important;
+    padding-left: 10px !important;
+    font-size: 7.5px !important;
+  }
+  .mapping-stage {
+    font-size: 8.5px !important;
+  }
+  .harmonizer-demo .demo-heading h4 {
+    font-size: 15px !important;
+    letter-spacing: -0.02em !important;
+  }
+  .harmonizer-demo .demo-badge {
+    font-size: 5.5px !important;
+    letter-spacing: 0.05em !important;
+    white-space: nowrap !important;
+  }
+}
 @media(prefers-reduced-motion:reduce){.mapping-status-text .mapping-stage{opacity:0}.mapping-status-text .mapping-stage-2{opacity:1}.mapping-packet{display:none}}
 @media(min-width:701px){.mapping-workspace{margin-top:18px}.mapping-source{height:72px;padding:9px 0}.mapping-bridge{height:216px}.mapping-entity{padding:12px 15px}.mapping-entity-icon{margin-bottom:5px}.mapping-entity dl{margin:11px 0 10px}.mapping-entity dl>div{margin-top:8px}.mapping-sequence{margin-top:15px;padding-top:12px}.harmonizer-demo{padding-bottom:10px}}

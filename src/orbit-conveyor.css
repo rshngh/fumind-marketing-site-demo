@@ -5,9 +5,10 @@
 
 .orbit-hero-scene {
   position: relative;
+  width: 100%;
   align-self: center;
   min-width: 0;
-  margin: -24px -56px 0 -40px;
+  margin: 0;
   isolation: isolate;
   background: none;
   border: none;
@@ -32,15 +33,317 @@
   50% { opacity: 1; }
 }
 
+/* Floor Plinth Bevel Rim */
+.plant-floor-rim {
+  fill: #0a1d2c;
+  stroke: #1d5578;
+  stroke-width: 0.8px;
+  opacity: 0.85;
+}
+
+/* ============================================================
+   CAD Mechanical Isometric Color Palette Tokens
+   FuMind Blueprint: Deep slate/navies in Dark Mode;
+   Architectural drafting paper & light blues in Light Mode
+   ============================================================ */
+
+.orbit-hero-scene {
+  --iso-cyl-top: #2c7399;
+  --iso-cyl-front: #1d5475;
+  --iso-cyl-rear: #16435e;
+  --iso-cyl-under: #0d2838;
+  --iso-cyl-stroke: #52c8f2;
+  --iso-cyl-stroke-op: 0.22;
+  --iso-cap-cowl: #091d2a;
+  --iso-cap-bell: #12384f;
+  --iso-cap-coupling: #2c7399;
+  --iso-cap-spider: #092230;
+  --iso-spider-stroke: #10b981;
+  --iso-seam-stroke: #0a2130;
+  --iso-cap-bore: #081824;
+  --iso-cap-rotor: #12384f;
+  --iso-cap-center: #091c28;
+  --iso-fin-stroke: #52c8f2;
+  --iso-fin-op: 0.75;
+  --iso-belt-surf: #091f2c;
+  --iso-belt-stroke: #255776;
+  --iso-belt-tread: #2c7399;
+  --iso-roller-cap: #12384f;
+  --iso-roller-hub: #091d2a;
+  --iso-lens-outer: #0d2838;
+  --iso-lens-inner: #061824;
+  --iso-chute-bed: #0d2838;
+  --iso-chute-flange1: #16435e;
+  --iso-chute-flange2: #12384f;
+  --iso-bin-inner: #071722;
+  --iso-diverter-arm: #2b7ea3;
+  --iso-diverter-stroke: #8ce4fc;
+  --iso-scratch: #0e2330;
+  --iso-stanchion: #2b7ea3;
+}
+
+/* Light Mode: Elegant blueprint paper aesthetic using lighter blues, soft ice-cyans, and medium slates */
+[data-theme='light'] .orbit-hero-scene,
+.original-layout[data-theme='light'] .orbit-hero-scene {
+  --iso-cyl-top: #d4e6f2;
+  --iso-cyl-front: #98bfd7;
+  --iso-cyl-rear: #78a2ba;
+  --iso-cyl-under: #4b738c;
+  --iso-cyl-stroke: #5086a6;
+  --iso-cyl-stroke-op: 0.4;
+  --iso-cap-cowl: #7aa2ba;
+  --iso-cap-bell: #9ec2d6;
+  --iso-cap-coupling: #b3d4e6;
+  --iso-cap-spider: #527c94;
+  --iso-spider-stroke: #059669;
+  --iso-seam-stroke: #3c6883;
+  --iso-cap-bore: #558099;
+  --iso-cap-rotor: #9ec2d6;
+  --iso-cap-center: #558099;
+  --iso-fin-stroke: #1881aa;
+  --iso-fin-op: 0.85;
+  --iso-belt-surf: #c8deec;
+  --iso-belt-stroke: #7ea6bf;
+  --iso-belt-tread: #85adc6;
+  --iso-roller-cap: #9ec2d6;
+  --iso-roller-hub: #558099;
+  --iso-lens-outer: #769eb5;
+  --iso-lens-inner: #4b748c;
+  --iso-chute-bed: #b8d6e8;
+  --iso-chute-flange1: #82a8bf;
+  --iso-chute-flange2: #6189a2;
+  --iso-bin-inner: #87abbf;
+  --iso-diverter-arm: #349dc4;
+  --iso-diverter-stroke: #13749a;
+  --iso-scratch: #183e54;
+  --iso-stanchion: #3b84a6;
+}
+
+/* Explicit CSS overrides for SVG mechanical facets in Light Mode */
+[data-theme='light'] .orbit-hero-scene .iso-cyl-top {
+  fill: var(--iso-cyl-top) !important;
+  stroke: var(--iso-cyl-stroke) !important;
+}
+[data-theme='light'] .orbit-hero-scene .iso-cyl-front {
+  fill: var(--iso-cyl-front) !important;
+  stroke: var(--iso-cyl-stroke) !important;
+}
+[data-theme='light'] .orbit-hero-scene .iso-cyl-rear {
+  fill: var(--iso-cyl-rear) !important;
+  stroke: var(--iso-cyl-stroke) !important;
+}
+[data-theme='light'] .orbit-hero-scene .iso-cyl-under {
+  fill: var(--iso-cyl-under) !important;
+  stroke: var(--iso-cyl-stroke) !important;
+}
+[data-theme='light'] .orbit-hero-scene .iso-belt-surface {
+  fill: var(--iso-belt-surf) !important;
+  stroke: var(--iso-belt-stroke) !important;
+}
+[data-theme='light'] .orbit-hero-scene .iso-belt-tread {
+  stroke: var(--iso-belt-tread) !important;
+  opacity: 0.75 !important;
+}
+[data-theme='light'] .orbit-hero-scene .iso-cap-cowl {
+  fill: var(--iso-cap-cowl) !important;
+  stroke: var(--iso-cyl-stroke) !important;
+}
+[data-theme='light'] .orbit-hero-scene .iso-cap-bell {
+  fill: var(--iso-cap-bell) !important;
+  stroke: var(--iso-cyl-stroke) !important;
+}
+[data-theme='light'] .orbit-hero-scene .iso-cap-coupling {
+  fill: var(--iso-cap-coupling) !important;
+  stroke: var(--iso-cyl-stroke) !important;
+}
+[data-theme='light'] .orbit-hero-scene .iso-cap-spider {
+  fill: var(--iso-cap-spider) !important;
+  stroke: var(--iso-spider-stroke) !important;
+}
+[data-theme='light'] .orbit-hero-scene .iso-cap-bore {
+  fill: var(--iso-cap-bore) !important;
+  stroke: var(--iso-cyl-stroke) !important;
+}
+[data-theme='light'] .orbit-hero-scene .iso-cap-rotor {
+  fill: var(--iso-cap-rotor) !important;
+  stroke: var(--iso-cyl-stroke) !important;
+}
+[data-theme='light'] .orbit-hero-scene .iso-fin-ring {
+  stroke: var(--iso-fin-stroke) !important;
+  stroke-opacity: var(--iso-fin-op) !important;
+}
+[data-theme='light'] .orbit-hero-scene .iso-roller-cap {
+  fill: var(--iso-roller-cap) !important;
+  stroke: var(--iso-cyl-stroke) !important;
+}
+[data-theme='light'] .orbit-hero-scene .iso-roller-hub {
+  fill: var(--iso-roller-hub) !important;
+  stroke: var(--iso-cyl-stroke) !important;
+}
+[data-theme='light'] .orbit-hero-scene .iso-lens-outer {
+  fill: var(--iso-lens-outer) !important;
+  stroke: var(--iso-cyl-stroke) !important;
+}
+[data-theme='light'] .orbit-hero-scene .iso-lens-inner {
+  fill: var(--iso-lens-inner) !important;
+  stroke: var(--iso-cyl-stroke) !important;
+}
+[data-theme='light'] .orbit-hero-scene .iso-chute-bed {
+  fill: var(--iso-chute-bed) !important;
+  stroke: var(--iso-cyl-stroke) !important;
+}
+[data-theme='light'] .orbit-hero-scene .iso-chute-flange1 {
+  fill: var(--iso-chute-flange1) !important;
+  stroke: var(--iso-cyl-stroke) !important;
+}
+[data-theme='light'] .orbit-hero-scene .iso-chute-flange2 {
+  fill: var(--iso-chute-flange2) !important;
+  stroke: var(--iso-cyl-stroke) !important;
+}
+[data-theme='light'] .orbit-hero-scene .iso-bin-inner {
+  fill: var(--iso-bin-inner) !important;
+  stroke: var(--iso-cyl-stroke) !important;
+}
+[data-theme='light'] .orbit-hero-scene .iso-diverter-arm {
+  fill: var(--iso-diverter-arm) !important;
+  stroke: var(--iso-diverter-stroke) !important;
+}
+[data-theme='light'] .orbit-hero-scene .iso-scratch-line {
+  stroke: var(--iso-scratch) !important;
+}
+[data-theme='light'] .orbit-hero-scene .iso-stanchion {
+  stroke: var(--iso-stanchion) !important;
+}
+
+/* Floor Plinth & Backdrop Overrides in Light Mode */
+[data-theme='light'] .orbit-hero-scene .plant-floor-slab {
+  fill: #faf9f6 !important;
+  stroke: rgba(29, 44, 54, 0.18) !important;
+  filter: drop-shadow(0 20px 30px rgba(24, 35, 43, 0.08)) !important;
+}
+
+[data-theme='light'] .orbit-hero-scene .plant-grid {
+  stroke: #3c6175 !important;
+  opacity: 0.16 !important;
+}
+
+[data-theme='light'] .orbit-hero-scene .plant-ambient-glow {
+  opacity: 0.35 !important;
+}
+
+/* Orbit & EdgeIoT Callout Badges in Dark Mode */
+.orbit-callout .plant-callout-bg {
+  fill: rgba(8, 22, 34, 0.92);
+  stroke: #52c8f2;
+  stroke-width: 0.85px;
+}
+
+.orbit-callout .plant-callout-dot {
+  fill: #52c8f2;
+}
+
+.orbit-callout .plant-callout-text {
+  fill: #dceef7;
+  font-size: 10px;
+  font-family: sans-serif;
+  font-weight: 600;
+}
+
+.orbit-callout .plant-callout-meta {
+  fill: #52c8f2;
+  font-size: 8.5px;
+  font-family: monospace;
+}
+
+.orbit-callout .plant-callout-line {
+  stroke: #52c8f2;
+  stroke-width: 0.85px;
+  stroke-dasharray: 2 2;
+  fill: none;
+  opacity: 0.85;
+}
+
+.orbit-callout .plant-callout-anchor {
+  fill: #52c8f2;
+}
+
+.orbit-callout.is-active .plant-callout-bg {
+  stroke: #10b981;
+}
+
+.orbit-callout.is-active .plant-callout-dot {
+  fill: #10b981;
+}
+
+.orbit-callout.is-active .plant-callout-meta {
+  fill: #10b981;
+}
+
+.orbit-callout.is-active .plant-callout-line {
+  stroke: #10b981;
+}
+
+.orbit-callout.is-active .plant-callout-anchor {
+  fill: #10b981;
+}
+
 /* Light Theme Support */
+[data-theme='light'] .plant-floor-rim {
+  fill: #eae6dd !important;
+  stroke: #c8c2b5 !important;
+}
+
+[data-theme='light'] .orbit-callout .plant-callout-bg {
+  fill: #faf9f6f5 !important;
+  stroke: #1d2c3629 !important;
+  filter: drop-shadow(0 4px 10px rgba(24, 35, 43, 0.08)) !important;
+}
+
+[data-theme='light'] .orbit-callout .plant-callout-dot {
+  fill: #0ea5e9 !important;
+}
+
+[data-theme='light'] .orbit-callout .plant-callout-text {
+  fill: #1a2b38 !important;
+}
+
+[data-theme='light'] .orbit-callout .plant-callout-meta {
+  fill: #0e7490 !important;
+}
+
+[data-theme='light'] .orbit-callout .plant-callout-line {
+  stroke: #546c7a !important;
+  opacity: 0.62 !important;
+}
+
+[data-theme='light'] .orbit-callout .plant-callout-anchor {
+  fill: #187c9e !important;
+}
+
+[data-theme='light'] .orbit-callout.is-active .plant-callout-bg {
+  fill: #176580 !important;
+  stroke: #176580 !important;
+  filter: drop-shadow(0 6px 14px rgba(14, 76, 105, 0.2)) !important;
+}
+
+[data-theme='light'] .orbit-callout.is-active .plant-callout-text,
+[data-theme='light'] .orbit-callout.is-active .plant-callout-meta {
+  fill: #ffffff !important;
+}
+
+[data-theme='light'] .orbit-callout.is-active .plant-callout-dot {
+  fill: #b4f2ff !important;
+}
+
 [data-theme='light'] .orbit-hero-scene .plant-topline {
   color: #4a6a7c;
 }
 
 [data-theme='light'] .orbit-hero-scene .plant-caption {
-  background: linear-gradient(120deg, #e6f2f9, #d8eaf5);
-  border-color: #9ac4d8;
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+  background: #faf9f6f5 !important;
+  backdrop-filter: blur(10px);
+  border-color: rgba(29, 44, 54, 0.15) !important;
+  box-shadow: 0 12px 28px rgba(24, 35, 43, 0.07), inset 0 1px 0 #ffffff !important;
 }
 
 [data-theme='light'] .orbit-hero-scene .plant-caption strong {
@@ -51,6 +354,17 @@
   color: #4a6e84;
 }
 
+[data-theme='light'] .orbit-hero-scene .plant-caption button {
+  background: #efede6 !important;
+  border-color: rgba(29, 44, 54, 0.16) !important;
+  color: #1b3f54 !important;
+}
+
+[data-theme='light'] .orbit-hero-scene .plant-caption button:hover {
+  border-color: #166c8a !important;
+  color: #0e4f68 !important;
+}
+
 /* Reduced Motion */
 @media (prefers-reduced-motion: reduce) {
   .orbit-hero-scene * {
@@ -59,23 +373,9 @@
 }
 
 /* Responsive adjustments */
-@media (min-width: 1400px) {
-  .orbit-hero-scene {
-    margin-left: -40px;
-    margin-right: -75px;
-  }
-}
-
-@media (max-width: 1000px) and (min-width: 701px) {
-  .orbit-hero-scene {
-    margin-left: -25px;
-    margin-right: -25px;
-  }
-}
-
 @media (max-width: 700px) {
   .orbit-hero-scene {
-    margin: 30px -20px 0;
-    max-width: 550px;
+    margin: 20px 0 0;
+    max-width: 100%;
   }
 }

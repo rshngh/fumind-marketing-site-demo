@@ -58,7 +58,7 @@ function getRouteFromLocation() {
   const hash = window.location.hash || '';
   if (hash.startsWith('#/solution/') || hash.startsWith('#solution-')) {
     const id = hash.replace(/^#\/?solution-?/, '').replace(/^\//, '').toLowerCase();
-    if (['orbit', 'edgeiot', 'genmes', 'mentor'].includes(id)) {
+    if (['orbit', 'edgeiot'].includes(id)) {
       return `solution-${id}`;
     }
   }
@@ -66,7 +66,7 @@ function getRouteFromLocation() {
   if (path.startsWith('/solution/') || path.startsWith('/solutions/')) {
     const parts = path.split('/');
     const id = (parts[2] || '').toLowerCase();
-    if (['orbit', 'edgeiot', 'genmes', 'mentor'].includes(id)) {
+    if (['orbit', 'edgeiot'].includes(id)) {
       return `solution-${id}`;
     }
   }
@@ -267,10 +267,8 @@ function App(){
                   <SectionHeading number="06" label="THE FUMIND SUITE" title={<>Understanding factories.<br/><span>Building industrial intelligence.</span></>}>
                     <p>Fusion is part of a wider FuMind suite—bringing production-engineering knowledge and applied AI to every layer of the factory.</p>
                   </SectionHeading>
-                  <ProductSuiteTabs motionEnabled={animation}/>
-                  <SectionFoot href="#contact" link="Discuss the FuMind suite">
-                    Built to work independently or connected through FuMind Fusion.
-                  </SectionFoot>
+                  <ProductSuiteTabs motionEnabled={animation} onNavigate={navigate}/>
+                  <SectionFoot href="#contact" link="Discuss the FuMind suite" />
                 </Reveal>
               </section>
 
@@ -338,8 +336,6 @@ function App(){
                   <ul>
                     <li><a href="#/solution/orbit" onClick={(e)=>{e.preventDefault();navigate('solution-orbit');}}>Orbit</a></li>
                     <li><a href="#/solution/edgeiot" onClick={(e)=>{e.preventDefault();navigate('solution-edgeiot');}}>EdgeIoT</a></li>
-                    <li><a href="#/solution/genmes" onClick={(e)=>{e.preventDefault();navigate('solution-genmes');}}>GenMES</a></li>
-                    <li><a href="#/solution/mentor" onClick={(e)=>{e.preventDefault();navigate('solution-mentor');}}>Mentor</a></li>
                   </ul>
                 </div>
                 <div className="footer-col">

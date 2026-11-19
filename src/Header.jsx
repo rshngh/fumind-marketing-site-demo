@@ -36,7 +36,7 @@ export default function Header({
 }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
-  const [mobileSubmenuOpen, setMobileSubmenuOpen] = useState(true);
+  const [mobileSubmenuOpen, setMobileSubmenuOpen] = useState(false);
   const closeTimerRef = useRef(null);
   const containerRef = useRef(null);
 
@@ -50,6 +50,7 @@ export default function Header({
     function handleKeyDown(e) {
       if (e.key === 'Escape') {
         setDropdownOpen(false);
+        setMenuOpen(false);
       }
     }
     document.addEventListener('pointerdown', handleClickOutside);
@@ -61,11 +62,13 @@ export default function Header({
   }, []);
 
   const handleMouseEnter = () => {
+    if (window.innerWidth <= 768) return;
     if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
     setDropdownOpen(true);
   };
 
   const handleMouseLeave = () => {
+    if (window.innerWidth <= 768) return;
     closeTimerRef.current = setTimeout(() => {
       setDropdownOpen(false);
     }, 180);
@@ -73,14 +76,25 @@ export default function Header({
 
   const handleProductClick = (productId) => {
     setDropdownOpen(false);
+    setMobileSubmenuOpen(false);
     setMenuOpen(false);
     onNavigate(`solution-${productId}`);
   };
 
   const isSolutionRoute = currentRoute.startsWith('solution-');
+  const isDropdownVisible = menuOpen ? mobileSubmenuOpen : dropdownOpen;
 
   return (
     <header>
+      {/* Mobile background dim backdrop */}
+      {menuOpen && (
+        <div
+          className="mobile-nav-backdrop"
+          onClick={() => setMenuOpen(false)}
+          aria-hidden="true"
+        />
+      )}
+
       <div className="nav-wrap">
         {/* Brand */}
         <a
@@ -121,34 +135,32 @@ export default function Header({
           >
             <button
               type="button"
-              className={`nav-dropdown-trigger ${dropdownOpen ? 'is-open' : ''} ${
+              className={`nav-dropdown-trigger ${isDropdownVisible ? 'is-open' : ''} ${
                 isSolutionRoute ? 'is-active' : ''
               }`}
               onClick={() => {
-                if (window.innerWidth <= 750) {
+                if (menuOpen || window.innerWidth <= 768) {
                   setMobileSubmenuOpen((prev) => !prev);
                 } else {
                   setDropdownOpen((prev) => !prev);
                 }
               }}
-              aria-expanded={dropdownOpen || (menuOpen && mobileSubmenuOpen)}
+              aria-expanded={isDropdownVisible}
               aria-haspopup="true"
               id="solution-dropdown-btn"
             >
               <span>Solution</span>
               <ChevronDown
-                size={13}
-                className={`nav-chevron ${
-                  dropdownOpen || (menuOpen && mobileSubmenuOpen) ? 'rotate' : ''
-                }`}
+                size={14}
+                className={`nav-chevron ${isDropdownVisible ? 'rotate' : ''}`}
               />
             </button>
 
             {/* Desktop mouse bridge to prevent hover loss */}
-            {dropdownOpen && <div className="nav-dropdown-bridge" />}
+            {!menuOpen && dropdownOpen && <div className="nav-dropdown-bridge" />}
 
             {/* Clean, Simple Solution Dropdown */}
-            {(dropdownOpen || (menuOpen && mobileSubmenuOpen)) && (
+            {isDropdownVisible && (
               <div
                 className="nav-dropdown-menu"
                 role="menu"
@@ -195,6 +207,21 @@ export default function Header({
           >
             About
           </a>
+
+          {/* Mobile menu CTA */}
+          <div className="mobile-menu-cta">
+            <a
+              className="button primary mobile-cta-btn"
+              href="#contact"
+              onClick={(e) => {
+                e.preventDefault();
+                setMenuOpen(false);
+                onNavigate('home', 'contact');
+              }}
+            >
+              Request a Demo <ArrowUpRight size={15} />
+            </a>
+          </div>
         </nav>
 
         {/* Actions (Theme toggle, Demo CTA, Mobile hamburger) */}
@@ -217,16 +244,27 @@ export default function Header({
               onNavigate('home', 'contact');
             }}
           >
-            Request a Demo <ArrowUpRight size={15} />
+            <span className="nav-cta-text">Request a Demo</span>
+            <span className="nav-cta-compact">Demo</span>
+            <ArrowUpRight size={14} />
           </a>
 
           <button
             className="menu-toggle"
             aria-label={menuOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={menuOpen}
-            onClick={() => setMenuOpen(!menuOpen)}
+            onClick={() => {
+              setMenuOpen((prev) => {
+                const next = !prev;
+                if (!next) {
+                  setMobileSubmenuOpen(false);
+                }
+                setDropdownOpen(false);
+                return next;
+              });
+            }}
           >
-            {menuOpen ? <X /> : <Menu />}
+            {menuOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
         </div>
       </div>
