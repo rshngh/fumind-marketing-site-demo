@@ -1,0 +1,235 @@
+import React, { useState, useRef, useEffect } from 'react';
+import {
+  ChevronDown,
+  Sun,
+  Moon,
+  ArrowRight,
+  ArrowUpRight,
+  Menu,
+  X,
+  Compass,
+  Cpu,
+} from 'lucide-react';
+import fumindLogo from './assets/fumind-logo.png';
+import './navigation-dropdown.css';
+
+const solutionProducts = [
+  {
+    id: 'orbit',
+    name: 'Orbit',
+    shortDesc: 'Industrial AI for inspection & predictive analytics',
+    icon: Compass,
+  },
+  {
+    id: 'edgeiot',
+    name: 'EdgeIoT',
+    shortDesc: 'Machine telemetry & real-time condition monitoring',
+    icon: Cpu,
+  },
+];
+
+export default function Header({
+  theme,
+  setTheme,
+  currentRoute = 'home',
+  onNavigate,
+}) {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [dropdownOpen, setDropdownOpen] = useState(false);
+  const [mobileSubmenuOpen, setMobileSubmenuOpen] = useState(true);
+  const closeTimerRef = useRef(null);
+  const containerRef = useRef(null);
+
+  // Close dropdown on outside click or escape
+  useEffect(() => {
+    function handleClickOutside(e) {
+      if (containerRef.current && !containerRef.current.contains(e.target)) {
+        setDropdownOpen(false);
+      }
+    }
+    function handleKeyDown(e) {
+      if (e.key === 'Escape') {
+        setDropdownOpen(false);
+      }
+    }
+    document.addEventListener('pointerdown', handleClickOutside);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('pointerdown', handleClickOutside);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, []);
+
+  const handleMouseEnter = () => {
+    if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
+    setDropdownOpen(true);
+  };
+
+  const handleMouseLeave = () => {
+    closeTimerRef.current = setTimeout(() => {
+      setDropdownOpen(false);
+    }, 180);
+  };
+
+  const handleProductClick = (productId) => {
+    setDropdownOpen(false);
+    setMenuOpen(false);
+    onNavigate(`solution-${productId}`);
+  };
+
+  const isSolutionRoute = currentRoute.startsWith('solution-');
+
+  return (
+    <header>
+      <div className="nav-wrap">
+        {/* Brand */}
+        <a
+          className="brand"
+          href="#home"
+          onClick={(e) => {
+            e.preventDefault();
+            setMenuOpen(false);
+            onNavigate('home');
+          }}
+          aria-label="FuMind home"
+        >
+          <img className="brand-logo" src={fumindLogo} alt="" width="28" height="28" />
+          FuMind<span>.</span>
+        </a>
+
+        {/* Navigation */}
+        <nav aria-label="Main navigation" className={menuOpen ? 'open' : ''}>
+          {/* Home */}
+          <a
+            href="#home"
+            className={currentRoute === 'home' ? 'is-active' : ''}
+            onClick={(e) => {
+              e.preventDefault();
+              setMenuOpen(false);
+              onNavigate('home');
+            }}
+          >
+            Home
+          </a>
+
+          {/* Solution Dropdown */}
+          <div
+            className="nav-dropdown-container"
+            ref={containerRef}
+            onMouseEnter={handleMouseEnter}
+            onMouseLeave={handleMouseLeave}
+          >
+            <button
+              type="button"
+              className={`nav-dropdown-trigger ${dropdownOpen ? 'is-open' : ''} ${
+                isSolutionRoute ? 'is-active' : ''
+              }`}
+              onClick={() => {
+                if (window.innerWidth <= 750) {
+                  setMobileSubmenuOpen((prev) => !prev);
+                } else {
+                  setDropdownOpen((prev) => !prev);
+                }
+              }}
+              aria-expanded={dropdownOpen || (menuOpen && mobileSubmenuOpen)}
+              aria-haspopup="true"
+              id="solution-dropdown-btn"
+            >
+              <span>Solution</span>
+              <ChevronDown
+                size={13}
+                className={`nav-chevron ${
+                  dropdownOpen || (menuOpen && mobileSubmenuOpen) ? 'rotate' : ''
+                }`}
+              />
+            </button>
+
+            {/* Desktop mouse bridge to prevent hover loss */}
+            {dropdownOpen && <div className="nav-dropdown-bridge" />}
+
+            {/* Clean, Simple Solution Dropdown */}
+            {(dropdownOpen || (menuOpen && mobileSubmenuOpen)) && (
+              <div
+                className="nav-dropdown-menu"
+                role="menu"
+                aria-labelledby="solution-dropdown-btn"
+              >
+                <div className="nav-dropdown-list">
+                  {solutionProducts.map((p) => {
+                    const Icon = p.icon;
+                    const isCurrent = currentRoute === `solution-${p.id}`;
+                    return (
+                      <a
+                        key={p.id}
+                        role="menuitem"
+                        href={`#/solution/${p.id}`}
+                        className={`nav-dropdown-item ${isCurrent ? 'is-current' : ''}`}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          handleProductClick(p.id);
+                        }}
+                      >
+                        <span className="nav-item-icon" aria-hidden="true">
+                          <Icon size={18} />
+                        </span>
+                        <div className="nav-item-text">
+                          <span className="nav-item-name">{p.name}</span>
+                          <span className="nav-item-desc">{p.shortDesc}</span>
+                        </div>
+                      </a>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+          </div>
+
+          {/* About */}
+          <a
+            href="#about"
+            onClick={(e) => {
+              e.preventDefault();
+              setMenuOpen(false);
+              onNavigate('home', 'about');
+            }}
+          >
+            About
+          </a>
+        </nav>
+
+        {/* Actions (Theme toggle, Demo CTA, Mobile hamburger) */}
+        <div className="nav-actions">
+          <button
+            className="theme-toggle"
+            type="button"
+            aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+            onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+          >
+            {theme === 'dark' ? <Sun size={17} /> : <Moon size={17} />}
+          </button>
+
+          <a
+            className="button primary nav-cta"
+            href="#contact"
+            onClick={(e) => {
+              e.preventDefault();
+              setMenuOpen(false);
+              onNavigate('home', 'contact');
+            }}
+          >
+            Request a Demo <ArrowUpRight size={15} />
+          </a>
+
+          <button
+            className="menu-toggle"
+            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={menuOpen}
+            onClick={() => setMenuOpen(!menuOpen)}
+          >
+            {menuOpen ? <X /> : <Menu />}
+          </button>
+        </div>
+      </div>
+    </header>
+  );
+}

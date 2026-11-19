@@ -14,7 +14,7 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 
-const products = [
+export const products = [
   {
     id: 'orbit',
     name: 'Orbit',
@@ -281,7 +281,7 @@ function MentorVisual() {
   );
 }
 
-function ProductVisual({ id }) {
+export function ProductVisual({ id }) {
   if (id === 'orbit') return <OrbitVisual />;
   if (id === 'edgeiot') return <EdgeIoTVisual />;
   if (id === 'genmes') return <GenMESVisual />;
