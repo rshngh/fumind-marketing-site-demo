@@ -152,7 +152,19 @@ function App(){
                 <div className="hero-copy">
                   <Reveal>
                     <div className="eyebrow"><span className="status"/> INDUSTRIAL AI · BUILT FOR MANUFACTURING</div>
-                    <h1>Turn siloed<br/>factory data<br/>into <span>governed<br/>intelligence.</span></h1>
+                    <h1>
+                      Turn siloed{' '}
+                      <br className="hero-break-desktop" />
+                      factory data{' '}
+                      <br className="hero-break-desktop" />
+                      into{' '}
+                      <br className="hero-break-stack" />
+                      <span className="hero-title-accent">
+                        governed{' '}
+                        <br className="hero-break-desktop" />
+                        intelligence.
+                      </span>
+                    </h1>
                     <p>FuMind connects machines, production systems, quality records, and documents—giving manufacturing teams trusted context to investigate issues and make better decisions.</p>
                     <div className="actions">
                       <a className="button primary" href="#fusion" onClick={(e)=>{e.preventDefault();navigate('home','fusion');}}>

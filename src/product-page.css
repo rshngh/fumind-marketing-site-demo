@@ -1093,16 +1093,16 @@
 
   .product-hero-actions {
     display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 10px;
-    width: 100%;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    width: auto;
   }
 
   .product-hero-actions .button,
   .product-hero-actions a {
-    width: 100%;
-    justify-content: center;
+    width: auto;
+    flex: 0 0 auto;
   }
 
   .product-hero-metrics {
@@ -1244,14 +1244,14 @@
   }
 
   .product-fi-actions {
-    flex-direction: column;
-    align-items: stretch;
+    flex-wrap: wrap;
+    align-items: center;
     gap: 12px;
   }
 
   .product-fi-actions .button {
-    width: 100%;
-    justify-content: center;
+    width: auto;
+    flex: 0 0 auto;
   }
 }
 

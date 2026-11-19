@@ -276,11 +276,17 @@ header {
   display: none;
 }
 
+.mobile-nav-backdrop {
+  display: none;
+}
+
 /* ============================================================
    Mobile Navigation & Solution Dropdown Responsiveness
+   Matches hero stack breakpoint (900px) — full-width drawer,
+   not the desktop centered dropdown panel.
    ============================================================ */
 
-@media (max-width: 768px) {
+@media (max-width: 900px) {
   /* Header shell & bar */
   header {
     height: 72px;
@@ -289,8 +295,22 @@ header {
     z-index: 1000;
   }
 
+  .original-layout .nav-wrap,
   .nav-wrap {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    grid-template-columns: none !important;
     padding: 0 20px;
+    position: relative;
+    width: 100%;
+    max-width: none;
+  }
+
+  .original-layout .nav-wrap .brand,
+  .original-layout .nav-wrap nav,
+  .original-layout .nav-actions {
+    justify-self: auto !important;
   }
 
   .brand {
@@ -310,6 +330,7 @@ header {
     align-items: center !important;
     gap: 8px !important;
     justify-self: end !important;
+    margin-left: auto;
   }
 
   .original-layout .nav-actions .theme-toggle,
@@ -331,7 +352,12 @@ header {
     border-radius: 20px;
   }
 
-  /* Mobile menu hamburger toggle button */
+  /* Hide inline desktop nav links; show hamburger */
+  .original-layout nav,
+  nav {
+    display: none !important;
+  }
+
   .menu-toggle {
     display: inline-flex !important;
     align-items: center !important;
@@ -354,28 +380,42 @@ header {
     color: #ffffff !important;
   }
 
-  /* Off-canvas / expanded mobile drawer */
-  nav {
-    display: none;
+  .mobile-nav-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    top: 72px;
+    background: rgba(4, 8, 12, 0.55);
+    z-index: 900;
   }
 
+  /* Full-bleed mobile drawer — override desktop dropdown geometry */
+  .original-layout nav.open,
   nav.open {
     display: flex !important;
     flex-direction: column !important;
-    position: absolute !important;
-    top: 100% !important;
+    align-items: stretch !important;
+    position: fixed !important;
+    top: 72px !important;
     left: 0 !important;
     right: 0 !important;
+    bottom: auto !important;
+    width: 100% !important;
+    max-width: none !important;
+    transform: none !important;
+    margin: 0 !important;
     padding: 16px 20px 24px !important;
     gap: 4px !important;
     max-height: calc(100vh - 72px) !important;
     overflow-y: auto !important;
     box-shadow: 0 20px 40px rgba(0, 0, 0, 0.8) !important;
+    border-radius: 0 !important;
     border-bottom: 1px solid rgba(82, 200, 242, 0.2) !important;
     background: rgba(9, 14, 20, 0.98) !important;
     backdrop-filter: blur(24px) !important;
     -webkit-backdrop-filter: blur(24px) !important;
     z-index: 1000 !important;
+    justify-self: stretch !important;
   }
 
   nav.open > a {
@@ -441,9 +481,14 @@ header {
     display: none;
   }
 
-  /* Nested dropdown list container */
+  /* Inline accordion — never the desktop centered popover */
+  .original-layout .nav-dropdown-menu,
+  nav.open .nav-dropdown-menu,
   .nav-dropdown-menu {
     position: static !important;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
     transform: none !important;
     width: 100% !important;
     max-width: 100% !important;

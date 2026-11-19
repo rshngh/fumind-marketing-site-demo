@@ -40,7 +40,7 @@ export default function Header({
   const closeTimerRef = useRef(null);
   const containerRef = useRef(null);
 
-  // Close dropdown on outside click or escape
+  // Close dropdown on outside click, escape, or crossing the mobile breakpoint
   useEffect(() => {
     function handleClickOutside(e) {
       if (containerRef.current && !containerRef.current.contains(e.target)) {
@@ -53,22 +53,36 @@ export default function Header({
         setMenuOpen(false);
       }
     }
+    const mq = window.matchMedia('(max-width: 900px)');
+    function handleBreakpointChange(e) {
+      if (e.matches) {
+        setDropdownOpen(false);
+      } else {
+        setMenuOpen(false);
+        setMobileSubmenuOpen(false);
+      }
+    }
     document.addEventListener('pointerdown', handleClickOutside);
     document.addEventListener('keydown', handleKeyDown);
+    mq.addEventListener('change', handleBreakpointChange);
     return () => {
       document.removeEventListener('pointerdown', handleClickOutside);
       document.removeEventListener('keydown', handleKeyDown);
+      mq.removeEventListener('change', handleBreakpointChange);
     };
   }, []);
 
+  const isMobileNav = () =>
+    typeof window !== 'undefined' && window.matchMedia('(max-width: 900px)').matches;
+
   const handleMouseEnter = () => {
-    if (window.innerWidth <= 768) return;
+    if (isMobileNav()) return;
     if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
     setDropdownOpen(true);
   };
 
   const handleMouseLeave = () => {
-    if (window.innerWidth <= 768) return;
+    if (isMobileNav()) return;
     closeTimerRef.current = setTimeout(() => {
       setDropdownOpen(false);
     }, 180);
@@ -139,7 +153,7 @@ export default function Header({
                 isSolutionRoute ? 'is-active' : ''
               }`}
               onClick={() => {
-                if (menuOpen || window.innerWidth <= 768) {
+                if (menuOpen || isMobileNav()) {
                   setMobileSubmenuOpen((prev) => !prev);
                 } else {
                   setDropdownOpen((prev) => !prev);

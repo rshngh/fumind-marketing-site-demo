@@ -316,25 +316,112 @@
   }
 }
 
-@media (max-width: 760px) {
+/* Desktop keeps short poetic breaks; stack layout uses Orbit-style title flow */
+.original-layout .hero-copy h1 .hero-break-stack {
+  display: none;
+}
+
+/* Match Orbit / EdgeIoT product-hero stack breakpoint (product-page.css) */
+@media (max-width: 900px) {
   .original-layout .nav-wrap {
     display: flex;
     justify-content: space-between;
   }
   .original-layout .hero {
+    display: block;
     min-height: 0;
     grid-template-rows: auto;
     padding-top: 28px;
   }
-  .original-layout .factory-scene {
-    margin: 34px -18px 0;
+  /* Title like Orbit: one break before accent line, natural wrap, larger type */
+  .original-layout .hero-copy h1 {
+    font-size: clamp(40px, 6.2vw, 48px);
+    line-height: 1.14;
+    font-weight: 550;
+    letter-spacing: -0.035em;
+    max-width: none;
+    margin: 0 0 16px;
   }
-  .original-layout .plant-caption {
-    margin: -4px 20px 0;
+  .original-layout .hero-copy h1 .hero-break-desktop {
+    display: none;
+  }
+  .original-layout .hero-copy h1 .hero-break-stack {
+    display: block;
+  }
+  .original-layout .hero-copy .eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    margin-bottom: 14px;
+  }
+  .original-layout .hero-copy p {
+    font-size: 15px;
+    line-height: 1.72;
+    max-width: 540px;
+    margin-top: 0;
+  }
+  .original-layout .hero .actions {
+    margin-top: 24px;
+  }
+  /* Contained graphic like Orbit product-hero-visual — no edge bleed */
+  .original-layout .factory-scene,
+  .original-layout .hero .factory-scene {
+    display: block;
+    width: 100%;
+    max-width: 640px;
+    margin: 28px auto 0;
+  }
+  .original-layout .hero .factory-scene .plant-svg {
+    width: 100%;
+    height: auto;
+  }
+  .original-layout .hero .plant-topline {
+    margin: 0 8px 4px;
+  }
+  .original-layout .hero .plant-caption {
+    margin: -8px 8px 0;
   }
   .original-layout .plant-step-count {
     display: none;
   }
+  .original-layout .hero-bottom {
+    margin-top: 20px;
+  }
+}
+
+@media (max-width: 600px) {
+  .original-layout .hero-copy h1 {
+    font-size: clamp(34px, 9vw, 42px);
+    line-height: 1.16;
+  }
+  .original-layout .hero-copy .eyebrow {
+    font-size: 9.5px;
+    margin-bottom: 12px;
+  }
+  .original-layout .hero-copy p {
+    font-size: 14.5px;
+    line-height: 1.7;
+  }
+  .original-layout .hero .actions {
+    margin-top: 22px;
+  }
+  .original-layout .factory-scene,
+  .original-layout .hero .factory-scene {
+    max-width: 520px;
+    margin: 24px auto 0;
+  }
+}
+
+/* Compact CTAs like Orbit/EdgeIoT — wrap when tight, never stretch full-width */
+.original-layout .hero .actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.original-layout .hero .actions .button {
+  width: auto;
+  flex: 0 0 auto;
 }
 
 .original-layout .plant-callout-text {

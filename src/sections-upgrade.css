@@ -2173,7 +2173,7 @@
 /* ==========================================================================
    01 / Full-Viewport Hero Framing & Engineering Values Strip
    ========================================================================== */
-@media (min-width: 701px) {
+@media (min-width: 901px) {
   .original-layout .hero {
     min-height: calc(100svh - 82px);
     grid-template-rows: 1fr auto;
