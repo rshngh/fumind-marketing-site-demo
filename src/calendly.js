@@ -205,10 +205,6 @@ export function prefetchCalendly() {
   }
 }
 
-export function removeCalendlyBadge() {
-  document.querySelectorAll('.calendly-badge-widget').forEach((el) => el.remove());
-}
-
 /** Open the Calendly scheduling modal with a single branded loading state. */
 export function openCalendlyPopup(event) {
   if (event?.preventDefault) event.preventDefault();
@@ -231,17 +227,4 @@ export function openCalendlyPopup(event) {
       opening = false;
       window.open(CALENDLY_URL, '_blank', 'noopener,noreferrer');
     });
-}
-
-export function mountCalendlyBadge() {
-  return loadCalendly().then((Calendly) => {
-    removeCalendlyBadge();
-    Calendly.initBadgeWidget({
-      url: calendlyEmbedUrl(),
-      text: 'Book a demo',
-      color: '#52c8f2',
-      textColor: '#081520',
-      branding: false,
-    });
-  });
 }

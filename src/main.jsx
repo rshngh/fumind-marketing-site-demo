@@ -29,7 +29,6 @@ import StickyUsecaseCarousel from './StickyUsecaseCarousel';
 import {ProductSuiteTabs} from './ProductSuite';
 import Header from './Header';
 import ProductPage from './ProductPage';
-import CalendlyLab from './CalendlyLab';
 import { CALENDLY_URL, openCalendlyPopup, prefetchCalendly } from './calendly';
 import './themes.css';
 import './sections-upgrade.css';
@@ -58,9 +57,6 @@ function SectionFoot({children,href='#contact',link='Explore the Fusion platform
 function getRouteFromLocation() {
   if (typeof window === 'undefined') return 'home';
   const hash = window.location.hash || '';
-  if (hash === '#/calendly-lab' || hash === '#calendly-lab') {
-    return 'calendly-lab';
-  }
   if (hash.startsWith('#/solution/') || hash.startsWith('#solution-')) {
     const id = hash.replace(/^#\/?solution-?/, '').replace(/^\//, '').toLowerCase();
     if (['orbit', 'edgeiot'].includes(id)) {
@@ -68,9 +64,6 @@ function getRouteFromLocation() {
     }
   }
   const path = window.location.pathname || '';
-  if (path === '/calendly-lab' || path.startsWith('/calendly-lab/')) {
-    return 'calendly-lab';
-  }
   if (path.startsWith('/solution/') || path.startsWith('/solutions/')) {
     const parts = path.split('/');
     const id = (parts[2] || '').toLowerCase();
@@ -125,10 +118,6 @@ function App(){
         window.location.hash = '';
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
-    } else if (toRoute === 'calendly-lab') {
-      setCurrentRoute('calendly-lab');
-      window.location.hash = '/calendly-lab';
-      window.scrollTo({ top: 0, behavior: 'smooth' });
     } else if (toRoute.startsWith('solution-')) {
       const productId = toRoute.replace('solution-', '');
       setCurrentRoute(toRoute);
@@ -137,7 +126,6 @@ function App(){
     }
   };
 
-  const isLabRoute = currentRoute === 'calendly-lab';
   const isProductRoute = currentRoute.startsWith('solution-');
   const activeProductId = isProductRoute ? currentRoute.replace('solution-', '') : null;
 
@@ -155,9 +143,7 @@ function App(){
         />
 
         <main id="main">
-          {isLabRoute ? (
-            <CalendlyLab onNavigate={navigate} />
-          ) : isProductRoute ? (
+          {isProductRoute ? (
             /* Dedicated Product Page View */
             <ProductPage
               productId={activeProductId}
@@ -332,9 +318,8 @@ function App(){
             </>
           )}
 
-          {/* Contact Section & Footer (Home + Product only; sandbox stays focused) */}
-          {!isLabRoute && (
-            <section className="contact-section" id="contact">
+          {/* Contact Section & Footer */}
+          <section className="contact-section" id="contact">
               <FooterBackdrop/>
               <div className="wrap">
                 <Reveal>
@@ -392,7 +377,6 @@ function App(){
                 </footer>
               </div>
             </section>
-          )}
         </main>
       </div>
     </MotionConfig>
