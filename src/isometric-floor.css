@@ -1,0 +1,56 @@
+/* Shared isometric stage floor — hero (campus) vs product (asset pad) */
+
+.iso-floor-slab {
+  stroke-linejoin: round;
+}
+
+.iso-floor--hero .iso-floor-slab {
+  stroke: #2b7ea3;
+  stroke-opacity: 0.55;
+  stroke-width: 0.85;
+}
+
+.iso-floor--hero .iso-floor-grid {
+  opacity: 0.2;
+  stroke: #58b8dc;
+  stroke-width: 0.6;
+}
+
+.iso-floor--product .iso-floor-slab {
+  stroke: #359bc4;
+  stroke-opacity: 0.68;
+  stroke-width: 0.95;
+}
+
+.iso-floor--product .iso-floor-grid {
+  opacity: 0.25;
+  stroke: #58b8dc;
+  stroke-width: 0.65;
+}
+
+.iso-floor-rim {
+  fill: #0a1d2c;
+  stroke: #1d5578;
+  stroke-width: 0.8px;
+  opacity: 0.85;
+}
+
+[data-theme='light'] .iso-floor--hero .iso-floor-slab,
+[data-theme='light'] .iso-floor--product .iso-floor-slab {
+  fill: #faf9f6;
+  stroke: #1d2c362e;
+  stroke-width: 1;
+  filter: drop-shadow(0 20px 30px #18232b16);
+}
+
+[data-theme='light'] .iso-floor--hero .iso-floor-grid,
+[data-theme='light'] .iso-floor--product .iso-floor-grid {
+  stroke: #3c6175;
+  opacity: 0.16;
+}
+
+[data-theme='light'] .iso-floor-rim {
+  fill: #e8eef2;
+  stroke: #8aa4b4;
+  opacity: 0.9;
+}

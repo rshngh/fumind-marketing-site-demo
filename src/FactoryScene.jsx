@@ -4,6 +4,7 @@ import { Pause, Play } from 'lucide-react';
 import './factory.css';
 
 import {Box,project,point} from './IsometricBox';
+import IsometricFloor, { HERO_FLOOR_SIZE } from './IsometricFloor';
 import FusionStack from './FusionStack';
 const stations = {
   fusion:['FuMind Fusion','Factory signals become connected operational context.'],
@@ -37,7 +38,6 @@ export default function FactoryScene({motionEnabled=true}){
  <svg viewBox="0 84 680 426" className="plant-svg" aria-label="Interactive animated factory with connected machines, a conveyor, process tanks, and a central FuMind Fusion hub">
  <defs>
   <radialGradient id="plant-ambient"><stop stopColor="#58dcfa" stopOpacity=".2"/><stop offset=".52" stopColor="#1d7ba3" stopOpacity=".07"/><stop offset="1" stopColor="#081520" stopOpacity="0"/></radialGradient>
-  <linearGradient id="plant-floor" x2="0.7" y2="1"><stop stopColor="#12394f" stopOpacity=".72"/><stop offset="1" stopColor="#081520" stopOpacity=".24"/></linearGradient>
   <linearGradient id="tank-metal"><stop stopColor="#16445e"/><stop offset=".42" stopColor="#8ce4fc"/><stop offset=".72" stopColor="#2b7ea3"/><stop offset="1" stopColor="#0e364d"/></linearGradient>
   <linearGradient id="hub-column" x2="0" y2="1"><stop stopColor="#58dcfa" stopOpacity="0"/><stop offset="1" stopColor="#58dcfa" stopOpacity=".24"/></linearGradient>
   <filter id="factory-glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="3"/></filter>
@@ -45,8 +45,7 @@ export default function FactoryScene({motionEnabled=true}){
  </defs>
  <ellipse cx="340" cy="320" rx="325" ry="230" fill="url(#plant-ambient)" className="plant-ambient-glow"/>
  <g transform="translate(340 300)">
- <path d="M 0 -196 L 324 -7 Q 336 0 324 7 L 0 196 L -324 7 Q -336 0 -324 -7 Z" fill="url(#plant-floor)" stroke="#2b7ea3" strokeOpacity=".55" strokeWidth=".85" className="plant-floor-slab"/>
- <g opacity=".2" stroke="#58b8dc" strokeWidth=".6" className="plant-grid">{Array.from({length:11},(_,i)=>{let n=-180+i*36;return <g key={i}><path d={`M ${point(n,-180)} L ${point(n,180)}`}/><path d={`M ${point(-180,n)} L ${point(180,n)}`}/></g>})}</g>
+ <IsometricFloor variant="hero" size={HERO_FLOOR_SIZE} idPrefix="hero-floor" />
  <g>{[[-110,-98],[55,-136],[-145,35],[-45,136],[122,-20],[105,100]].map(([x,y],i)=><Pulse key={i} path={`M ${point(x,y)} L ${point(x*.5,y*.5)} L 0 0`} enabled={moving} delay={i*.7} duration={3.5+i*.3}/>)}</g>
  {/* Rear machining center */}
  {station('machining',-140,-95,<>

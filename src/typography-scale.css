@@ -521,6 +521,8 @@
 .original-layout .pb-copy h3,
 .original-layout .pb-half-head h3 {
   font-size: 29px;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .original-layout .pb-wide .pb-copy h3 {
@@ -531,6 +533,21 @@
 .original-layout .pb-half-head p {
   font-size: 15px;
   line-height: 1.72;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  max-width: 100%;
+}
+
+@media (max-width: 900px) {
+  .original-layout .pb-copy h3,
+  .original-layout .pb-half-head h3,
+  .original-layout .pb-wide .pb-copy h3 {
+    font-size: 24px;
+  }
+  .original-layout .pb-copy p,
+  .original-layout .pb-half-head p {
+    font-size: 13.5px;
+  }
 }
 
 .original-layout .pb-copy li {
@@ -1472,10 +1489,22 @@
   }
 }
 
+@media (max-width: 900px) {
+  .original-layout .section-heading {
+    display: block !important;
+  }
+  .original-layout .heading-description,
+  .original-layout .sc-header-right {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+}
+
 @media (max-width: 700px) {
   .original-layout .heading-description,
   .original-layout .sc-header-right {
-    width: auto;
+    width: 100%;
+    max-width: 100%;
   }
   .original-layout .eyebrow {
     font-size: 10.5px;

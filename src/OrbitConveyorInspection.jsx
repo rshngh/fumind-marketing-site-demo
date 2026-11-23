@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { useReducedMotion } from 'motion/react';
 import { Pause, Play } from 'lucide-react';
 import { project, point, Box } from './IsometricBox';
+import IsometricFloor, { PRODUCT_FLOOR_SIZE } from './IsometricFloor';
 import './orbit-conveyor.css';
 
 /**
@@ -367,12 +368,6 @@ export default function OrbitConveyorInspection({
             <stop offset="100%" stopColor="#081520" stopOpacity="0" />
           </radialGradient>
 
-          {/* Isometric floor slab gradient */}
-          <linearGradient id="orbit-floor" x1="0" y1="0" x2="0.7" y2="1">
-            <stop stopColor="#14415e" stopOpacity="0.82" />
-            <stop offset="100%" stopColor="#091c2b" stopOpacity="0.45" />
-          </linearGradient>
-
           {/* Crisp laser scan curtain gradient matching EdgeIoT camera cone */}
           <linearGradient id="scan-laser-glow" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%" stopColor="#58dcfa" stopOpacity="0.32" />
@@ -393,33 +388,7 @@ export default function OrbitConveyorInspection({
         {/* Centered Isometric Stage */}
         <g transform="translate(340 295)">
           {showFloor && (
-            <>
-              {/* Floor Plinth Bevel Rim */}
-              <path
-                d="M 0 185 L 300 6 L 300 12 L 0 191 L -300 12 L -300 6 Z"
-                className="plant-floor-rim"
-              />
-
-              {/* Large Floor Plinth Slab (600px span) */}
-              <path
-                d="M 0 -185 L 300 -6 Q 312 0 300 6 L 0 185 L -300 6 Q -312 0 -300 -6 Z"
-                fill="url(#orbit-floor)"
-                stroke="#359bc4"
-                strokeOpacity="0.68"
-                strokeWidth="0.95"
-                className="plant-floor-slab"
-              />
-
-              {/* Floor Blueprint Grid */}
-              <g opacity="0.25" stroke="#58b8dc" strokeWidth="0.65" className="plant-grid">
-                {[-150, -100, -50, 0, 50, 100, 150].map((n, i) => (
-                  <g key={i}>
-                    <path d={`M ${point(n, -140)} L ${point(n, 140)}`} />
-                    <path d={`M ${point(-140, n)} L ${point(140, n)}`} />
-                  </g>
-                ))}
-              </g>
-            </>
+            <IsometricFloor variant="product" size={PRODUCT_FLOOR_SIZE} idPrefix="orbit-floor" />
           )}
 
           {/* ======================================================== */}

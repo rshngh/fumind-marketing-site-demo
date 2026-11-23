@@ -77,14 +77,15 @@ html[data-theme=light]{background:#f3f1ec}
 [data-theme=light] .capability li{color:#456579}
 [data-theme=light] .workflow-scene .fusion-stack,[data-theme=light] .workflow-scene .fusion-stack .hub-cap{--wf-top:#174f75;--wf-left:#143750;--wf-right:#0b263c;--wf-edge:#5fceff}
 /* Light-mode architectural drafting paper palette: warm neutral stone ground, subtle drafting grid, crisp sapphire graphics. */
+.original-layout{overflow-x:clip;max-width:100%}
 .original-layout[data-theme=light]{--blue:#166c8a;--cyan:#147394;--muted:#4d5c66;--rule:#1d2c361f;--line:#1d2c361f;background:#f3f1ec;color:#142632;overflow-x:clip}
 html[data-theme=light]{background:#f3f1ec}
 /* Subtle architectural drafting grid anchored behind the Hero & Section 02 so the canvas feels structured, never empty */
 .original-layout[data-theme=light] #home.hero{position:relative;isolation:isolate}
-.original-layout[data-theme=light] #home.hero::before{content:'';position:absolute;inset:0 calc(50% - 50vw) 0 calc(50% - 50vw);z-index:-1;pointer-events:none;background-image:linear-gradient(to right,#1d2c360c 1px,transparent 1px),linear-gradient(to bottom,#1d2c360c 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse 82% 80% at 54% 46%,#000 35%,transparent 100%);-webkit-mask-image:radial-gradient(ellipse 82% 80% at 54% 46%,#000 35%,transparent 100%)}
+.original-layout[data-theme=light] #home.hero::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(to right,#1d2c360c 1px,transparent 1px),linear-gradient(to bottom,#1d2c360c 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse 82% 80% at 54% 46%,#000 35%,transparent 100%);-webkit-mask-image:radial-gradient(ellipse 82% 80% at 54% 46%,#000 35%,transparent 100%)}
 .original-layout[data-theme=light] #home .hero-bottom{border-top:1px solid #1d2c361f}
 .original-layout[data-theme=light] #fusion.section{position:relative;isolation:isolate}
-.original-layout[data-theme=light] #fusion.section::before{content:'';position:absolute;inset:0 calc(50% - 50vw);z-index:-1;pointer-events:none;background-image:radial-gradient(#1d2c3618 1px,transparent 1px);background-size:28px 28px;mask-image:radial-gradient(ellipse 68% 66% at 50% 56%,#000 18%,transparent 85%);-webkit-mask-image:radial-gradient(ellipse 68% 66% at 50% 56%,#000 18%,transparent 85%)}
+.original-layout[data-theme=light] #fusion.section::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:radial-gradient(#1d2c3618 1px,transparent 1px);background-size:28px 28px;mask-image:radial-gradient(ellipse 68% 66% at 50% 56%,#000 18%,transparent 85%);-webkit-mask-image:radial-gradient(ellipse 68% 66% at 50% 56%,#000 18%,transparent 85%)}
 .original-layout[data-theme=light] .workflow-section{background:#eae7df;border-color:#1d2c361f}
 .original-layout[data-theme=light] .solutions-section{background:#ebe8e0;border-top:1px solid #1d2c361f}
 

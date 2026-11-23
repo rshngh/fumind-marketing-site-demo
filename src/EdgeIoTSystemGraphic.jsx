@@ -1,7 +1,8 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useReducedMotion } from 'motion/react';
 import { Pause, Play } from 'lucide-react';
-import { project, point, Box } from './IsometricBox';
+import { project, Box } from './IsometricBox';
+import IsometricFloor, { PRODUCT_FLOOR_SIZE } from './IsometricFloor';
 import './factory.css';
 import './orbit-conveyor.css';
 
@@ -95,6 +96,14 @@ export default function EdgeIoTSystemGraphic({
   const pkt1 = getPacketPos(packetPhase1);
   const pkt2 = getPacketPos(packetPhase2);
 
+  // Machine assembly scale (floor stays unscaled; callout anchors use this)
+  // Sized for PRODUCT_FLOOR_SIZE (Orbit-matched pad) without overflowing the diamond
+  const MACHINE_SCALE = 1.18;
+  const scaledProject = (x, y, z) => {
+    const [px, py] = project(x, y, z);
+    return [px * MACHINE_SCALE, py * MACHINE_SCALE];
+  };
+
   // Helper: generates an SVG path for an isometric circle in the Y-Z plane at X
   const makeIsoCirclePath = (x, y0, z0, r, segments = 16) => {
     const pts = [];
@@ -174,25 +183,19 @@ export default function EdgeIoTSystemGraphic({
         </div>
       )}
 
-      {/* Main Isometric Blueprint SVG Viewport (Unpanelled, generous scale) */}
+      {/* Main Isometric Blueprint SVG Viewport — cropped tight so the machine reads large */}
       <svg
-        viewBox={showFloor ? '22 55 680 435' : '155 145 375 210'}
+        viewBox={showFloor ? '25 75 680 430' : '145 135 390 225'}
         className="plant-svg orbit-hero-svg"
         aria-label="Interactive animated condition-monitoring installation with Raspberry Pi sensing nodes and edge gateway"
       >
         <defs>
-          {/* Ambient radial glow under the machine */}
+          {/* Ambient radial glow under the machine (matched to Orbit product framing) */}
           <radialGradient id="edge-ambient" cx="50%" cy="50%" r="50%">
             <stop stopColor="#58dcfa" stopOpacity="0.32" />
             <stop offset="46%" stopColor="#1d7ba3" stopOpacity="0.12" />
             <stop offset="100%" stopColor="#081520" stopOpacity="0" />
           </radialGradient>
-
-          {/* Isometric floor slab gradient */}
-          <linearGradient id="edge-floor" x1="0" y1="0" x2="0.7" y2="1">
-            <stop stopColor="#14415e" stopOpacity="0.82" />
-            <stop offset="100%" stopColor="#091c2b" stopOpacity="0.45" />
-          </linearGradient>
 
           {/* Camera optical cone gradient */}
           <linearGradient id="edge-cam-cone" x1="0" y1="0" x2="0" y2="1">
@@ -206,48 +209,23 @@ export default function EdgeIoTSystemGraphic({
           </filter>
         </defs>
 
-        {/* Ambient background glow */}
+        {/* Ambient background glow — same framing as Orbit when floor is shown */}
         <ellipse
           cx={showFloor ? 340 : 345}
-          cy={showFloor ? 285 : 255}
-          rx={showFloor ? 330 : 190}
-          ry={showFloor ? 175 : 105}
+          cy={showFloor ? 295 : 255}
+          rx={showFloor ? 335 : 190}
+          ry={showFloor ? 180 : 105}
           fill="url(#edge-ambient)"
           className="plant-ambient-glow"
         />
 
-        {/* Centered Isometric Stage */}
-        <g transform="translate(340 275)">
+        {/* Centered Isometric Stage — Orbit-matched floor + framing on product pages */}
+        <g transform={`translate(340 ${showFloor ? 295 : 275})`}>
           {showFloor && (
-            <>
-              {/* Floor Plinth Bevel Rim */}
-              <path
-                d="M 0 185 L 300 6 L 300 12 L 0 191 L -300 12 L -300 6 Z"
-                className="plant-floor-rim"
-              />
-
-              {/* Floor Plinth Slab */}
-              <path
-                d="M 0 -185 L 300 -6 Q 312 0 300 6 L 0 185 L -300 6 Q -312 0 -300 -6 Z"
-                fill="url(#edge-floor)"
-                stroke="#359bc4"
-                strokeOpacity="0.68"
-                strokeWidth="0.95"
-                className="plant-floor-slab"
-              />
-
-              {/* Blueprint Grid Lines */}
-              <g opacity="0.25" stroke="#58b8dc" strokeWidth="0.65" className="plant-grid">
-                {[-150, -100, -50, 0, 50, 100, 150].map((n, i) => (
-                  <g key={i}>
-                    <path d={`M ${point(n, -140)} L ${point(n, 140)}`} />
-                    <path d={`M ${point(-140, n)} L ${point(140, n)}`} />
-                  </g>
-                ))}
-              </g>
-            </>
+            <IsometricFloor variant="product" size={PRODUCT_FLOOR_SIZE} idPrefix="edge-floor" />
           )}
 
+          <g transform={`scale(${MACHINE_SCALE})`} className="edge-machine-assembly">
           {/* ======================================================== */}
           {/* PRECISION MACHINE BEDPLATE / RAILS                       */}
           {/* ======================================================== */}
@@ -664,13 +642,15 @@ export default function EdgeIoTSystemGraphic({
             </>
           )}
 
+          </g>
+
           {/* ======================================================== */}
-          {/* FLOATING CALLOUT BADGES (Generous width, NO text overlap) */}
+          {/* FLOATING CALLOUT BADGES (outside machine scale)          */}
           {/* ======================================================== */}
           {showBadges && (
             <>
               {/* Badge 1: ADXL345 Accelerometer */}
-              <g transform="translate(-235, -75)" className="plant-callout orbit-callout">
+              <g transform="translate(-200, -70)" className="plant-callout orbit-callout">
                 <rect x="0" y="0" width="195" height="26" rx="13" className="plant-callout-bg" />
                 <circle cx="13" cy="13" r="2.8" className="plant-callout-dot" />
                 <text x="22" y="16.5" className="plant-callout-text">
@@ -679,16 +659,15 @@ export default function EdgeIoTSystemGraphic({
                 <text x="146" y="16.5" className="plant-callout-meta">
                   1.77 m/s²
                 </text>
-                {/* Leader Line to Probe at (31, 0, 55) */}
                 <path
-                  d={`M 195 13 L 225 13 L ${project(31, 0, 55)[0] + 235} ${project(31, 0, 55)[1] + 75}`}
+                  d={`M 195 13 L 215 13 L ${scaledProject(31, 0, 55)[0] + 200} ${scaledProject(31, 0, 55)[1] + 70}`}
                   className="plant-callout-line"
                 />
-                <circle cx={project(31, 0, 55)[0] + 235} cy={project(31, 0, 55)[1] + 75} r="2" className="plant-callout-anchor" />
+                <circle cx={scaledProject(31, 0, 55)[0] + 200} cy={scaledProject(31, 0, 55)[1] + 70} r="2" className="plant-callout-anchor" />
               </g>
 
               {/* Badge 2: Pi Camera Module v2 */}
-              <g transform="translate(-180, -165)" className="plant-callout orbit-callout">
+              <g transform="translate(-155, -145)" className="plant-callout orbit-callout">
                 <rect x="0" y="0" width="200" height="26" rx="13" className="plant-callout-bg" />
                 <circle cx="13" cy="13" r="2.8" className="plant-callout-dot" />
                 <text x="22" y="16.5" className="plant-callout-text">
@@ -697,16 +676,15 @@ export default function EdgeIoTSystemGraphic({
                 <text x="138" y="16.5" className="plant-callout-meta">
                   1080p · RTSP
                 </text>
-                {/* Leader Line to Camera at (6, -22, 94) */}
                 <path
-                  d={`M 200 13 L 225 13 L ${project(6, -22, 94)[0] + 180} ${project(6, -22, 94)[1] + 165}`}
+                  d={`M 200 13 L 220 13 L ${scaledProject(6, -22, 94)[0] + 155} ${scaledProject(6, -22, 94)[1] + 145}`}
                   className="plant-callout-line"
                 />
-                <circle cx={project(6, -22, 94)[0] + 180} cy={project(6, -22, 94)[1] + 165} r="2" className="plant-callout-anchor" />
+                <circle cx={scaledProject(6, -22, 94)[0] + 155} cy={scaledProject(6, -22, 94)[1] + 145} r="2" className="plant-callout-anchor" />
               </g>
 
               {/* Badge 3: DS18B20 Sensor */}
-              <g transform="translate(-230, 20)" className="plant-callout orbit-callout">
+              <g transform="translate(-195, 25)" className="plant-callout orbit-callout">
                 <rect x="0" y="0" width="180" height="26" rx="13" className="plant-callout-bg" />
                 <circle cx="13" cy="13" r="2.8" className="plant-callout-dot" />
                 <text x="22" y="16.5" className="plant-callout-text">
@@ -715,31 +693,29 @@ export default function EdgeIoTSystemGraphic({
                 <text x="124" y="16.5" className="plant-callout-meta">
                   31.40 °C
                 </text>
-                {/* Leader Line to Thermowell at (31, -16, 35) */}
                 <path
-                  d={`M 180 13 L 210 13 L ${project(31, -16, 35)[0] + 230} ${project(31, -16, 35)[1] - 20}`}
+                  d={`M 180 13 L 200 13 L ${scaledProject(31, -16, 35)[0] + 195} ${scaledProject(31, -16, 35)[1] - 25}`}
                   className="plant-callout-line"
                 />
-                <circle cx={project(31, -16, 35)[0] + 230} cy={project(31, -16, 35)[1] - 20} r="2" className="plant-callout-anchor" />
+                <circle cx={scaledProject(31, -16, 35)[0] + 195} cy={scaledProject(31, -16, 35)[1] - 25} r="2" className="plant-callout-anchor" />
               </g>
 
               {/* Badge 4: Sensing Node 01 (EDGE-01) */}
-              <g transform="translate(65, -145)" className="plant-callout orbit-callout is-active">
+              <g transform="translate(55, -125)" className="plant-callout orbit-callout is-active">
                 <rect x="0" y="0" width="185" height="26" rx="13" className="plant-callout-bg" />
                 <circle cx="13" cy="13" r="2.8" className="plant-callout-dot" />
                 <text x="22" y="16.5" className="plant-callout-text">
                   Sensing Node 01 (EDGE-01)
                 </text>
-                {/* Leader Line to Node Box at (29, 14, 70) */}
                 <path
-                  d={`M 0 13 L -25 13 L ${project(29, 14, 70)[0] - 65} ${project(29, 14, 70)[1] + 145}`}
+                  d={`M 0 13 L -22 13 L ${scaledProject(29, 14, 70)[0] - 55} ${scaledProject(29, 14, 70)[1] + 125}`}
                   className="plant-callout-line"
                 />
-                <circle cx={project(29, 14, 70)[0] - 65} cy={project(29, 14, 70)[1] + 145} r="2" className="plant-callout-anchor" />
+                <circle cx={scaledProject(29, 14, 70)[0] - 55} cy={scaledProject(29, 14, 70)[1] + 125} r="2" className="plant-callout-anchor" />
               </g>
 
               {/* Badge 5: Raspberry Pi 4B Gateway */}
-              <g transform="translate(90, 35)" className="plant-callout orbit-callout">
+              <g transform="translate(70, 40)" className="plant-callout orbit-callout">
                 <rect x="0" y="0" width="195" height="26" rx="13" className="plant-callout-bg" />
                 <circle cx="13" cy="13" r="2.8" className="plant-callout-dot" />
                 <text x="22" y="16.5" className="plant-callout-text">
@@ -748,12 +724,11 @@ export default function EdgeIoTSystemGraphic({
                 <text x="156" y="16.5" className="plant-callout-meta">
                   MQTT
                 </text>
-                {/* Leader Line to Gateway at (110, -32, 28) */}
                 <path
-                  d={`M 0 13 L -20 13 L ${project(110, -32, 28)[0] - 90} ${project(110, -32, 28)[1] - 35}`}
+                  d={`M 0 13 L -18 13 L ${scaledProject(110, -32, 28)[0] - 70} ${scaledProject(110, -32, 28)[1] - 40}`}
                   className="plant-callout-line"
                 />
-                <circle cx={project(110, -32, 28)[0] - 90} cy={project(110, -32, 28)[1] - 35} r="2" className="plant-callout-anchor" />
+                <circle cx={scaledProject(110, -32, 28)[0] - 70} cy={scaledProject(110, -32, 28)[1] - 40} r="2" className="plant-callout-anchor" />
               </g>
             </>
           )}

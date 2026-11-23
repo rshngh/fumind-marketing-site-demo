@@ -7,8 +7,12 @@
    -------------------------------------------------------------------------- */
 .platform-bento {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: 20px;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
 }
 
 .pb-card {
@@ -18,17 +22,26 @@
   overflow: hidden;
   display: flex;
   flex-direction: column;
+  min-width: 0;
+  max-width: 100%;
+  width: 100%;
+  box-sizing: border-box;
 }
 
+/* Mobile-first: stacked copy → demo. Side-by-side only on wide desktops. */
 .pb-wide {
   grid-column: 1 / -1;
   display: grid;
-  grid-template-columns: .72fr 1.48fr;
-  gap: 36px;
-  align-items: center;
-  padding: 34px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  align-items: stretch;
+  padding: 18px 14px;
   background: radial-gradient(ellipse at 78% 40%, #153c5244, transparent 62%),
     linear-gradient(145deg, #0f1a24, #0a1118);
+  min-width: 0;
+  max-width: 100%;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .pb-half {
@@ -59,23 +72,35 @@
   color: #7ca8be;
 }
 
+.pb-copy,
+.pb-half-head,
+.pb-stage {
+  min-width: 0;
+  max-width: 100%;
+}
+
 .pb-copy h3,
 .pb-half-head h3 {
   white-space: pre-line;
-  font-size: 28px;
+  font-size: 24px;
   font-weight: 550;
   line-height: 1.15;
   margin-bottom: 12px;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .pb-wide .pb-copy h3 {
-  font-size: 32px;
+  font-size: 24px;
 }
 
 .pb-copy p,
 .pb-half-head p {
   font-size: 12.5px;
   line-height: 1.8;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  max-width: 100%;
 }
 
 .pb-copy ul {
@@ -88,14 +113,17 @@
 }
 
 .original-layout .pb-stage.capability {
-  display: flex;
+  display: flex !important;
   flex-direction: column;
   align-items: stretch;
-  min-height: 0;
+  grid-template-columns: none !important;
+  min-height: 0 !important;
   margin-top: auto;
   gap: 0;
   flex: 1;
   width: 100%;
+  max-width: 100%;
+  min-width: 0;
 }
 
 .pb-window {
@@ -117,21 +145,27 @@
   grid-column: 1 / -1;
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 12px;
   padding: 2px 0;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .pb-flow-divider > span {
   flex: 1;
+  min-width: 0;
   height: 1px;
   background: linear-gradient(90deg, transparent, #4f94b455, transparent);
 }
 
 .pb-flow-divider > small {
   font-size: 8px;
-  letter-spacing: .18em;
+  letter-spacing: .12em;
   color: #6ea9c4;
-  white-space: nowrap;
+  white-space: normal;
+  text-align: center;
+  max-width: min(100%, 220px);
+  overflow-wrap: anywhere;
 }
 
 /* --------------------------------------------------------------------------
@@ -236,13 +270,19 @@
 }
 
 .sc-viewport {
-  --slide-w: min(1124px, calc(100vw - 96px));
+  --slide-w: min(1124px, calc(100% - 8px));
   --slide-gap: 28px;
   width: 100%;
+  max-width: 100%;
   flex-shrink: 0;
-  overflow-x: hidden;
+  overflow-x: clip;
   overflow-y: visible;
   padding: 6px 0 16px;
+}
+
+.sc-runway {
+  max-width: 100%;
+  overflow-x: clip;
 }
 
 .sc-track {
@@ -679,23 +719,44 @@
   }
 }
 
+/* Desktop: restore 2-col bento + wide foundation split */
+@media (min-width: 920px) {
+  .platform-bento {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1041px) {
+  .pb-wide {
+    grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.48fr);
+    gap: 36px;
+    align-items: center;
+    padding: 34px;
+  }
+  .pb-copy h3,
+  .pb-half-head h3 {
+    font-size: 28px;
+  }
+  .pb-wide .pb-copy h3 {
+    font-size: 32px;
+  }
+  .pb-flow-divider > small {
+    white-space: nowrap;
+    max-width: none;
+    letter-spacing: .18em;
+  }
+}
+
 /* ==========================================================================
    RESPONSIVE BREAKPOINTS
    ========================================================================== */
 @media (max-width: 1040px) {
-  .pb-wide {
-    grid-template-columns: 1fr;
-    gap: 24px;
-  }
   .sc-header-right {
     width: 310px;
   }
 }
 
 @media (max-width: 919px) {
-  .platform-bento {
-    grid-template-columns: 1fr;
-  }
   .pb-half .pb-window {
     min-height: 0;
   }
@@ -713,7 +774,7 @@
     margin-top: 18px;
   }
   .sc-viewport {
-    --slide-w: 88vw;
+    --slide-w: min(100%, calc(100% - 8px));
     --slide-gap: 16px;
   }
   .sc-card {
@@ -729,14 +790,112 @@
   }
 }
 
+@media (max-width: 900px) {
+  .platform-bento,
+  .pb-card,
+  .pb-wide,
+  .pb-half,
+  .pb-stage,
+  .pb-window,
+  .pb-copy,
+  .pb-half-head {
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+
+  .platform-bento {
+    width: 100%;
+    overflow-x: clip;
+  }
+
+  .pb-wide {
+    grid-template-columns: 1fr !important;
+    gap: 20px;
+  }
+
+  .pb-wide,
+  .pb-half {
+    padding: 18px 14px;
+    gap: 18px;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .pb-window {
+    overflow: hidden !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  .pb-window .window-bar {
+    gap: 8px;
+    padding: 0 10px;
+    min-width: 0;
+  }
+
+  .pb-window .window-bar > span:nth-child(2) {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .pb-window .window-bar > small {
+    display: none;
+  }
+
+  .pb-copy h3,
+  .pb-half-head h3,
+  .pb-wide .pb-copy h3 {
+    font-size: 24px;
+  }
+
+  .pb-copy p,
+  .pb-half-head p {
+    font-size: 12.5px;
+  }
+}
+
 @media (max-width: 600px) {
   .pb-wide,
   .pb-half {
-    padding: 20px;
+    padding: 16px 12px;
   }
   .sc-viewport {
-    --slide-w: 91vw;
+    --slide-w: min(100%, calc(100% - 4px));
     --slide-gap: 12px;
+  }
+}
+
+/* Hard containment for Fusion Platform on phones — never let the card outrun the wrap */
+@media (max-width: 900px) {
+  #capabilities.wrap,
+  #capabilities .platform-bento,
+  #capabilities .pb-wide,
+  #capabilities .pb-copy,
+  #capabilities .pb-stage,
+  #capabilities .pb-window,
+  #capabilities .harmonizer-demo {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+  #capabilities .pb-wide {
+    grid-template-columns: minmax(0, 1fr) !important;
+    overflow: hidden !important;
+  }
+  #capabilities .pb-copy p,
+  #capabilities .pb-copy h3,
+  #capabilities .pb-copy li {
+    overflow-wrap: anywhere !important;
+    word-break: break-word !important;
+    white-space: normal !important;
+    max-width: 100% !important;
+  }
+  #capabilities .pb-flow-divider > small {
+    white-space: normal !important;
+    max-width: 100% !important;
   }
 }
 
@@ -1976,15 +2135,16 @@
 }
 
 .pst-window.is-unpanelled .pst-visual {
-  min-height: 380px;
+  min-height: 0;
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: flex-start;
   align-items: center;
+  gap: 12px;
   background: transparent !important;
   box-shadow: none !important;
   border: none !important;
-  padding: 10px 0 0 !important;
+  padding: 0 !important;
 }
 
 .pst-telemetry-chip {
@@ -2072,7 +2232,7 @@
 }
 
 .pst-overview-line {
-  margin-top: 16px;
+  margin-top: 0;
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -2145,17 +2305,27 @@
 @media (max-width: 960px) {
   .pst-split {
     grid-template-columns: 1fr;
-    gap: 28px;
+    gap: 22px;
   }
   .pst-visual {
     min-height: 0;
+  }
+  .pst-window.is-unpanelled .pst-visual {
+    gap: 10px;
+  }
+  .pst-iso-stage .factory-scene {
+    max-width: 100%;
+  }
+  .pst-overview-line {
+    max-width: 100%;
+    box-sizing: border-box;
   }
 }
 
 @media (max-width: 700px) {
   .pst-tabs {
-    gap: 0;
-    justify-content: space-between;
+    gap: 28px;
+    justify-content: flex-start;
   }
   .pst-tabs button {
     font-size: 11px;
@@ -2291,20 +2461,20 @@
 .pst-iso-stage {
   position: relative;
   width: 100%;
-  min-height: 380px;
+  min-height: 0;
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: flex-start;
   align-items: center;
-  padding: 10px 14px 14px;
-  overflow: hidden;
+  padding: 0;
+  overflow: visible;
 }
 
 .pst-iso-stage .factory-scene {
   margin: 0 !important;
   width: 100% !important;
   max-width: 620px;
-  transform: scale(0.96);
+  transform: none;
   transform-origin: center center;
 }
 

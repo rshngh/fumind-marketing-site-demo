@@ -531,9 +531,9 @@ header {
   }
 
   .nav-dropdown-item {
-    padding: 10px 12px;
+    padding: 8px 10px;
     border-radius: 8px;
-    gap: 12px;
+    gap: 10px;
   }
 
   .nav-dropdown-item:hover {
@@ -545,37 +545,32 @@ header {
   }
 
   .nav-item-icon {
-    width: 36px;
-    height: 36px;
-    border-radius: 8px;
+    width: 32px;
+    height: 32px;
+    border-radius: 7px;
+  }
+
+  .nav-item-icon svg {
+    width: 15px;
+    height: 15px;
   }
 
   .nav-item-name {
-    font-size: 14px;
+    font-size: 13.5px;
   }
 
   .nav-item-desc {
-    font-size: 11.5px;
+    font-size: 11px;
+    line-height: 1.35;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
   }
 
-  /* Drawer Footer CTA */
+  /* Demo CTA lives in the header only — keep drawer focused on nav links */
   .mobile-menu-cta {
-    display: block;
-    margin-top: 14px;
-    padding-top: 14px;
-    border-top: 1px solid rgba(82, 200, 242, 0.14);
-  }
-
-  .mobile-cta-btn {
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    padding: 13px 18px;
-    font-size: 13px;
-    font-weight: 550;
-    border-radius: 8px;
+    display: none !important;
   }
 
   /* Light Theme Mobile Navigation Overrides */

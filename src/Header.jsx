@@ -231,19 +231,6 @@ export default function Header({
             About
           </a>
 
-          {/* Mobile menu CTA */}
-          <div className="mobile-menu-cta">
-            <a
-              className="button primary mobile-cta-btn"
-              href={CALENDLY_URL}
-              onClick={(e) => {
-                setMenuOpen(false);
-                openCalendlyPopup(e);
-              }}
-            >
-              Request a Demo <ArrowUpRight size={15} />
-            </a>
-          </div>
         </nav>
 
         {/* Actions (Theme toggle, Demo CTA, Mobile hamburger) */}
