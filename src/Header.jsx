@@ -11,6 +11,7 @@ import {
   Cpu,
 } from 'lucide-react';
 import fumindLogo from './assets/fumind-logo.png';
+import { CALENDLY_URL, openCalendlyPopup } from './calendly';
 import './navigation-dropdown.css';
 
 const solutionProducts = [
@@ -37,8 +38,16 @@ export default function Header({
   const [menuOpen, setMenuOpen] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [mobileSubmenuOpen, setMobileSubmenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const closeTimerRef = useRef(null);
   const containerRef = useRef(null);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   // Close dropdown on outside click, escape, or crossing the mobile breakpoint
   useEffect(() => {
@@ -99,7 +108,7 @@ export default function Header({
   const isDropdownVisible = menuOpen ? mobileSubmenuOpen : dropdownOpen;
 
   return (
-    <header>
+    <header className={scrolled ? 'is-scrolled' : undefined}>
       {/* Mobile background dim backdrop */}
       {menuOpen && (
         <div
@@ -226,11 +235,10 @@ export default function Header({
           <div className="mobile-menu-cta">
             <a
               className="button primary mobile-cta-btn"
-              href="#contact"
+              href={CALENDLY_URL}
               onClick={(e) => {
-                e.preventDefault();
                 setMenuOpen(false);
-                onNavigate('home', 'contact');
+                openCalendlyPopup(e);
               }}
             >
               Request a Demo <ArrowUpRight size={15} />
@@ -251,12 +259,8 @@ export default function Header({
 
           <a
             className="button primary nav-cta"
-            href="#contact"
-            onClick={(e) => {
-              e.preventDefault();
-              setMenuOpen(false);
-              onNavigate('home', 'contact');
-            }}
+            href={CALENDLY_URL}
+            onClick={openCalendlyPopup}
           >
             <span className="nav-cta-text">Request a Demo</span>
             <span className="nav-cta-compact">Demo</span>

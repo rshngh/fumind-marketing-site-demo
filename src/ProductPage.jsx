@@ -28,6 +28,7 @@ import {
 import { products, ProductVisual } from './ProductSuite';
 import OrbitConveyorInspection from './OrbitConveyorInspection';
 import EdgeIoTSystemGraphic from './EdgeIoTSystemGraphic';
+import { CALENDLY_URL, openCalendlyPopup } from './calendly';
 import fumindLogo from './assets/fumind-logo.png';
 import './product-page.css';
 
@@ -194,11 +195,6 @@ export default function ProductPage({
   const info = productDetails[baseProduct.id] || productDetails.orbit;
   const ProductIcon = baseProduct.icon;
 
-  const handleContactClick = (e) => {
-    e.preventDefault();
-    onNavigate('home', 'contact');
-  };
-
   const handleFusionClick = (e) => {
     e.preventDefault();
     onNavigate('home', 'fusion');
@@ -231,7 +227,7 @@ export default function ProductPage({
             <p className="product-hero-lead">{info.description}</p>
 
             <div className="product-hero-actions">
-              <a className="button primary" href="#contact" onClick={handleContactClick}>
+              <a className="button primary" href={CALENDLY_URL} onClick={openCalendlyPopup}>
                 Schedule {baseProduct.name} Demo <ArrowUpRight size={15} />
               </a>
               {baseProduct.id === 'orbit' ? (
@@ -692,7 +688,7 @@ export default function ProductPage({
                 `While ${baseProduct.name} provides immediate standalone value to operations teams, it achieves peak impact when coupled with the FuMind Fusion intelligence layer. Machine records, production orders, and engineering context flow continuously.`}
             </p>
             <div className="product-fi-actions">
-              <a className="button primary" href="#contact" onClick={handleContactClick}>
+              <a className="button primary" href={CALENDLY_URL} onClick={openCalendlyPopup}>
                 Discuss Integration <ArrowUpRight size={15} />
               </a>
               <a className="text-link" href="#fusion" onClick={handleFusionClick}>

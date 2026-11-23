@@ -1,0 +1,124 @@
+/* Light-touch Calendly popup overrides:
+   fit the viewport, stay above the sticky header, no second “card” shell. */
+
+.calendly-overlay {
+  z-index: 10000 !important;
+  overscroll-behavior: contain;
+}
+
+/* Center + clamp only — leave Calendly’s own chrome/background alone */
+.calendly-overlay .calendly-popup {
+  position: fixed !important;
+  top: 50% !important;
+  left: 50% !important;
+  right: auto !important;
+  bottom: auto !important;
+  transform: translate(-50%, -50%) !important;
+  margin: 0 !important;
+  max-width: calc(100vw - 24px) !important;
+  max-height: calc(100dvh - 24px) !important;
+  min-width: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  overflow: visible !important;
+}
+
+.calendly-overlay .calendly-popup-content {
+  background: transparent !important;
+  max-height: calc(100dvh - 24px) !important;
+}
+
+.calendly-overlay .calendly-popup-content iframe {
+  max-height: calc(100dvh - 24px) !important;
+}
+
+@media (max-width: 700px) {
+  .calendly-overlay .calendly-popup {
+    max-width: calc(100vw - 12px) !important;
+    max-height: calc(100dvh - 12px) !important;
+  }
+
+  .calendly-overlay .calendly-popup-content,
+  .calendly-overlay .calendly-popup-content iframe {
+    max-height: calc(100dvh - 12px) !important;
+  }
+}
+
+/* Prevent the page behind from scrolling while the modal / loader is open */
+html:has(.calendly-overlay),
+body:has(.calendly-overlay),
+html:has(.fumind-calendly-loader),
+body:has(.fumind-calendly-loader) {
+  overflow: hidden !important;
+}
+
+/* Single branded loader while assets / iframe warm up */
+.fumind-calendly-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 10001;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(8, 11, 14, 0.55);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.fumind-calendly-loader-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: min(320px, 100%);
+  padding: 18px 22px;
+  border: 1px solid rgba(82, 200, 242, 0.28);
+  border-radius: 12px;
+  background: linear-gradient(160deg, #132433, #0c151d);
+  color: #d7e6ef;
+  font-size: 14px;
+  letter-spacing: 0.01em;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+}
+
+.fumind-calendly-loader-card .status {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #52c8f2;
+  box-shadow: 0 0 12px rgba(82, 200, 242, 0.55);
+  animation: fumind-calendly-pulse 1s ease-in-out infinite;
+}
+
+.fumind-calendly-loader.is-leaving {
+  opacity: 0;
+  transition: opacity 0.18s ease;
+  pointer-events: none;
+}
+
+@keyframes fumind-calendly-pulse {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+[data-theme='light'] .fumind-calendly-loader {
+  background: rgba(20, 38, 50, 0.35);
+}
+
+[data-theme='light'] .fumind-calendly-loader-card {
+  background: #f7f9fb;
+  border-color: rgba(20, 115, 148, 0.28);
+  color: #17394a;
+  box-shadow: 0 18px 40px rgba(20, 38, 50, 0.12);
+}
+
+[data-theme='light'] .fumind-calendly-loader-card .status {
+  background: #147394;
+  box-shadow: 0 0 12px rgba(20, 115, 148, 0.35);
+}

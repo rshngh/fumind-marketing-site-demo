@@ -29,6 +29,8 @@ import StickyUsecaseCarousel from './StickyUsecaseCarousel';
 import {ProductSuiteTabs} from './ProductSuite';
 import Header from './Header';
 import ProductPage from './ProductPage';
+import CalendlyLab from './CalendlyLab';
+import { CALENDLY_URL, openCalendlyPopup, prefetchCalendly } from './calendly';
 import './themes.css';
 import './sections-upgrade.css';
 import './typography-scale.css';
@@ -51,11 +53,14 @@ const cases=[
 
 function Tabs({items,value,onChange,prefix,label}){return <div className="tabs" role="tablist" aria-label={label}>{items.map((c,i)=><button key={c.name} role="tab" id={`${prefix}-tab-${i}`} aria-controls={`${prefix}-panel`} aria-selected={value===i} tabIndex={value===i?0:-1} onClick={()=>onChange(i)} onKeyDown={e=>{if(['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){e.preventDefault();const next=e.key==='Home'?0:e.key==='End'?items.length-1:(i+(e.key==='ArrowRight'?1:items.length-1))%items.length;onChange(next);document.getElementById(`${prefix}-tab-${next}`).focus()}}}><span>0{i+1}</span>{c.name}<ArrowUpRight size={15}/></button>)}</div>}
 function SectionHeading({number,label,title,children}){return <><div className="eyebrow">{number} / {label}</div><div className="section-heading"><h2>{title}</h2><div className="heading-description">{children}</div></div></>}
-function SectionFoot({children,href='#contact',link='Explore the Fusion platform'}){return <div className="section-foot"><div>{children}</div><a href={href}>{link}<ArrowUpRight size={13}/></a></div>}
+function SectionFoot({children,href='#contact',link='Explore the Fusion platform',onClick}){return <div className="section-foot"><div>{children}</div><a href={href} onClick={onClick}>{link}<ArrowUpRight size={13}/></a></div>}
 
 function getRouteFromLocation() {
   if (typeof window === 'undefined') return 'home';
   const hash = window.location.hash || '';
+  if (hash === '#/calendly-lab' || hash === '#calendly-lab') {
+    return 'calendly-lab';
+  }
   if (hash.startsWith('#/solution/') || hash.startsWith('#solution-')) {
     const id = hash.replace(/^#\/?solution-?/, '').replace(/^\//, '').toLowerCase();
     if (['orbit', 'edgeiot'].includes(id)) {
@@ -63,6 +68,9 @@ function getRouteFromLocation() {
     }
   }
   const path = window.location.pathname || '';
+  if (path === '/calendly-lab' || path.startsWith('/calendly-lab/')) {
+    return 'calendly-lab';
+  }
   if (path.startsWith('/solution/') || path.startsWith('/solutions/')) {
     const parts = path.split('/');
     const id = (parts[2] || '').toLowerCase();
@@ -84,6 +92,10 @@ function App(){
     document.documentElement.style.colorScheme = theme;
     try{localStorage.setItem("fumind-theme", theme)}catch{}
   },[theme]);
+
+  useEffect(() => {
+    prefetchCalendly();
+  }, []);
 
   const [animation, setAnimation] = useState(true);
   const [currentRoute, setCurrentRoute] = useState(getRouteFromLocation);
@@ -113,6 +125,10 @@ function App(){
         window.location.hash = '';
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
+    } else if (toRoute === 'calendly-lab') {
+      setCurrentRoute('calendly-lab');
+      window.location.hash = '/calendly-lab';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     } else if (toRoute.startsWith('solution-')) {
       const productId = toRoute.replace('solution-', '');
       setCurrentRoute(toRoute);
@@ -121,6 +137,7 @@ function App(){
     }
   };
 
+  const isLabRoute = currentRoute === 'calendly-lab';
   const isProductRoute = currentRoute.startsWith('solution-');
   const activeProductId = isProductRoute ? currentRoute.replace('solution-', '') : null;
 
@@ -138,7 +155,9 @@ function App(){
         />
 
         <main id="main">
-          {isProductRoute ? (
+          {isLabRoute ? (
+            <CalendlyLab onNavigate={navigate} />
+          ) : isProductRoute ? (
             /* Dedicated Product Page View */
             <ProductPage
               productId={activeProductId}
@@ -262,7 +281,7 @@ function App(){
                       <h3>See the full picture<br/><span>with FuMind Fusion.</span></h3>
                       <p>Connect your factory data. Understand the context. Investigate what matters.</p>
                       <div className="fusion-banner-actions">
-                        <a className="button primary" href="#contact" onClick={(e)=>{e.preventDefault();navigate('home','contact');}}>
+                        <a className="button primary" href={CALENDLY_URL} onClick={openCalendlyPopup}>
                           Discuss your use case <ArrowUpRight size={15}/>
                         </a>
                         <a className="text-link fusion-banner-next" href="#products" onClick={(e)=>{e.preventDefault();navigate('home','products');}}>
@@ -280,7 +299,7 @@ function App(){
                     <p>Fusion is part of a wider FuMind suite—bringing production-engineering knowledge and applied AI to every layer of the factory.</p>
                   </SectionHeading>
                   <ProductSuiteTabs motionEnabled={animation} onNavigate={navigate}/>
-                  <SectionFoot href="#contact" link="Discuss the FuMind suite" />
+                  <SectionFoot href={CALENDLY_URL} link="Discuss the FuMind suite" onClick={openCalendlyPopup} />
                 </Reveal>
               </section>
 
@@ -313,65 +332,67 @@ function App(){
             </>
           )}
 
-          {/* Contact Section & Footer (Common to both Home and Product views) */}
-          <section className="contact-section" id="contact">
-            <FooterBackdrop/>
-            <div className="wrap">
-              <Reveal>
-                <div className="contact-grid">
-                  <div>
-                    <div className="eyebrow">09 / START A CONVERSATION</div>
-                    <h2>Your manufacturing challenge.<br/><span>Our next conversation.</span></h2>
-                    <p>Tell us what you’re working on. Explore how FuMind could help connect your data and bring context to your operations.</p>
-                    <Contact/>
+          {/* Contact Section & Footer (Home + Product only; sandbox stays focused) */}
+          {!isLabRoute && (
+            <section className="contact-section" id="contact">
+              <FooterBackdrop/>
+              <div className="wrap">
+                <Reveal>
+                  <div className="contact-grid">
+                    <div>
+                      <div className="eyebrow">09 / START A CONVERSATION</div>
+                      <h2>Your manufacturing challenge.<br/><span>Our next conversation.</span></h2>
+                      <p>Tell us what you’re working on. Explore how FuMind could help connect your data and bring context to your operations.</p>
+                      <Contact/>
+                    </div>
+                    <FuMindEmblem/>
                   </div>
-                  <FuMindEmblem/>
+                </Reveal>
+                <div className="footer-columns">
+                  <div className="footer-brand-col">
+                    <Brand onNavigate={navigate}/>
+                    <p>Turning fragmented factory data into governed operational intelligence—grounded in production-engineering research and applied AI.</p>
+                    <span className="footer-meta-pill"><span className="status"/> Industrial AI · Built for manufacturing</span>
+                  </div>
+                  <div className="footer-col">
+                    <h4>Platform</h4>
+                    <ul>
+                      <li><a href="#fusion" onClick={(e)=>{e.preventDefault();navigate('home','fusion');}}>FuMind Fusion</a></li>
+                      <li><a href="#approach" onClick={(e)=>{e.preventDefault();navigate('home','approach');}}>How Fusion Works</a></li>
+                      <li><a href="#capabilities" onClick={(e)=>{e.preventDefault();navigate('home','capabilities');}}>Core Capabilities</a></li>
+                      <li><a href="#solutions" onClick={(e)=>{e.preventDefault();navigate('home','solutions');}}>Use Cases</a></li>
+                    </ul>
+                  </div>
+                  <div className="footer-col">
+                    <h4>FuMind Suite</h4>
+                    <ul>
+                      <li><a href="#/solution/orbit" onClick={(e)=>{e.preventDefault();navigate('solution-orbit');}}>Orbit</a></li>
+                      <li><a href="#/solution/edgeiot" onClick={(e)=>{e.preventDefault();navigate('solution-edgeiot');}}>EdgeIoT</a></li>
+                    </ul>
+                  </div>
+                  <div className="footer-col">
+                    <h4>Company</h4>
+                    <ul>
+                      <li><a href="#founder" onClick={(e)=>{e.preventDefault();navigate('home','founder');}}>The Founder</a></li>
+                      <li><a href="#supporters" onClick={(e)=>{e.preventDefault();navigate('home','supporters');}}>Our Supporters</a></li>
+                      <li><a href={CALENDLY_URL} onClick={openCalendlyPopup}>Start a Conversation</a></li>
+                    </ul>
+                  </div>
                 </div>
-              </Reveal>
-              <div className="footer-columns">
-                <div className="footer-brand-col">
-                  <Brand onNavigate={navigate}/>
-                  <p>Turning fragmented factory data into governed operational intelligence—grounded in production-engineering research and applied AI.</p>
-                  <span className="footer-meta-pill"><span className="status"/> Industrial AI · Built for manufacturing</span>
-                </div>
-                <div className="footer-col">
-                  <h4>Platform</h4>
-                  <ul>
-                    <li><a href="#fusion" onClick={(e)=>{e.preventDefault();navigate('home','fusion');}}>FuMind Fusion</a></li>
-                    <li><a href="#approach" onClick={(e)=>{e.preventDefault();navigate('home','approach');}}>How Fusion Works</a></li>
-                    <li><a href="#capabilities" onClick={(e)=>{e.preventDefault();navigate('home','capabilities');}}>Core Capabilities</a></li>
-                    <li><a href="#solutions" onClick={(e)=>{e.preventDefault();navigate('home','solutions');}}>Use Cases</a></li>
-                  </ul>
-                </div>
-                <div className="footer-col">
-                  <h4>FuMind Suite</h4>
-                  <ul>
-                    <li><a href="#/solution/orbit" onClick={(e)=>{e.preventDefault();navigate('solution-orbit');}}>Orbit</a></li>
-                    <li><a href="#/solution/edgeiot" onClick={(e)=>{e.preventDefault();navigate('solution-edgeiot');}}>EdgeIoT</a></li>
-                  </ul>
-                </div>
-                <div className="footer-col">
-                  <h4>Company</h4>
-                  <ul>
-                    <li><a href="#founder" onClick={(e)=>{e.preventDefault();navigate('home','founder');}}>The Founder</a></li>
-                    <li><a href="#supporters" onClick={(e)=>{e.preventDefault();navigate('home','supporters');}}>Our Supporters</a></li>
-                    <li><a href="#contact" onClick={(e)=>{e.preventDefault();navigate('home','contact');}}>Start a Conversation</a></li>
-                  </ul>
-                </div>
+                <footer className="footer">
+                  <span className="footer-utility-note">FuMind · Industrial intelligence for modern manufacturing</span>
+                  <div className="footer-utility-actions">
+                    <button className="motion-toggle" onClick={()=>setAnimation(!animation)} aria-pressed={!animation}>
+                      {animation ? 'Pause animations' : 'Play animations'}
+                    </button>
+                    <a className="footer-top-link" href="#home" onClick={(e)=>{e.preventDefault();window.scrollTo({top:0,behavior:'smooth'});}}>
+                      Back to top ↑
+                    </a>
+                  </div>
+                </footer>
               </div>
-              <footer className="footer">
-                <span className="footer-utility-note">FuMind · Industrial intelligence for modern manufacturing</span>
-                <div className="footer-utility-actions">
-                  <button className="motion-toggle" onClick={()=>setAnimation(!animation)} aria-pressed={!animation}>
-                    {animation ? 'Pause animations' : 'Play animations'}
-                  </button>
-                  <a className="footer-top-link" href="#home" onClick={(e)=>{e.preventDefault();window.scrollTo({top:0,behavior:'smooth'});}}>
-                    Back to top ↑
-                  </a>
-                </div>
-              </footer>
-            </div>
-          </section>
+            </section>
+          )}
         </main>
       </div>
     </MotionConfig>
@@ -379,18 +400,12 @@ function App(){
 }
 
 function Contact(){
-  const url=import.meta.env.VITE_CONTACT_URL;
-  return url ? (
+  return (
     <div className="contact-pending">
-      <a className="button primary" href={url}>Request a Fusion demo <ArrowUpRight size={18}/></a>
-      <p className="contact-status"><span className="status"/>Direct engineering walkthrough</p>
-    </div>
-  ) : (
-    <div className="contact-pending">
-      <button className="button primary contact-demo-button" type="button" aria-disabled="true">
+      <a className="button primary" href={CALENDLY_URL} onClick={openCalendlyPopup}>
         Request a Fusion demo <ArrowUpRight size={18}/>
-      </button>
-      <p className="contact-status"><span className="status"/>Demo enquiries opening soon</p>
+      </a>
+      <p className="contact-status"><span className="status"/>Direct engineering walkthrough · 30 min</p>
     </div>
   );
 }

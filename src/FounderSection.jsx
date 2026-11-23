@@ -1,5 +1,6 @@
 import React from 'react';
 import { ArrowUpRight } from 'lucide-react';
+import { CALENDLY_URL, openCalendlyPopup } from './calendly';
 import './founder-refined.css';
 
 const EXPERIENCE = [
@@ -59,7 +60,7 @@ export default function FounderSection() {
             <span>IIT Delhi</span>
           </div>
 
-          <a className="fd-cta" href="#contact">
+          <a className="fd-cta" href={CALENDLY_URL} onClick={openCalendlyPopup}>
             Start a conversation <ArrowUpRight size={14} />
           </a>
         </div>
