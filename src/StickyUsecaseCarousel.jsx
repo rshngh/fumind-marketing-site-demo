@@ -8,8 +8,8 @@ import {
 } from 'motion/react';
 import {
   ArrowUpRight,
-  ChevronLeft,
-  ChevronRight,
+  ArrowLeft,
+  ArrowRight,
   Database,
   Activity,
   Wrench,
@@ -46,9 +46,14 @@ const scenarioGains = [
 
 export default function StickyUsecaseCarousel({ cases, motionEnabled = true }) {
   const runwayRef = useRef(null);
+  const viewportRef = useRef(null);
+  const touchStartX = useRef(null);
+  const touchDeltaX = useRef(0);
   const reduced = useReducedMotion();
   const [active, setActive] = useState(0);
   const [useStickyMode, setUseStickyMode] = useState(false);
+  const [dragOffset, setDragOffset] = useState(0);
+  const [isDragging, setIsDragging] = useState(false);
 
   useEffect(() => {
     const checkMode = () => {
@@ -81,6 +86,7 @@ export default function StickyUsecaseCarousel({ cases, motionEnabled = true }) {
   );
 
   const progressScale = useTransform(slidePos, [0, 2], [0.333, 1]);
+  const manualProgress = (active + 1) / cases.length;
 
   useMotionValueEvent(slidePos, 'change', (latest) => {
     if (!useStickyMode) return;
@@ -89,7 +95,7 @@ export default function StickyUsecaseCarousel({ cases, motionEnabled = true }) {
   });
 
   const goTo = (targetIdx) => {
-    const nextIdx = (targetIdx + cases.length) % cases.length;
+    const nextIdx = ((targetIdx % cases.length) + cases.length) % cases.length;
     if (useStickyMode && runwayRef.current) {
       const rect = runwayRef.current.getBoundingClientRect();
       const runwayTop = window.scrollY + rect.top;
@@ -102,6 +108,38 @@ export default function StickyUsecaseCarousel({ cases, motionEnabled = true }) {
     } else {
       setActive(nextIdx);
     }
+  };
+
+  const onPointerDown = (e) => {
+    if (useStickyMode) return;
+    if (e.pointerType === 'mouse') return;
+    if (e.target.closest?.('button, a, input, textarea, select, label')) return;
+    touchStartX.current = e.clientX;
+    touchDeltaX.current = 0;
+    setIsDragging(true);
+  };
+
+  const onPointerMove = (e) => {
+    if (useStickyMode || touchStartX.current == null) return;
+    touchDeltaX.current = e.clientX - touchStartX.current;
+    setDragOffset(touchDeltaX.current);
+  };
+
+  const onPointerUp = () => {
+    if (useStickyMode || touchStartX.current == null) return;
+    const delta = touchDeltaX.current;
+    touchStartX.current = null;
+    touchDeltaX.current = 0;
+    setIsDragging(false);
+    setDragOffset(0);
+    if (Math.abs(delta) < 48) return;
+    if (delta < 0 && active < cases.length - 1) goTo(active + 1);
+    else if (delta > 0 && active > 0) goTo(active - 1);
+  };
+
+  const manualTrackStyle = {
+    transform: `translateX(calc(50% - var(--slide-w) / 2 - ${active} * (var(--slide-w) + var(--slide-gap)) + ${dragOffset}px))`,
+    transition: isDragging ? 'none' : undefined,
   };
 
   return (
@@ -120,46 +158,24 @@ export default function StickyUsecaseCarousel({ cases, motionEnabled = true }) {
             </h2>
             <div className="sc-header-right">
               <p>
-                When a production issue appears, the evidence is rarely in one place.{' '}
-                {useStickyMode
-                  ? 'Scroll or select a scenario to explore how Fusion connects context and guides what to validate next.'
-                  : 'Explore how Fusion helps teams connect operational context, investigate patterns, and identify what to validate next.'}
+                When a production issue appears, the evidence is rarely in one place.
+                Explore how Fusion connects operational context and guides what to validate next.
               </p>
-              <div className="sc-controls">
-                <span className="sc-counter">
-                  <strong>0{active + 1}</strong> / 0{cases.length}
-                </span>
-                <button
-                  type="button"
-                  className="sc-arrow"
-                  onClick={() => goTo(active - 1)}
-                  aria-label="Previous manufacturing use case"
-                >
-                  <ChevronLeft size={17} />
-                </button>
-                <button
-                  type="button"
-                  className="sc-arrow"
-                  onClick={() => goTo(active + 1)}
-                  aria-label="Next manufacturing use case"
-                >
-                  <ChevronRight size={17} />
-                </button>
-              </div>
             </div>
           </div>
         </div>
 
-        <div className="sc-viewport">
+        <div
+          className="sc-viewport"
+          ref={viewportRef}
+          onPointerDown={onPointerDown}
+          onPointerMove={onPointerMove}
+          onPointerUp={onPointerUp}
+          onPointerCancel={onPointerUp}
+        >
           <motion.div
             className="sc-track"
-            style={
-              useStickyMode
-                ? { transform: trackTransform }
-                : {
-                    transform: `translateX(calc(50% - var(--slide-w) / 2 - ${active} * (var(--slide-w) + var(--slide-gap))))`,
-                  }
-            }
+            style={useStickyMode ? { transform: trackTransform } : manualTrackStyle}
           >
             {cases.map((c, i) => {
               const isActive = i === active;
@@ -226,28 +242,58 @@ export default function StickyUsecaseCarousel({ cases, motionEnabled = true }) {
         </div>
 
         <div className="wrap sc-footer-bar">
-          <div className="sc-dots" role="tablist" aria-label="Select manufacturing use case">
-            {cases.map((c, i) => (
-              <button
-                key={c.name}
-                type="button"
-                role="tab"
-                aria-selected={active === i}
-                className={'sc-dot-btn ' + (active === i ? 'is-active' : '')}
-                onClick={() => goTo(i)}
-              >
-                <span>0{i + 1}</span> {c.name}
-              </button>
-            ))}
-          </div>
-          {useStickyMode && (
-            <div className="sc-scroll-meter" aria-hidden="true">
-              <small>SCROLL TO EXPLORE</small>
-              <div className="sc-scroll-track">
-                <motion.span className="sc-scroll-fill" style={{ scaleX: progressScale }} />
-              </div>
+          <div className="sc-nav-controls">
+            <button
+              type="button"
+              className="sc-nav-arrow"
+              aria-label="Previous use case"
+              disabled={active === 0 && !useStickyMode}
+              onClick={() => goTo(active - 1)}
+            >
+              <ArrowLeft size={16} />
+            </button>
+            <div className="sc-dots" role="tablist" aria-label="Select manufacturing use case">
+              {cases.map((c, i) => (
+                <button
+                  key={c.name}
+                  type="button"
+                  role="tab"
+                  aria-selected={active === i}
+                  className={'sc-dot-btn ' + (active === i ? 'is-active' : '')}
+                  onClick={() => goTo(i)}
+                >
+                  <span>0{i + 1}</span>
+                  <em>{c.name}</em>
+                </button>
+              ))}
             </div>
-          )}
+            <button
+              type="button"
+              className="sc-nav-arrow"
+              aria-label="Next use case"
+              disabled={active === cases.length - 1 && !useStickyMode}
+              onClick={() => goTo(active + 1)}
+            >
+              <ArrowRight size={16} />
+            </button>
+          </div>
+          <div className="sc-scroll-meter" aria-hidden="true">
+            <small>
+              {useStickyMode
+                ? 'SCROLL TO EXPLORE'
+                : `SWIPE · 0${active + 1} / 0${cases.length}`}
+            </small>
+            <div className="sc-scroll-track">
+              {useStickyMode ? (
+                <motion.span className="sc-scroll-fill" style={{ scaleX: progressScale }} />
+              ) : (
+                <span
+                  className="sc-scroll-fill"
+                  style={{ transform: `scaleX(${manualProgress})` }}
+                />
+              )}
+            </div>
+          </div>
         </div>
       </div>
     </div>

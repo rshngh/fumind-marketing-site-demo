@@ -16,7 +16,7 @@ import WorkflowScene from './WorkflowScene';
 import React, {useState, useEffect} from 'react';
 import {createRoot} from 'react-dom/client';
 import {motion, MotionConfig} from 'motion/react';
-import {Sun, Moon, ArrowUpRight, ArrowRight, ArrowDown, Diamond, Database, Network, ChartNoAxesCombined, Sparkles, Factory, Layers, ScanLine, Check, Menu, X, Plus, Minus, FlaskConical, ShieldCheck} from 'lucide-react';
+import {Sun, Moon, ArrowUpRight, ArrowRight, ArrowDown, Diamond, Database, Network, ChartNoAxesCombined, Sparkles, Factory, Layers, ScanLine, Check, Menu, X, Plus, Minus, FlaskConical, ShieldCheck, Lock} from 'lucide-react';
 import './style.css';
 import FactoryScene from './FactoryScene';
 import {Architecture, SemanticMap, InvestigationMap, MiniScene, FusionEmblem, ProductOrbit, ThinkingGraphic} from './Graphics';
@@ -26,6 +26,7 @@ import {FooterBackdrop, FuMindEmblem} from './FooterBlueprint';
 import {VisualizerDemo, InsightsDemo} from './CapabilityDemos';
 import PlatformBento from './PlatformBento';
 import StickyUsecaseCarousel from './StickyUsecaseCarousel';
+import WorkflowMemoryStory from './WorkflowMemoryStory';
 import {ProductSuiteTabs} from './ProductSuite';
 import Header from './Header';
 import ProductPage from './ProductPage';
@@ -33,6 +34,7 @@ import { CALENDLY_URL, openCalendlyPopup, prefetchCalendly } from './calendly';
 import './themes.css';
 import './sections-upgrade.css';
 import './typography-scale.css';
+import './fusion-sovereignty.css';
 
 const capabilities=[
  {name:'Data Harmonizer',eyebrow:'A common language for your factory',title:'Different systems.\nShared meaning.',description:'Connect fragmented data with the engineering context that gives it meaning. Review mappings and build a trusted operational foundation.',points:['Confidence-guided mapping suggestions','Human review and approvals','Provenance and quality metadata'],icon:Database},
@@ -52,7 +54,7 @@ const cases=[
 
 function Tabs({items,value,onChange,prefix,label}){return <div className="tabs" role="tablist" aria-label={label}>{items.map((c,i)=><button key={c.name} role="tab" id={`${prefix}-tab-${i}`} aria-controls={`${prefix}-panel`} aria-selected={value===i} tabIndex={value===i?0:-1} onClick={()=>onChange(i)} onKeyDown={e=>{if(['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){e.preventDefault();const next=e.key==='Home'?0:e.key==='End'?items.length-1:(i+(e.key==='ArrowRight'?1:items.length-1))%items.length;onChange(next);document.getElementById(`${prefix}-tab-${next}`).focus()}}}><span>0{i+1}</span>{c.name}<ArrowUpRight size={15}/></button>)}</div>}
 function SectionHeading({number,label,title,children}){return <><div className="eyebrow">{number} / {label}</div><div className="section-heading"><h2>{title}</h2><div className="heading-description">{children}</div></div></>}
-function SectionFoot({children,href='#contact',link='Explore the Fusion platform',onClick}){return <div className="section-foot"><div>{children}</div><a href={href} onClick={onClick}>{link}<ArrowUpRight size={13}/></a></div>}
+function SectionFoot({children,href='#contact',link='Explore the Fusion platform',onClick}){return <div className="section-foot"><div>{children}</div>{link?<a href={href} onClick={onClick}>{link}<ArrowUpRight size={13}/></a>:null}</div>}
 
 function getRouteFromLocation() {
   if (typeof window === 'undefined') return 'home';
@@ -197,9 +199,14 @@ function App(){
               <section className="wrap section" id="fusion">
                 <Reveal>
                   <SectionHeading number="02" label="MEET FUMIND FUSION" title={<>Meet FuMind Fusion.<br/><span>The intelligence layer for modern manufacturing.</span></>}>
-                    <p>FuMind Fusion connects fragmented manufacturing data across machines, production systems, quality platforms, and enterprise applications—creating a unified foundation for operational intelligence.</p>
+                    <p>FuMind Fusion connects fragmented manufacturing data across machines, production systems, quality platforms, and enterprise applications—building a governed Operational Memory for the plant.</p>
                   </SectionHeading>
                   <Architecture/>
+                  <div className="fusion-source-chips" aria-label="Supported data sources">
+                    {['ERP', 'MES', 'SCADA / PLC', 'Quality systems', 'PDF documents', 'Spreadsheets', 'Historians'].map((src) => (
+                      <span className="fusion-source-chip" key={src}>{src}</span>
+                    ))}
+                  </div>
                   <SectionFoot href="#capabilities" link="Explore the full Fusion platform">
                     <span className="status"/> Built to work with your existing manufacturing environment
                   </SectionFoot>
@@ -231,7 +238,7 @@ function App(){
                         </div>
                       ))}
                     </div>
-                    <SectionFoot href="#contact">
+                    <SectionFoot link={null}>
                       <strong>Human judgment stays in control.</strong> Fusion can propose high-confidence mappings, while uncertain decisions are reviewed before records are published.
                     </SectionFoot>
                   </Reveal>
@@ -250,38 +257,76 @@ function App(){
                 </Reveal>
               </section>
 
+              <WorkflowMemoryStory />
+
               <section className="solutions-section" id="solutions">
                 <StickyUsecaseCarousel cases={cases} motionEnabled={animation}/>
-                <div className="wrap solutions-tail">
+              </section>
+
+              <section className="sovereignty-section" id="research">
+                <div className="wrap section">
                   <Reveal>
-                    <SectionFoot href="#fusion" link="Explore FuMind Fusion">
-                      <strong>Designed for evidence-led investigation.</strong> Example scenarios and visuals are illustrative, not measured customer outcomes.
-                    </SectionFoot>
-                  </Reveal>
-                </div>
-                <div className="fusion-banner">
-                  <ConvergingFlow/>
-                  <div className="wrap">
-                    <div className="fusion-banner-copy">
-                      <div className="eyebrow"><span className="status"/> FUMIND FUSION / EXPLORE THE PLATFORM</div>
-                      <h3>See the full picture<br/><span>with FuMind Fusion.</span></h3>
-                      <p>Connect your factory data. Understand the context. Investigate what matters.</p>
-                      <div className="fusion-banner-actions">
-                        <a className="button primary" href={CALENDLY_URL} onClick={openCalendlyPopup}>
-                          Discuss your use case <ArrowUpRight size={15}/>
-                        </a>
-                        <a className="text-link fusion-banner-next" href="#products" onClick={(e)=>{e.preventDefault();navigate('home','products');}}>
-                          Continue to the FuMind suite <ArrowDown size={14}/>
-                        </a>
+                    <div className="sovereignty-meta">
+                      <span>06 / INDUSTRIAL SOVEREIGNTY</span>
+                      <span>DATA STAYS LOCAL</span>
+                    </div>
+                    <div className="sovereignty-layout">
+                      <div className="sovereignty-lead">
+                        <span className="sovereignty-pill">RUNS INSIDE YOUR ENVIRONMENT</span>
+                        <h2>Designed for<br/><span>industrial sovereignty.</span></h2>
+                        <p>
+                          Fusion runs inside your environment, so sensitive production data and process
+                          know-how do not need to leave the factory. Local models or customer-controlled
+                          enterprise AI infrastructure can be used depending on deployment requirements.
+                        </p>
+                      </div>
+                      <div className="sovereignty-list" role="list">
+                        {[
+                          [ShieldCheck, 'On-premise by default', 'Deployed inside your network, alongside the systems it integrates.'],
+                          [Layers, 'Your models, your control', 'Local models or customer-controlled enterprise AI infrastructure.'],
+                          [Lock, 'Data stays on-site', 'Sensitive production data does not need to leave the plant to use Fusion.'],
+                        ].map(([Icon, title, body], i) => (
+                          <article className="sovereignty-item" key={title} role="listitem">
+                            <span className="sovereignty-item-icon" aria-hidden="true">
+                              <Icon size={16} />
+                            </span>
+                            <div className="sovereignty-item-copy">
+                              <div className="sovereignty-item-head">
+                                <span className="sovereignty-index">0{i + 1}</span>
+                                <h3>{title}</h3>
+                              </div>
+                              <p>{body}</p>
+                            </div>
+                          </article>
+                        ))}
                       </div>
                     </div>
-                  </div>
+                  </Reveal>
                 </div>
               </section>
 
+              <div className="fusion-banner">
+                <ConvergingFlow/>
+                <div className="wrap">
+                  <div className="fusion-banner-copy">
+                    <div className="eyebrow"><span className="status"/> FUMIND FUSION / EXPLORE THE PLATFORM</div>
+                    <h3>See the full picture<br/><span>with FuMind Fusion.</span></h3>
+                    <p>Connect your factory data. Understand the context. Investigate what matters.</p>
+                    <div className="fusion-banner-actions">
+                      <a className="button primary" href={CALENDLY_URL} onClick={openCalendlyPopup}>
+                        Discuss your use case <ArrowUpRight size={15}/>
+                      </a>
+                      <a className="text-link fusion-banner-next" href="#products" onClick={(e)=>{e.preventDefault();navigate('home','products');}}>
+                        Continue to the FuMind suite <ArrowDown size={14}/>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
               <section className="wrap section" id="products">
                 <Reveal>
-                  <SectionHeading number="06" label="THE FUMIND SUITE" title={<>Understanding factories.<br/><span>Building industrial intelligence.</span></>}>
+                  <SectionHeading number="07" label="THE FUMIND SUITE" title={<>Understanding factories.<br/><span>Building industrial intelligence.</span></>}>
                     <p>Fusion is part of a wider FuMind suite—bringing production-engineering knowledge and applied AI to every layer of the factory.</p>
                   </SectionHeading>
                   <ProductSuiteTabs motionEnabled={animation} onNavigate={navigate}/>
@@ -292,7 +337,7 @@ function App(){
               <div id="about" />
               <section className="wrap section" id="founder">
                 <Reveal>
-                  <SectionHeading number="07" label="THE FOUNDER" title={<>Engineering experience.<br/><span>Industrial perspective.</span></>}>
+                  <SectionHeading number="08" label="THE FOUNDER" title={<>Engineering experience.<br/><span>Industrial perspective.</span></>}>
                     <p>FuMind’s approach brings production-engineering research together with hands-on experience applying AI in industrial environments.</p>
                   </SectionHeading>
                   <FounderSection/>
@@ -302,7 +347,7 @@ function App(){
               <section className="supporter-section" id="supporters">
                 <div className="wrap section">
                   <Reveal>
-                    <SectionHeading number="08" label="OUR SUPPORTERS" title={<>Connected through<br/><span>industrial innovation.</span></>}>
+                    <SectionHeading number="09" label="OUR SUPPORTERS" title={<>Connected through<br/><span>industrial innovation.</span></>}>
                       <p>With support from organizations across research, technology, and industrial innovation.</p>
                     </SectionHeading>
                     <div className="supporter-grid">
@@ -325,7 +370,7 @@ function App(){
                 <Reveal>
                   <div className="contact-grid">
                     <div>
-                      <div className="eyebrow">09 / START A CONVERSATION</div>
+                      <div className="eyebrow">10 / START A CONVERSATION</div>
                       <h2>Your manufacturing challenge.<br/><span>Our next conversation.</span></h2>
                       <p>Tell us what you’re working on. Explore how FuMind could help connect your data and bring context to your operations.</p>
                       <Contact/>
@@ -345,6 +390,7 @@ function App(){
                       <li><a href="#fusion" onClick={(e)=>{e.preventDefault();navigate('home','fusion');}}>FuMind Fusion</a></li>
                       <li><a href="#approach" onClick={(e)=>{e.preventDefault();navigate('home','approach');}}>How Fusion Works</a></li>
                       <li><a href="#capabilities" onClick={(e)=>{e.preventDefault();navigate('home','capabilities');}}>Core Capabilities</a></li>
+                      <li><a href="#research" onClick={(e)=>{e.preventDefault();navigate('home','research');}}>Industrial Sovereignty</a></li>
                       <li><a href="#solutions" onClick={(e)=>{e.preventDefault();navigate('home','solutions');}}>Use Cases</a></li>
                     </ul>
                   </div>

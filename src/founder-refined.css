@@ -351,6 +351,29 @@
 /* ==========================================================================
    RESPONSIVE BREAKPOINTS
    ========================================================================== */
+/* Suite → Founder: cut the stacked section padding dead zone */
+.original-layout #products.section {
+  padding-bottom: 52px;
+}
+
+.original-layout #products .section-foot {
+  margin-top: 22px;
+  padding-top: 16px;
+}
+
+.original-layout #founder.section {
+  padding-top: 52px;
+  padding-bottom: 72px;
+}
+
+.original-layout #founder .section-heading {
+  margin-bottom: 28px;
+}
+
+.original-layout #founder .eyebrow {
+  margin-bottom: 16px;
+}
+
 @media (max-width: 960px) {
   .fd-card {
     grid-template-columns: 1fr;
@@ -359,46 +382,126 @@
   .fd-left {
     border-right: 0;
     border-bottom: 1px solid var(--fd-rule);
-    padding: 34px 32px;
+    padding: 28px 26px;
   }
 
   .fd-right {
-    padding: 34px 32px;
+    padding: 28px 26px;
+  }
+
+  .fd-bio {
+    margin-top: 20px;
+    padding-top: 18px;
   }
 
   .fd-left-foot {
-    padding-top: 24px;
+    margin-top: 20px;
+    padding-top: 18px;
   }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 700px) {
+  .original-layout #products.section {
+    padding-bottom: 32px;
+  }
+
+  .original-layout #products .section-foot {
+    margin-top: 16px;
+    padding-top: 12px;
+  }
+
+  .original-layout #founder.section {
+    padding-top: 32px;
+    padding-bottom: 48px;
+  }
+
+  .original-layout #founder .section-heading {
+    display: block;
+    margin-bottom: 18px;
+  }
+
+  .original-layout #founder .eyebrow {
+    margin-bottom: 10px;
+  }
+
+  .original-layout #founder .heading-description {
+    width: auto;
+    margin-top: 10px;
+  }
+
+  .original-layout #founder .heading-description p {
+    line-height: 1.65;
+  }
+
   .fd-left,
   .fd-right {
-    padding: 26px 22px;
+    padding: 20px 18px;
   }
 
   .fd-identity {
-    gap: 14px;
+    gap: 12px;
   }
 
   .fd-seal {
-    width: 52px;
-    height: 52px;
-    font-size: 20px;
+    width: 48px;
+    height: 48px;
+    font-size: 18px;
+  }
+
+  .fd-kicker {
+    margin-bottom: 5px;
+    font-size: 9px;
   }
 
   .fd-identity-copy h3 {
-    font-size: 25px;
+    font-size: 22px;
+  }
+
+  .fd-credential {
+    font-size: 12px;
+    margin-top: 4px;
+  }
+
+  .fd-bio {
+    margin-top: 14px;
+    padding-top: 14px;
+    font-size: 13px;
+    line-height: 1.65;
+  }
+
+  .fd-left-foot {
+    margin-top: 16px;
+    padding-top: 14px;
+    gap: 14px;
   }
 
   .fd-watermark {
-    font-size: 96px;
-    right: 12px;
+    font-size: 88px;
+    right: 10px;
+    bottom: -14px;
+  }
+
+  .fd-right-head {
+    margin-bottom: 4px;
+  }
+
+  .fd-track-title {
+    font-size: 20px;
+  }
+
+  .fd-ledger {
+    margin-top: 8px;
   }
 
   .fd-ledger-row {
     grid-template-columns: 28px minmax(0, 1fr);
-    gap: 12px;
-    padding: 20px 0;
+    gap: 10px;
+    padding: 14px 0;
+  }
+
+  .fd-ledger-body p {
+    font-size: 12.5px;
+    line-height: 1.6;
+    margin-top: 5px;
   }
 }

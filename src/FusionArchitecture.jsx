@@ -70,6 +70,64 @@ function Stream({ d, index, portX, portY, state }) {
   );
 }
 
+function NodeBadge({
+  item,
+  x,
+  y,
+  lit,
+  selected,
+  onEnter,
+  onLeave,
+  onToggle,
+  hitW = 290,
+}) {
+  const Icon = item.Icon;
+  return (
+    <g
+      transform={`translate(${x} ${y})`}
+      className={
+        'arch-system arch-node-card' +
+        (lit ? ' is-lit' : ' is-dim') +
+        (selected ? ' is-selected' : '')
+      }
+      tabIndex="0"
+      role="button"
+      aria-label={`${item.title}: ${item.caption}`}
+      onMouseEnter={onEnter}
+      onFocus={onEnter}
+      onBlur={onLeave}
+      onClick={onToggle}
+    >
+      <rect className="arch-hit" x="4" y="14" width={hitW} height="68" rx="8" fill="transparent" />
+      <rect className="arch-icon-plate" x="10" y="23" width="43" height="43" rx="10" />
+      <Icon x="19" y="32" width="25" height="25" color="#8ce4fc" strokeWidth="1.3" />
+      <text x="66" y="42" className="arch-title">
+        {item.title}
+      </text>
+      <text x="66" y="64" className="arch-detail">
+        {item.detail}
+      </text>
+    </g>
+  );
+}
+
+function ArchitectureDefs() {
+  return (
+    <defs>
+      <radialGradient id="arch-halo">
+        <stop stopColor="#58dcfa" stopOpacity=".22" />
+        <stop offset=".55" stopColor="#1d7ba3" stopOpacity=".07" />
+        <stop offset="1" stopColor="#081520" stopOpacity="0" />
+      </radialGradient>
+      <linearGradient id="arch-stream">
+        <stop stopColor="#58dcfa" />
+        <stop offset=".55" stopColor="#8ce4fc" />
+        <stop offset="1" stopColor="#e6fbff" />
+      </linearGradient>
+    </defs>
+  );
+}
+
 export default function FusionArchitecture() {
   const [active, setActive] = useState(null);
 
@@ -91,11 +149,13 @@ export default function FusionArchitecture() {
     destinations.find((d) => d.id === active)?.caption ||
     'Connect · Contextualize · Govern';
 
+  const toggleActive = (id) => setActive((curr) => (curr === id ? null : id));
+
   return (
     <div
       className="architecture graphic-panel advanced-architecture"
       tabIndex="0"
-      aria-label="Animated Fusion architecture; scroll horizontally on small screens"
+      aria-label="Fusion architecture diagram"
       onMouseLeave={() => setActive(null)}
     >
       <svg
@@ -103,25 +163,14 @@ export default function FusionArchitecture() {
         role="img"
         aria-label="Three manufacturing sources flow into a layered FuMind Fusion intelligence core, connecting to trusted operational context and evidence-linked investigation"
       >
-        <defs>
-          <radialGradient id="arch-halo">
-            <stop stopColor="#58dcfa" stopOpacity=".22" />
-            <stop offset=".55" stopColor="#1d7ba3" stopOpacity=".07" />
-            <stop offset="1" stopColor="#081520" stopOpacity="0" />
-          </radialGradient>
-          <linearGradient id="arch-stream">
-            <stop stopColor="#58dcfa" />
-            <stop offset=".55" stopColor="#8ce4fc" />
-            <stop offset="1" stopColor="#e6fbff" />
-          </linearGradient>
-        </defs>
+        <ArchitectureDefs />
 
-        <ellipse className="arch-halo-glow" cx="550" cy="265" rx="275" ry="240" fill="url(#arch-halo)" />
+        <ellipse className="arch-halo-glow" cx="550" cy="268" rx="210" ry="175" fill="url(#arch-halo)" />
         <g className="arch-floor" stroke="#58b8dc" strokeWidth=".55" fill="none" opacity=".16">
-          {Array.from({ length: 9 }, (_, i) => (
+          {Array.from({ length: 7 }, (_, i) => (
             <g key={i}>
-              <path d={`M ${355 + i * 24} 350 L ${550 + i * 24} 445`} />
-              <path d={`M ${550 - i * 24} 445 L ${745 - i * 24} 350`} />
+              <path d={`M ${390 + i * 22} 340 L ${550 + i * 22} 420`} />
+              <path d={`M ${550 - i * 22} 420 L ${710 - i * 22} 340`} />
             </g>
           ))}
         </g>
@@ -133,7 +182,7 @@ export default function FusionArchitecture() {
             portX={278}
             portY={s.portY}
             state={getStreamState('in', s.id)}
-            d={`M 278 ${s.portY} C 370 ${s.portY} 375 237 448 237`}
+            d={`M 278 ${s.portY} C 370 ${s.portY} 410 255 492 255`}
           />
         ))}
         {destinations.map((d, i) => (
@@ -143,78 +192,53 @@ export default function FusionArchitecture() {
             portX={766}
             portY={d.portY}
             state={getStreamState('out', d.id)}
-            d={`M 652 237 C 716 237 698 ${d.portY} 766 ${d.portY}`}
+            d={`M 608 255 C 690 255 698 ${d.portY} 766 ${d.portY}`}
           />
         ))}
 
-        {sources.map((s) => {
-          const Icon = s.Icon;
-          return (
-            <g
-              key={s.id}
-              transform={`translate(34 ${s.y})`}
-              className={'arch-system arch-node-card' + (isSourceLit(s.id) ? ' is-lit' : ' is-dim') + (active === s.id ? ' is-selected' : '')}
-              tabIndex="0"
-              role="button"
-              aria-label={`${s.title}: ${s.caption}`}
-              onMouseEnter={() => setActive(s.id)}
-              onFocus={() => setActive(s.id)}
-              onBlur={() => setActive(null)}
-              onClick={() => setActive((curr) => (curr === s.id ? null : s.id))}
-            >
-              <rect className="arch-hit" x="4" y="14" width="242" height="68" rx="8" fill="transparent" />
-              <rect className="arch-icon-plate" x="10" y="23" width="43" height="43" rx="10" />
-              <Icon x="19" y="32" width="25" height="25" color="#8ce4fc" strokeWidth="1.3" />
-              <text x="66" y="42" className="arch-title">
-                {s.title}
-              </text>
-              <text x="66" y="64" className="arch-detail">
-                {s.detail}
-              </text>
-            </g>
-          );
-        })}
+        {sources.map((s) => (
+          <NodeBadge
+            key={s.id}
+            item={s}
+            x={34}
+            y={s.y}
+            hitW={242}
+            lit={isSourceLit(s.id)}
+            selected={active === s.id}
+            onEnter={() => setActive(s.id)}
+            onLeave={() => setActive(null)}
+            onToggle={() => toggleActive(s.id)}
+          />
+        ))}
 
-        <g transform="translate(550 275) scale(1.45)">
+        <g transform="translate(550 268) scale(1.05)">
           <g className="shared-fusion-core">
             <FusionStack />
           </g>
         </g>
-        <text x="550" y="388" textAnchor="middle" className="advanced-wordmark">
+        <text x="550" y="368" textAnchor="middle" className="advanced-wordmark">
           FuMind Fusion
         </text>
-        <text x="550" y="414" textAnchor="middle" className="arch-detail arch-live-caption">
+        <text x="550" y="390" textAnchor="middle" className="arch-detail arch-live-caption">
           {activeCaption}
         </text>
 
-        {destinations.map((d) => {
-          const Icon = d.Icon;
-          return (
-            <g
-              key={d.id}
-              transform={`translate(766 ${d.y})`}
-              className={'arch-system arch-node-card' + (isDestLit(d.id) ? ' is-lit' : ' is-dim') + (active === d.id ? ' is-selected' : '')}
-              tabIndex="0"
-              role="button"
-              aria-label={`${d.title}: ${d.caption}`}
-              onMouseEnter={() => setActive(d.id)}
-              onFocus={() => setActive(d.id)}
-              onBlur={() => setActive(null)}
-              onClick={() => setActive((curr) => (curr === d.id ? null : d.id))}
-            >
-              <rect className="arch-hit" x="4" y="16" width="290" height="68" rx="8" fill="transparent" />
-              <rect className="arch-icon-plate" x="10" y="25" width="43" height="43" rx="10" />
-              <Icon x="19" y="34" width="25" height="25" color="#8ce4fc" strokeWidth="1.3" />
-              <text x="66" y="44" className="arch-title">
-                {d.title}
-              </text>
-              <text x="66" y="66" className="arch-detail">
-                {d.detail}
-              </text>
-            </g>
-          );
-        })}
+        {destinations.map((d) => (
+          <NodeBadge
+            key={d.id}
+            item={d}
+            x={766}
+            y={d.y}
+            hitW={290}
+            lit={isDestLit(d.id)}
+            selected={active === d.id}
+            onEnter={() => setActive(d.id)}
+            onLeave={() => setActive(null)}
+            onToggle={() => toggleActive(d.id)}
+          />
+        ))}
       </svg>
+
       <div className="graphic-note">
         Illustrative system relationships · Integration depends on available interfaces and configuration.
       </div>
